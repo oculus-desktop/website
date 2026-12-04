@@ -47,3 +47,6 @@ header a.home { display: flex; align-items: center; gap: 12px; color: inherit; t
 footer .legal { flex-basis: 100%; margin: 8px 0 0; font-size: .8125rem; max-width: 46rem; }
 footer .legal p { margin: 0 0 8px; }
 footer .legal a { text-decoration: underline; }
+footer .remix { display: inline-flex; line-height: 0; }
+footer .remix img { height: 54px; width: auto; border-radius: 6px; }
+footer { align-items: center; }
