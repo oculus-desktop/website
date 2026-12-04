@@ -15,36 +15,99 @@
     <a class="home" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>oculus<em>desktop</em></span></a>
   </header>
   <main>
-    <h1>Download Oculus Desktop</h1>
-    <p class="lead" id="status">Loading the latest release…</p>
-    <div id="files" class="grid"></div>
-    <section>
+    <section class="page dl">
+      <h1>Download Oculus Desktop</h1>
+      <p class="lead" id="status">Loading the latest release…</p>
+
+      <h2>1. Pick an image</h2>
+      <div class="grid" id="files"></div>
+
+      <h2>2. Install it</h2>
+      <ol class="steps">
+        <li><strong>Write the ISO to a USB drive</strong> (8&nbsp;GB or larger) with
+          <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode) or
+          <code>sudo dd if=oculus-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>.</li>
+        <li><strong>Boot the USB drive</strong> in UEFI mode (use your firmware's boot menu). The live desktop starts and the installer opens.</li>
+        <li><strong>Run the installer.</strong> Pick a language and keyboard, choose a disk, and optionally encrypt it.
+          Installing erases the chosen disk. The operating system is on the USB drive, so no internet connection is needed.</li>
+        <li><strong>Restart, remove the USB drive, and set up your account.</strong> On first boot you create your user name and password;
+          there is no default login.</li>
+      </ol>
+      <p class="note">Prefer a virtual machine? Download the disk image and boot it in
+        <a href="https://virt-manager.org/">virt-manager</a>, GNOME Boxes or QEMU with UEFI firmware. It has no account yet either; first boot lets you create one.
+        Join the parts if needed and expand the file with <code>unxz</code> first.</p>
+
+      <h2>Updates</h2>
+      <p>Oculus Desktop updates itself from <code>ghcr.io/oculus-desktop/os-image</code>, so you only need a new download to install on another machine.</p>
+
       <h2>Verify your download</h2>
-      <p>Every file is listed with its SHA-256 checksum, and each release carries signatures made with
-      <a href="https://docs.sigstore.dev/">Sigstore</a> (a <code>.sig</code> and <code>.pem</code> next to every file on the release page).
-      Files marked as parts are pieces of one file; join them with <code>cat file.part* &gt; file</code>.</p>
-      <pre><code>sha256sum -c SHA256SUMS</code></pre>
+      <p>Check the checksum before you write or run anything:</p>
+      <pre><code id="sumcmd">sha256sum -c SHA256SUMS</code></pre>
+      <p>Each file on the <a id="relink" href="https://github.com/oculus-desktop/installer/releases">release page</a> also has a
+        <code>.sig</code> and <code>.pem</code>, made with <a href="https://docs.sigstore.dev/">Sigstore</a>. To check the signature of <code>SHA256SUMS</code>:</p>
+      <pre><code>cosign verify-blob SHA256SUMS \
+  --signature SHA256SUMS.sig --certificate SHA256SUMS.pem \
+  --certificate-identity-regexp '^https://github.com/oculus-desktop/installer/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
     </section>
   </main>
   <footer>
+    <a class="remix" href="https://fedoraproject.org/"><picture>
+      <source srcset="/assets/Fedora-Remix-Black-Blue.png" media="(prefers-color-scheme: dark)">
+      <img src="/assets/Fedora-Remix-Transparent-Blue.png" alt="Fedora Remix" width="109" height="54">
+    </picture></a>
     <a href="https://github.com/oculus-desktop">github.com/oculus-desktop</a>
     <a href="/credits/">Credits</a>
+    <div class="legal">
+      <p>Oculus Desktop includes modified Fedora software and is not provided or supported by the Fedora Project. Unmodified Fedora software is available from the <a href="https://fedoraproject.org/">Fedora Project website</a>.</p>
+      <p>Oculus Desktop is an independent project and is not affiliated with or endorsed by the Fedora Project, Red Hat, Inc. or elementary, Inc. Fedora, the Infinity design logo and Fedora Remix are trademarks of Red Hat, Inc.</p>
+    </div>
   </footer>
 </div>
 <script>
+const KIND = {
+  iso:   {title: 'Installer (live ISO)', blurb: 'Boot it from a USB drive to try Oculus Desktop or install it on a computer. Works offline.'},
+  qcow2: {title: 'Virtual machine disk (QCOW2)', blurb: 'A ready-to-boot disk for virt-manager, GNOME Boxes or QEMU. It is compressed with xz.'}
+};
 fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
   document.getElementById('status').textContent = 'Version ' + d.version + ', published ' + d.date + '.';
-  const box = document.getElementById('files');
+  document.getElementById('relink').href = 'https://github.com/oculus-desktop/installer/releases/tag/' + d.version;
+  const partRe = /^(.*)\.part\d+$/;
+  const groups = new Map();
   for (const f of d.files) {
-    const a = document.createElement('article'); a.className = 'card';
-    const h = document.createElement('h3'), l = document.createElement('a');
-    const split = d.files.some(o => o.name.startsWith(f.name + '.part'));
-    l.textContent = f.name;
-    if (split) { h.append(f.name + ' (join the parts below; checksum of the joined file)'); }
-    else { l.href = f.url; h.append(l); }
-    const p = document.createElement('p'); p.textContent = 'SHA-256: ' + f.sha256; p.style.wordBreak = 'break-all';
-    a.append(h, p); box.append(a);
+    if (f.name === 'SHA256SUMS') continue;
+    const m = partRe.exec(f.name), base = m ? m[1] : f.name;
+    const g = groups.get(base) || {base, parts: [], whole: null};
+    if (m) g.parts.push(f); else g.whole = f;
+    groups.set(base, g);
   }
+  const box = document.getElementById('files');
+  for (const g of groups.values()) {
+    const kind = g.base.endsWith('.iso') ? KIND.iso : KIND.qcow2;
+    const card = document.createElement('article'); card.className = 'card';
+    const h = document.createElement('h3'); h.textContent = kind.title;
+    const p = document.createElement('p'); p.textContent = kind.blurb;
+    const nm = document.createElement('p'); nm.className = 'fname'; nm.textContent = g.base;
+    card.append(h, p, nm);
+    if (g.parts.length) {
+      g.parts.sort((a, b) => a.name.localeCompare(b.name));
+      const w = document.createElement('p');
+      w.textContent = 'This file is over GitHub\u2019s 2\u00a0GB upload limit, so it comes in ' + g.parts.length + ' parts. Download all of them into one folder, then join them:';
+      const pre = document.createElement('pre'); const c = document.createElement('code');
+      c.textContent = 'cat ' + g.base + '.part* > ' + g.base; pre.append(c);
+      const win = document.createElement('p'); win.className = 'fine';
+      win.textContent = 'On Windows: copy /b ' + g.parts.map(x => x.name).join('+') + ' ' + g.base;
+      const links = document.createElement('div'); links.className = 'parts';
+      g.parts.forEach((x, i) => { const a = document.createElement('a'); a.className = 'btn'; a.href = x.url; a.textContent = 'Part ' + (i + 1) + ' of ' + g.parts.length; links.append(a); });
+      card.append(w, links, pre, win);
+    } else if (g.whole) {
+      const a = document.createElement('a'); a.className = 'btn'; a.href = g.whole.url; a.textContent = 'Download'; card.append(a);
+    }
+    const sum = (g.whole || {}).sha256;
+    if (sum) { const s = document.createElement('p'); s.className = 'fine'; s.textContent = 'SHA-256 of the complete file: ' + sum; card.append(s); }
+    box.append(card);
+  }
+  document.getElementById('sumcmd').textContent = 'sha256sum -c SHA256SUMS --ignore-missing';
 }).catch(() => { document.getElementById('status').textContent = 'No release has been published yet.'; });
 </script>
 </body>

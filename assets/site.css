@@ -50,3 +50,14 @@ footer .legal a { text-decoration: underline; }
 footer .remix { display: inline-flex; line-height: 0; }
 footer .remix img { height: 54px; width: auto; border-radius: 6px; }
 footer { align-items: center; }
+.dl h2 { margin-top: 40px; }
+.dl { max-width: 52rem; }
+.dl .steps { padding-left: 1.25rem; display: grid; gap: 12px; }
+.dl .note { color: var(--muted); }
+.dl pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: .875rem; margin: 4px 0; }
+.dl code { font-size: .9em; }
+.dl .fname { font-family: ui-monospace, monospace; font-size: .8125rem; word-break: break-all; }
+.dl .fine { font-size: .8125rem; word-break: break-all; }
+.dl .parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+.btn { display: inline-block; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; padding: 8px 16px; border-radius: 10px; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.1); }
