@@ -1,49 +1,29 @@
 {
-  "version": "2026.12.04-6016",
+  "version": "2026.12.04-2871",
   "date": "2026-12-04",
-  "image": "ghcr.io/oculus-desktop/os-image@sha256:85e09e8415198e8fae9a45409096b1ff25e08dfeccb13e164a625aa717b79cd1",
-  "image_digest": "sha256:85e09e8415198e8fae9a45409096b1ff25e08dfeccb13e164a625aa717b79cd1",
-  "base_url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016",
+  "image": "ghcr.io/oculus-desktop/os-image@sha256:0dee2190159df129461c600e98322ca5455e339caf77edac769a7955ec6a89f1",
+  "image_digest": "sha256:0dee2190159df129461c600e98322ca5455e339caf77edac769a7955ec6a89f1",
+  "base_url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-2871",
   "files": [
     {
       "name": "oculus-desktop-27.0-x86_64.iso",
-      "sha256": "8110c56ad91985d09ea49a32f93e3d3f308e436f0f07e5f7ff27125952b0bfe9",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.iso"
-    },
-    {
-      "name": "oculus-desktop-27.0-x86_64.iso.part00",
-      "sha256": "60ca06c518eb7bb3ebab42f7344c3ca80641a25118114b76b0561642f4563355",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.iso.part00"
-    },
-    {
-      "name": "oculus-desktop-27.0-x86_64.iso.part01",
-      "sha256": "99e786d5f5d3d31016f416b9b2f6fa1e7cf23519b83ae0fbf809f31bcb09a925",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.iso.part01"
-    },
-    {
-      "name": "oculus-desktop-27.0-x86_64.iso.part02",
-      "sha256": "e2c1d0ead94f6fd0a1e88d5ade98e77f7a7b47d961b9b4b5fcf041339fb11a83",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.iso.part02"
-    },
-    {
-      "name": "oculus-desktop-27.0-x86_64.iso.part03",
-      "sha256": "e4220c25028e884112c66b79a7469cf36fc39184f3f02f7586d42270be6a4457",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.iso.part03"
+      "sha256": "ca3e2ec203617466174901cf7756256db0cd6a2719faf53d4e6f740c97e48c14",
+      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-2871/oculus-desktop-27.0-x86_64.iso"
     },
     {
       "name": "oculus-desktop-27.0-x86_64.qcow2.xz",
-      "sha256": "94a466e5afa4363217e8d9aba9527e7e28f9f238ce4d8fcc0c5459d150e3e2f1",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.qcow2.xz"
+      "sha256": "155105f55ce54f344fa47ea536c9983e6b692fa90b1d78c1bc6823eec1d18ec7",
+      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-2871/oculus-desktop-27.0-x86_64.qcow2.xz"
     },
     {
       "name": "oculus-desktop-27.0-x86_64.qcow2.xz.part00",
-      "sha256": "5a2f53a03dd04a57df4d419ef67da8dece3f3027d5f3acc287af67ceb7389a30",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.qcow2.xz.part00"
+      "sha256": "efc76b47e33758194b7e324a50d64beee498c7fa7e796bdc80a5fdf63266b95a",
+      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-2871/oculus-desktop-27.0-x86_64.qcow2.xz.part00"
     },
     {
       "name": "oculus-desktop-27.0-x86_64.qcow2.xz.part01",
-      "sha256": "4181bf0ca643398cd6da2d07409a4667a30c4e49856c628bde9d2151f83f818d",
-      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-6016/oculus-desktop-27.0-x86_64.qcow2.xz.part01"
+      "sha256": "70cbe630e7a627944816c0bb47c69eae01a5c71a342fc6a71f050f10a6b33794",
+      "url": "https://github.com/oculus-desktop/installer/releases/download/2026.12.04-2871/oculus-desktop-27.0-x86_64.qcow2.xz.part01"
     }
   ]
 }
