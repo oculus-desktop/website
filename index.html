@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oculus Desktop</title>
+<meta name="description" content="Oculus Desktop is a Pantheon desktop built on Fedora Linux. Coming soon.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Layout: left-aligned hero with the iris mark on the right, three placeholder sections below. */
+:root {
+  --bg: #F6F7FB; --surface: #FFFFFF; --line: #D9DCEB; --fg: #0F172A; --muted: #4B5568;
+  --accent: #4F46E5; --accent-soft: #E7E6FB; --glow: rgba(139,92,246,.18);
+  --font: Inter, "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
+  --accent: #A99BFA; --accent-soft: #2A2658; --glow: rgba(139,92,246,.28); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F172A; --surface: #151D33; --line: #27304D; --fg: #F1F3FA; --muted: #A3ABC2;
+  --accent: #A99BFA; --accent-soft: #2A2658; --glow: rgba(139,92,246,.28); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 12px; padding-block: 28px; }
+header img { width: 32px; height: 32px; }
+header span { font-weight: 700; letter-spacing: -.01em; font-size: 1.125rem; }
+header span em { font-style: normal; font-weight: 300; color: var(--muted); margin-left: .3em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
+.pill { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 16px; text-wrap: balance; font-weight: 700; }
+h1 span { font-weight: 300; color: var(--muted); }
+.lead { font-size: 1.1875rem; color: var(--muted); max-width: 34rem; margin: 0; }
+.mark { position: relative; display: grid; place-items: center; }
+.mark::before { content: ""; position: absolute; inset: 4%; background: radial-gradient(closest-side, var(--glow), transparent 72%); }
+.mark img { position: relative; width: min(100%, 340px); height: auto; }
+h2 { font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card h3 { margin: 0; font-size: 1.125rem; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--muted); font-size: .9375rem; }
+.card .soon { margin-top: auto; padding-top: 12px; font-size: .8125rem; font-weight: 600; color: var(--accent); }
+footer { border-top: 1px solid var(--line); margin-top: 72px; padding-block: 28px 40px; color: var(--muted); font-size: .875rem;
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--fg); text-decoration-color: var(--line); text-underline-offset: 3px; }
+footer a:hover, footer a:focus-visible { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 24px 48px; } .mark { order: -1; max-width: 220px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo.svg" alt="" width="32" height="32">
+    <span>oculus<em>desktop</em></span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill">Coming soon</span>
+        <h1>Oculus Desktop <span>27.0</span></h1>
+        <p class="lead">A calm, focused desktop built on Fedora Linux, with the Pantheon shell and an image-based system that updates in one piece. We are getting the site ready.</p>
+      </div>
+      <div class="mark"><img src="assets/logo.svg" alt="The Oculus Desktop mark: three spiral arms around an iris"></div>
+    </section>
+
+    <section aria-labelledby="sections">
+      <h2 id="sections">What will live here</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Basics Guide</h3>
+          <p>Learn the desktop: the dock, multitasking, settings, and installing apps.</p>
+          <span class="soon">Coming soon</span>
+        </article>
+        <article class="card">
+          <h3>Get Help</h3>
+          <p>Answers, troubleshooting steps, and where to ask when something is not working.</p>
+          <span class="soon">Coming soon</span>
+        </article>
+        <article class="card">
+          <h3>Get Involved</h3>
+          <p>Report bugs, translate, test builds, and contribute code and design.</p>
+          <span class="soon">Coming soon</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Oculus Desktop is built on Fedora Linux.</span>
+    <a href="https://github.com/oculus-desktop">github.com/oculus-desktop</a>
+  </footer>
+</div>
+</body>
+</html>
