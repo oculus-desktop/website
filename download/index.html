@@ -38,7 +38,10 @@ fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promis
   for (const f of d.files) {
     const a = document.createElement('article'); a.className = 'card';
     const h = document.createElement('h3'), l = document.createElement('a');
-    l.href = f.url; l.textContent = f.name; h.append(l);
+    const split = d.files.some(o => o.name.startsWith(f.name + '.part'));
+    l.textContent = f.name;
+    if (split) { h.append(f.name + ' (join the parts below; checksum of the joined file)'); }
+    else { l.href = f.url; h.append(l); }
     const p = document.createElement('p'); p.textContent = 'SHA-256: ' + f.sha256; p.style.wordBreak = 'break-all';
     a.append(h, p); box.append(a);
   }
