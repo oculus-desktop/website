@@ -27,9 +27,9 @@
         <li><strong>Write the ISO to a USB drive</strong> (8&nbsp;GB or larger) with
           <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode) or
           <code>sudo dd if=oculus-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>.</li>
-        <li><strong>Boot the USB drive</strong> in UEFI mode (use your firmware's boot menu). The live desktop starts and the installer opens.</li>
+        <li><strong>Boot the USB drive</strong> in UEFI mode (use your firmware's boot menu). The installer opens.</li>
         <li><strong>Run the installer.</strong> Pick a language and keyboard, choose a disk, and optionally encrypt it.
-          Installing erases the chosen disk. The operating system is on the USB drive, so no internet connection is needed.</li>
+          Installing erases the chosen disk. The USB drive holds only the installer; Oculus Desktop (about 5&nbsp;GB) is downloaded while it installs, so connect to the internet first (a wired connection works without any setup).</li>
         <li><strong>Restart, remove the USB drive, and set up your account.</strong> On first boot you create your user name and password;
           there is no default login.</li>
       </ol>
@@ -66,7 +66,7 @@
 </div>
 <script>
 const KIND = {
-  iso:   {title: 'Installer (live ISO)', blurb: 'Boot it from a USB drive to try Oculus Desktop or install it on a computer. Works offline.'},
+  iso:   {title: 'Network installer (ISO)', blurb: 'A small installer (about 1\u00a0GB) to boot from a USB drive. It downloads Oculus Desktop while installing, so it needs an internet connection.'},
   qcow2: {title: 'Virtual machine disk (QCOW2)', blurb: 'A ready-to-boot disk for virt-manager, GNOME Boxes or QEMU. It is compressed with xz.'}
 };
 fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
