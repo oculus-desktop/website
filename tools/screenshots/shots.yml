@@ -1,0 +1,15 @@
+# Source of truth for every screenshot used on the site.
+# Output: assets/shots/<id>-{light,dark}-{1x,2x}.webp (made by process.py)
+persona: {name: Alex Rivera, user: alex, host: oculus}
+resolution: 1920x1080
+shots:
+  hero-menu:
+    page: /
+    alt: The Oculus Desktop with the Applications menu open, listing the default apps and a search field.
+    caption: The default desktop with the Applications menu open.
+  installer-language:
+    page: /basics/install/
+    alt: The Oculus Desktop installer asking you to select a language.
+  installer-encrypt:
+    page: /basics/install/
+    alt: The installer's Enable Drive Encryption step, with an optional encryption password and a Don't Encrypt button.
