@@ -1,0 +1,12 @@
+{
+  "main": [
+    {"title": "Basics", "href": "/basics/"},
+    {"title": "Get Help", "href": "/help/"},
+    {"title": "Get Involved", "href": "/get-involved/"}
+  ],
+  "cta": {"title": "Download", "href": "/download/"},
+  "footer": [
+    {"title": "github.com/oculus-desktop", "href": "https://github.com/oculus-desktop"},
+    {"title": "Credits", "href": "/credits/"}
+  ]
+}

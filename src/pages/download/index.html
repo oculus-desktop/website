@@ -1,20 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Oculus Desktop</title>
-<meta name="description" content="Download the Oculus Desktop live installer ISO or the virtual machine image.">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <a class="home" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>oculus<em>desktop</em></span></a>
-  </header>
-  <main>
+---
+title: 'Download Oculus Desktop'
+description: 'Download the Oculus Desktop live installer ISO or the virtual machine image.'
+---
+  <main id="main">
     <section class="page dl">
       <h1>Download Oculus Desktop</h1>
       <p class="lead" id="status">Loading the latest release…</p>
@@ -51,19 +39,8 @@
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
     </section>
   </main>
-  <footer>
-    <a class="remix" href="https://fedoraproject.org/"><picture>
-      <source srcset="/assets/Fedora-Remix-Black-Blue.png" media="(prefers-color-scheme: dark)">
-      <img src="/assets/Fedora-Remix-Transparent-Blue.png" alt="Fedora Remix" width="109" height="54">
-    </picture></a>
-    <a href="https://github.com/oculus-desktop">github.com/oculus-desktop</a>
-    <a href="/credits/">Credits</a>
-    <div class="legal">
-      <p>Oculus Desktop includes modified Fedora software and is not provided or supported by the Fedora Project. Unmodified Fedora software is available from the <a href="https://fedoraproject.org/">Fedora Project website</a>.</p>
-      <p>Oculus Desktop is an independent project and is not affiliated with or endorsed by the Fedora Project, Red Hat, Inc. or elementary, Inc. Fedora, the Infinity design logo and Fedora Remix are trademarks of Red Hat, Inc.</p>
-    </div>
-  </footer>
-</div>
+
+
 <script>
 const KIND = {
   iso:   {title: 'Network installer (ISO)', blurb: 'A small installer (about 1\u00a0GB) to boot from a USB drive. It downloads Oculus Desktop while installing, so it needs an internet connection.'},
@@ -110,5 +87,3 @@ fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promis
   document.getElementById('sumcmd').textContent = 'sha256sum -c SHA256SUMS --ignore-missing';
 }).catch(() => { document.getElementById('status').textContent = 'No release has been published yet.'; });
 </script>
-</body>
-</html>

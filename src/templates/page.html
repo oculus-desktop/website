@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+  <main id="main" class="page">
+    {%- if page.pill %}
+    <span class="pill">{{ page.pill }}</span>
+    {%- endif %}
+    <h1>{{ page.h1 or page.title }}</h1>
+    {%- if page.lead %}
+    <p class="lead">{{ page.lead }}</p>
+    {%- endif %}
+    {{ content }}
+    {%- if page.back %}
+    <a class="back" href="/">Back to the home page</a>
+    {%- endif %}
+  </main>
+{% endblock %}

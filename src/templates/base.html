@@ -3,37 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Oculus Desktop</title>
-<meta name="description" content="That page does not exist.">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header>
     <a class="home" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>oculus<em>desktop</em></span></a>
+    <nav aria-label="Main">
+      {%- for item in nav.main %}
+      <a href="{{ item.href }}"{% if page.url.startswith(item.href) %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+      <a class="btn" href="{{ nav.cta.href }}">{{ nav.cta.title }}</a>
+    </nav>
   </header>
-
-  <main class="page">
-    <span class="pill">404</span>
-    <h1>Page not found</h1>
-    <p class="lead">That page does not exist.</p>
-    <a class="back" href="/">Go to the home page</a>
-  </main>
-
+{% block body %}{% endblock %}
   <footer>
     <a class="remix" href="https://fedoraproject.org/"><picture>
       <source srcset="/assets/Fedora-Remix-Black-Blue.png" media="(prefers-color-scheme: dark)">
       <img src="/assets/Fedora-Remix-Transparent-Blue.png" alt="Fedora Remix" width="109" height="54">
     </picture></a>
-    <a href="https://github.com/oculus-desktop">github.com/oculus-desktop</a>
-    <a href="/credits/">Credits</a>
+    {%- for item in nav.footer %}
+    <a href="{{ item.href }}">{{ item.title }}</a>
+    {%- endfor %}
     <div class="legal">
       <p>Oculus Desktop includes modified Fedora software and is not provided or supported by the Fedora Project. Unmodified Fedora software is available from the <a href="https://fedoraproject.org/">Fedora Project website</a>.</p>
       <p>Oculus Desktop is an independent project and is not affiliated with or endorsed by the Fedora Project, Red Hat, Inc. or elementary, Inc. Fedora, the Infinity design logo and Fedora Remix are trademarks of Red Hat, Inc.</p>
     </div>
   </footer>
 </div>
+{% block scripts %}{% endblock %}
 </body>
 </html>
