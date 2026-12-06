@@ -1,8 +1,22 @@
 ---
 title: 'Get Help | Oculus Desktop'
-description: 'Answers and troubleshooting for Oculus Desktop, and where to ask when something is not working. This page is coming soon.'
+description: 'Answers and troubleshooting for Oculus Desktop, and where to ask when something is not working.'
+section: help
 h1: 'Get Help'
-lead: 'Answers and troubleshooting for Oculus Desktop, and where to ask when something is not working. This page is coming soon.'
-pill: 'Coming soon'
-back: true
+lead: 'Look it up, then ask, then report. In that order.'
 ---
+
+## 1. Look it up
+
+- **[FAQ](/help/faq/)** answers the common questions.
+- **[Troubleshooting](/help/troubleshooting/)** goes through problems by symptom.
+- **[Recovery](/help/recovery/)** covers rolling back and starting over.
+- The **[Basics Guide](/basics/)** explains how things work.
+
+## 2. Ask
+
+Open a question on [GitHub Issues](https://github.com/oculus-desktop/os-image/issues) and say what you tried. A discussion forum is planned.
+
+## 3. Report a bug
+
+If you found something broken, see [Report a bug](/help/report-a-bug/) for what to include.

@@ -16,7 +16,7 @@ The whole system is one signed image on a read-only root. Updates are downloaded
 A panel with an Applications menu, a dock, Multitasking view and Quick Settings, in a light or dark style. First start takes you through creating an account and a short welcome tour.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="900" height="640" loading="lazy" alt="The Create an Account screen shown the first time Oculus Desktop starts.">
+<img src="/assets/shots/firstrun-account-light-2x.webp" width="850" height="600" loading="lazy" alt="The Create an Account screen shown the first time Oculus Desktop starts.">
 </figure>
 
 ## Apps that respect you

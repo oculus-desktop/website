@@ -150,3 +150,16 @@ header nav a.btn{color:var(--bg)}
 .cmp-notes dd{margin:0;color:var(--muted)}
 .cmp-notes dd a{word-break:break-all;font-size:.8125rem}
 .cmp-notes .ours{color:var(--accent)}
+
+/* Docs section navigation */
+.secnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:.875rem}
+.secnav a{color:var(--muted);text-decoration:none}
+.secnav a:first-child{font-weight:600;color:var(--fg)}
+.secnav a[aria-current]{color:var(--accent);font-weight:600}
+.secnav a:hover{text-decoration:underline}
+kbd{font:inherit;font-size:.8125em;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface)}
+.steps-list{padding-left:1.25rem}
+.callout{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;background:var(--surface);margin:20px 0}
+.page img{max-width:100%;height:auto}
+.inset-row{margin:20px 0}
+.inset-row img{display:block;border-radius:10px;border:1px solid var(--line)}

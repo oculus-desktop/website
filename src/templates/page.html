@@ -4,6 +4,13 @@
     {%- if page.pill %}
     <span class="pill">{{ page.pill }}</span>
     {%- endif %}
+    {%- if page.section %}
+    {%- set sec = data.docs[page.section] %}
+    <nav class="secnav" aria-label="{{ sec.title }}">
+      <a href="{{ sec.home }}"{% if page.url == sec.home %} aria-current="page"{% endif %}>{{ sec.title }}</a>
+      {%- for it in sec.pages %}<a href="{{ it.href }}"{% if page.url == it.href %} aria-current="page"{% endif %}>{{ it.title }}</a>{% endfor %}
+    </nav>
+    {%- endif %}
     <h1>{{ page.h1 or page.title }}</h1>
     {%- if page.lead %}
     <p class="lead">{{ page.lead }}</p>

@@ -29,6 +29,10 @@ command or screen that proved it. Image under test: release `2026.12.05-1949`, Q
 | `powerprofilesctl` | run | command not found, no power-profile claim | 2026-12-05 |
 | Compare table, Oculus column | repo review + VM | Read-only root, local-user setup, sandbox permissions and public source were checked on the VM or in the repo. **Settings rollback and staged-update behaviour come from repo code and were not exercised in the VM**; image signing is checked at download, not at every boot. Re-test before release. | 2026-12-05 |
 | Compare table, peers | web research | `src/data/compare.json` holds the verdict, note and fetched source URLs for every peer cell. "Not confirmed" = no source found. Re-review each release. | 2026-12-05 |
+| Keyboard shortcuts on /basics/shortcuts/ | repo defaults | From the system's default settings in the repo. **Not exercised on the VM** (the guest lock screen stopped responding). Re-check each before release. | 2026-12-05 |
+| Update / rollback wording on /basics/updates/ and /help/recovery/ | repo strings | "Restart Now", "Restart to Apply Update" and the roll back option in Settings, System come from repo code, **not exercised on the VM**. | 2026-12-05 |
+| Troubleshooting steps | writing | `flatpak run`, `sudo bootc status`, `sudo bootc switch ...` are real commands; the NVIDIA key-enrollment wording is from the repo, not tested. | 2026-12-05 |
+| Screen Time | n/a | Pages say enforcement is unconfirmed. | 2026-12-05 |
 
 Still to check before the matching claims go live: `mokutil --sb-state`, `rpm -q shim-x64 grub2-efi-x64`,
 `rpm -q mesa-dri-drivers mesa-vulkan-drivers mesa-va-drivers`, `homectl inspect alex`, telemetry units and

@@ -80,7 +80,7 @@ def main():
         rel = f.relative_to(SRC / "pages")
         meta, body = split(f.read_text())
         url = url_for(rel)
-        page = {"url": url, "title": "", "description": "", "h1": "", "lead": "", "pill": "", "back": False, **meta}
+        page = {"url": url, "title": "", "description": "", "h1": "", "lead": "", "pill": "", "back": False, "section": "", **meta}
         ctx = {"page": page, "nav": data["nav"], "data": data}
         body = env.from_string(body).render(**ctx)
         if f.suffix == ".md":
@@ -102,7 +102,7 @@ def main():
     for i, app in enumerate(apps):
         url = f"/apps/{app['id']}/"
         page = {"url": url, "title": f"{app['name']} | Oculus Desktop", "description": app["pitch"],
-                "h1": "", "lead": "", "pill": "", "back": False}
+                "h1": "", "lead": "", "pill": "", "back": False, "section": ""}
         ctx = {"page": page, "nav": data["nav"], "data": data, "app": app,
                "prev": apps[i - 1], "next": apps[(i + 1) % len(apps)]}
         dest = OUT / "apps" / app["id"] / "index.html"

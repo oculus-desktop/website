@@ -1,0 +1,88 @@
+{
+ "basics": {
+  "title": "Basics Guide",
+  "home": "/basics/",
+  "pages": [
+   {
+    "title": "Install",
+    "href": "/basics/install/"
+   },
+   {
+    "title": "First steps",
+    "href": "/basics/first-steps/"
+   },
+   {
+    "title": "The desktop",
+    "href": "/basics/the-desktop/"
+   },
+   {
+    "title": "Apps",
+    "href": "/basics/apps/"
+   },
+   {
+    "title": "Updates",
+    "href": "/basics/updates/"
+   },
+   {
+    "title": "Stay safe",
+    "href": "/basics/stay-safe/"
+   },
+   {
+    "title": "Shortcuts",
+    "href": "/basics/shortcuts/"
+   },
+   {
+    "title": "Glossary",
+    "href": "/basics/glossary/"
+   }
+  ]
+ },
+ "help": {
+  "title": "Get Help",
+  "home": "/help/",
+  "pages": [
+   {
+    "title": "FAQ",
+    "href": "/help/faq/"
+   },
+   {
+    "title": "Troubleshooting",
+    "href": "/help/troubleshooting/"
+   },
+   {
+    "title": "Recovery",
+    "href": "/help/recovery/"
+   },
+   {
+    "title": "Report a bug",
+    "href": "/help/report-a-bug/"
+   }
+  ]
+ },
+ "involved": {
+  "title": "Get Involved",
+  "home": "/get-involved/",
+  "pages": [
+   {
+    "title": "Use and report",
+    "href": "/get-involved/use-and-report/"
+   },
+   {
+    "title": "Test builds",
+    "href": "/get-involved/test/"
+   },
+   {
+    "title": "Develop",
+    "href": "/get-involved/develop/"
+   },
+   {
+    "title": "Docs and website",
+    "href": "/get-involved/docs/"
+   },
+   {
+    "title": "Add an app",
+    "href": "/get-involved/add-an-app/"
+   }
+  ]
+ }
+}
