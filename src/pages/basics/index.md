@@ -6,6 +6,8 @@ h1: 'Basics Guide'
 lead: 'Your first hour with Oculus Desktop, in plain language.'
 ---
 
+{% include "search.html" %}
+
 Work through these in order, or jump to what you need.
 
 1. **[Install](/basics/install/)**: put Oculus Desktop on a computer.

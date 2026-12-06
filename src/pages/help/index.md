@@ -6,6 +6,8 @@ h1: 'Get Help'
 lead: 'Look it up, then ask, then report. In that order.'
 ---
 
+{% include "search.html" %}
+
 ## 1. Look it up
 
 - **[FAQ](/help/faq/)** answers the common questions.

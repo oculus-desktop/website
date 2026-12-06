@@ -1,5 +1,5 @@
 ---
-title: 'Apps | Oculus Desktop'
+title: 'Using apps | Oculus Desktop'
 description: 'The apps included with Oculus Desktop and how to find, install, update and remove more in Software.'
 section: basics
 h1: 'Apps'

@@ -14,6 +14,7 @@ home page. Jinja2 runs over every page body, so pages can use {{ data.* }}.
 Static files (assets/, CNAME, downloads.json, favicon.svg) are copied as is.
 """
 import hashlib
+import html as html_lib
 import json
 import re
 import shutil
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "_site"
 STATIC = ["assets", "CNAME", "downloads.json", "favicon.svg"]
+TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
 FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -37,6 +39,8 @@ def load_data():
     for f in ("site.css", "carousel.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
+    d["origin"] = "https://oculusdesktop.com"
+    d["downloads"] = json.loads((ROOT / "downloads.json").read_text())
     return d
 
 
@@ -74,6 +78,7 @@ def main():
             shutil.copy2(s, OUT / name)
 
     count = 0
+    entries = []
     for f in sorted((SRC / "pages").rglob("*")):
         if f.suffix not in (".md", ".html"):
             continue
@@ -97,6 +102,8 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html)
         count += 1
+        if url not in ("/404/", "/download/"):
+            entries.append((url, page["title"], page["description"], body))
     # One page per app, from src/templates/app.html and src/data/apps.json.
     apps = data["apps"]
     for i, app in enumerate(apps):
@@ -107,8 +114,21 @@ def main():
                "prev": apps[i - 1], "next": apps[(i + 1) % len(apps)]}
         dest = OUT / "apps" / app["id"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(env.get_template("app.html").render(**ctx))
+        html = env.get_template("app.html").render(**ctx)
+        dest.write_text(html)
         count += 1
+        entries.append((url, page["title"], page["description"], html.split("<main", 1)[1].split("</main>", 1)[0]))
+    # sitemap, robots, search index
+    origin = data["origin"]
+    urls = sorted(u for u, *_ in entries) + ["/download/"]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{origin}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n")
+    index = []
+    for u, title, desc, body in entries:
+        text = re.sub(r"\s+", " ", html_lib.unescape(TAGS.sub(" ", body))).strip()
+        index.append({"u": u, "t": title.split(" | ")[0], "d": desc, "x": text[:4000]})
+    (OUT / "search-index.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     print(f"built {count} pages into {OUT}")
 
 
