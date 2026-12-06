@@ -73,20 +73,16 @@
     },
     {
      "peer": "GNOME",
-     "v": "Partly",
-     "cls": "partly",
-     "note": "GNOME OS (a preview and nightly image, not a general-purpose stable OS) uses systemd-sysupdate and keeps two OS versions. Rollback is done from the boot menu or with a command, not one step in Settings. Distributions that ship GNOME do not do this.",
-     "sources": [
-      "https://os.gnome.org/docs/using.html",
-      "https://os.gnome.org/",
-      "https://gitlab.gnome.org/GNOME/gnome-software/-/merge_requests/2004"
-     ]
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "GNOME is a desktop, not an operating system. How the system is updated and rolled back, and whether the root is read-only and verified, is decided by the distribution that ships it.",
+     "sources": []
     },
     {
      "peer": "KDE",
      "v": "n/a",
      "cls": "n-a",
-     "note": "Plasma is a desktop shell, not an OS image; KDE describes it as 'a Desktop' running on a Linux distribution. System image updates and rollback are distro-level (not checked here).",
+     "note": "KDE Plasma is a desktop, not an operating system. How the system is updated and rolled back, and whether the root is read-only and verified, is decided by the distribution that ships it.",
      "sources": [
       "https://kde.org/plasma-desktop/",
       "https://kde.org/announcements/"
@@ -151,20 +147,16 @@
     },
     {
      "peer": "GNOME",
-     "v": "Partly",
-     "cls": "partly",
-     "note": "Codethink (2024) states the OSTree variant is 'immutable (read-only)' and that a bootloader-to-userspace trust chain is a goal of the sysupdate migration, not stated as current. GNOME OS user guide does not mention Secure Boot/signing. A search result listed a GNOME OS 'experimental sysupdate image with secure boot' MR (page not fetchable), so signed-by-default is unconfirmed.",
-     "sources": [
-      "http://www.codethink.co.uk/articles/2024/GNOME-OS-systemd-sysupdate/",
-      "https://discourse.gnome.org/t/why-did-gnome-os-choose-systemd-sysupdate-over-bootc/24642",
-      "https://os.gnome.org/docs/using.html"
-     ]
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "GNOME is a desktop, not an operating system. How the system is updated and rolled back, and whether the root is read-only and verified, is decided by the distribution that ships it.",
+     "sources": []
     },
     {
      "peer": "KDE",
      "v": "n/a",
      "cls": "n-a",
-     "note": "Root filesystem and its signing are determined by the distro, not by Plasma. KDE pages checked make no claim about it.",
+     "note": "KDE Plasma is a desktop, not an operating system. How the system is updated and rolled back, and whether the root is read-only and verified, is decided by the distribution that ships it.",
      "sources": [
       "https://kde.org/plasma-desktop/"
      ]
@@ -222,22 +214,25 @@
     },
     {
      "peer": "GNOME",
-     "v": "Partly",
-     "cls": "partly",
-     "note": "GNOME OS: sysupdate downloads the new image into its final slot and 'you can reboot into the new image' afterward (user guide); old version stays bootable. Whether GNOME Software downloads in background and defers restart on GNOME OS is not documented. Distro-level behavior varies and was not checked.",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Upstream GNOME Software feature, backed by PackageKit/systemd offline updates. GSettings org.gnome.software 'download-updates' defaults to true: updates are downloaded in the background and, for PackageKit, 'prepared' (gs-plugin-packagekit re-prepares the update automatically after the prepared-update file is removed). Nothing is applied until the user clicks 'Restart & Update' in the Updates page (the plugin then calls PackageKit Offline.Trigger with action reboot, creating /system-update); updates that need no reboot may be installed automatically. The user can cancel a pending offline update before reboot. Notifications about auto-updates are controlled by 'download-updates-notify'; 'allow-updates=false' hides the whole panel. Distro-dependent: it requires the PackageKit backend with offline-update support (pk-offline-update service, systemd system-update target) and a distro that ships those; Fedora and Ubuntu do, while distros using other backends (e.g. flatpak-only, rpm-ostree, apt without offline trigger) behave differently. Distros may override the gschema defaults. Flatpak updates are separate and apply without reboot. (Note: I read current main source as the GNOME 51 release source was not separately checked; behaviour has been stable for years.)",
      "sources": [
-      "https://os.gnome.org/docs/using.html",
-      "https://discourse.gnome.org/t/why-did-gnome-os-choose-systemd-sysupdate-over-bootc/24642"
+      "https://gitlab.gnome.org/GNOME/gnome-software/-/raw/main/data/org.gnome.software.gschema.xml",
+      "https://gitlab.gnome.org/GNOME/gnome-software/-/raw/main/plugins/packagekit/gs-plugin-packagekit.c",
+      "https://gitlab.gnome.org/GNOME/gnome-software/-/raw/main/src/gs-update-monitor.c"
      ]
     },
     {
      "peer": "KDE",
-     "v": "n/a",
-     "cls": "n-a",
-     "note": "Update staging/reboot behaviour is distro and package-manager level. Discover is the KDE front-end; the Discover pages fetched (userbase.kde.org/Discover, Plasma 6.8 and 6.5 announcements) do not describe offline/staged updates, so no Plasma-level claim is made.",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Discover (PackageKit backend) supports staged offline updates, but it is opt-in and not the default. PackageKitUpdater downloads only (OnlyDownload flag), then triggers PackageKit offline update with reboot or power-off action and shows 'Updates will be installed after the system is restarted' with the text 'You can keep using the system if you're not ready to restart yet' and a 'Restart and Install Updates' button, so the user picks when to restart. However m_useOfflineUpdates is read from discoverrc [Software] UseOfflineUpdates, default false (set via kwriteconfig6 or distro config); distro upgrades always use offline mode. Without it, Discover applies updates online immediately when the user clicks Update (restart only if needed). Discover Notifier can also do 'unattended' automatic updates (UseUnattendedUpdates setting, only on ethernet/wifi, not while Discover runs), which is not the same as background download-only staging. Distro-dependent: needs the PackageKit backend with offline-update support, and distros (e.g. Fedora KDE, openSUSE Kalpa/Aeon-style, Kubuntu) choose whether to set UseOfflineUpdates; Fedora/openSUSE KDE ship PackageKit offline, others differ. Source files read are from master, not a tagged 6.8.",
      "sources": [
-      "https://userbase.kde.org/Discover",
-      "https://kde.org/announcements/plasma/6/6.5.0/"
+      "https://invent.kde.org/plasma/discover/-/raw/master/libdiscover/backends/PackageKitBackend/PackageKitUpdater.cpp",
+      "https://invent.kde.org/plasma/discover/-/raw/master/libdiscover/resources/ResourcesUpdatesModel.cpp",
+      "https://invent.kde.org/plasma/discover/-/raw/master/discover/qml/UpdatesPage.qml",
+      "https://invent.kde.org/plasma/discover/-/raw/master/notifier/DiscoverNotifier.cpp"
      ]
     },
     {
@@ -292,18 +287,22 @@
      "peer": "GNOME",
      "v": "Yes",
      "cls": "yes",
-     "note": "gnome-initial-setup in new-user mode creates a local account (pages: Language, Keyboard, Network, Privacy, Timezone, Account, Password, Summary); no online-account page listed in its README. Behavior of GNOME OS's own first boot is not documented in sources fetched; distro installers vary.",
+     "note": "gnome-initial-setup (main branch) page table is welcome, language, keyboard, network, privacy, timezone, software, account, password, (parental controls), summary. There is no online-accounts (GOA) page in the current page list. The account page offers a local-user mode (UM_LOCAL) and an enterprise-login mode (UM_ENTERPRISE); the default path creates a local user with a password via AccountsService, so no online account or sign-in is needed. The network page is not mandatory. Distros can skip pages through the vendor.conf 'skip' list, and distro installers (e.g. Anaconda/Calamares/Ubiquity) often replace the user-creation step entirely, so what a user sees on a given distro depends on the distro. Caveat: I did not locate a GNOME 51 tagged release; checked main.",
      "sources": [
-      "https://github.com/GNOME/gnome-initial-setup/"
+      "https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/raw/main/gnome-initial-setup/gnome-initial-setup.c",
+      "https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/raw/main/gnome-initial-setup/pages/account/gis-account-page.c",
+      "https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/raw/main/gnome-initial-setup/gis-driver.c"
      ]
     },
     {
      "peer": "KDE",
-     "v": "n/a",
-     "cls": "n-a",
-     "note": "Plasma has no OS installer or account setup; initial setup is done by the distro installer. Plasma itself has no account requirement found in KDE sources.",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Plasma Setup (formerly KISS, first released with Plasma 6.6) is KDE's first-boot wizard. Its README lists features: user account creation (local), language, keyboard layout, time zone and network configuration; no online-account sign-in is part of it. It is aimed at OEM/pre-installed or refurbished machines where the installer left no user; it separates installation from account creation. Which path a user sees depends on the distro: most distro installers (Calamares, Anaconda, Debian installer) create the local user during installation and Plasma Setup does not run; Fedora KDE has proposed/moved to deferring accounts to first boot via Plasma Setup. plasma-welcome (the post-login Welcome Center) is informational and offers optional links (e.g. KDE Account/online accounts) but requires nothing. I did not verify Plasma 6.8 release notes specifically; README is from master.",
      "sources": [
-      "https://kde.org/plasma-desktop/"
+      "https://invent.kde.org/plasma/plasma-setup/-/raw/master/README.md",
+      "https://planet.kde.org/kristen-mcwilliam-2026-02-17-plasma-setup-released/",
+      "https://fedoraproject.org/wiki/Changes/Unified_KDE_OOBE"
      ]
     },
     {
@@ -360,7 +359,7 @@
      "peer": "GNOME",
      "v": "Partly",
      "cls": "partly",
-     "note": "Settings has an Applications panel showing Flatpak permissions per app (GNOME 3.32 design: files, system integration, notifications, link to Privacy). A GNOME Discourse thread (Nov 2022, GNOME 43) says Flatpak static permissions were displayed but not editable in Settings; no GNOME 50/51 source found changing that. GNOME 51 release notes only say Software shows a fuller Flatpak permission list before install. Only Flatpak apps are sandboxed; distro-packaged apps are not.",
+     "note": "Flatpak apps are sandboxed, and Settings has an Applications panel that shows each one's permissions. Apps installed as ordinary distribution packages are not sandboxed, and that depends on your distribution.",
      "sources": [
       "https://www.omgubuntu.co.uk/2019/02/gnome-3-32-gives-users-more-say-on-what-apps-can-access",
       "https://discourse.gnome.org/t/gnome-application-settings-should-include-flatpak-permissions/12359",
@@ -431,7 +430,7 @@
      "peer": "GNOME",
      "v": "Yes",
      "cls": "yes",
-     "note": "GNOME Shell is GPL-2.0-or-later with build docs in-repo; GNOME OS build definitions are in GNOME/gnome-build-meta on GitLab (page confirmed to exist, license text not retrieved).",
+     "note": "GNOME Shell is GPL-2.0-or-later and the project documents how to build it from source.",
      "sources": [
       "https://github.com/GNOME/gnome-shell",
       "https://gitlab.gnome.org/GNOME/gnome-build-meta"
