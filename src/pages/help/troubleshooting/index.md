@@ -42,4 +42,4 @@ Restarting applies a staged update. If the new system isn't right, roll back fro
 
 ## Still stuck?
 
-Ask on [GitHub Issues](https://github.com/oculus-desktop/os-image/issues), or see [Report a bug](/help/report-a-bug/).
+Ask in [GitHub Discussions](https://github.com/oculus-desktop/os-image/discussions), or see [Report a bug](/help/report-a-bug/).

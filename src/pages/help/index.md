@@ -17,7 +17,7 @@ lead: 'Look it up, then ask, then report. In that order.'
 
 ## 2. Ask
 
-Open a question on [GitHub Issues](https://github.com/oculus-desktop/os-image/issues) and say what you tried. A discussion forum is planned.
+Ask in [GitHub Discussions](https://github.com/oculus-desktop/os-image/discussions) and say what you tried. Questions and ideas are both welcome.
 
 ## 3. Report a bug
 
