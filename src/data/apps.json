@@ -1,0 +1,143 @@
+[
+  {
+    "id": "music",
+    "name": "Music",
+    "category": "Media",
+    "pitch": "Play the music you already have, simply.",
+    "features": [
+      "Open files or folders and Music builds a play queue from them.",
+      "Search inside the queue to jump to a track.",
+      "Shuffle and repeat.",
+      "MP3 plays out of the box, with no extra codecs to install."
+    ],
+    "privacy": "Reads your Music folder and cannot change it. No network access.",
+    "perms": {"network": false, "files": "Music folder, read-only", "devices": "Graphics"},
+    "shot": {"id": "apps-music-main", "w": 670, "h": 496, "alt": "Music playing Bossa Antigua by Kevin MacLeod, with a play queue on the left that has a search field, Open Files and Clear Queue, and previous, pause and next buttons on the right."},
+    "shot2": {"id": "apps-music-detail", "w": 670, "h": 496, "alt": "Music with \u201cmo\u201d typed into the queue search, leaving only the matching track, Monkeys Spinning Monkeys."},
+    "credit": "Sample music: Kevin MacLeod (incompetech.com), licensed CC BY 4.0."
+  },
+  {
+    "id": "web",
+    "name": "Web",
+    "category": "Internet",
+    "pitch": "A browser that fits in and stays in its lane.",
+    "features": [
+      "Tabs, bookmarks and one search and address bar for sites, bookmarks and open tabs.",
+      "A new-tab page that collects the sites you visit most.",
+      "Runs in a Flatpak sandbox: it can reach the network and your Downloads folder, and nothing else in your home.",
+      "Based on GNOME Web (Epiphany 51)."
+    ],
+    "privacy": "Network access and your Downloads folder. It may ask the location service where you are when a site requests it.",
+    "perms": {"network": true, "files": "Downloads folder", "devices": "Graphics"},
+    "shot": {"id": "apps-web-main", "w": 1920, "h": 1080, "alt": "Web showing the Wikipedia article about the Moon, with three tabs open along the top."},
+    "credit": "Page shown: the Wikipedia article “Moon”, text licensed CC BY-SA 4.0 by its contributors."
+  },
+  {
+    "id": "mail",
+    "name": "Mail",
+    "category": "Internet",
+    "pitch": "Your inboxes, in one calm place.",
+    "features": [
+      "Works with the mail accounts you add to your desktop.",
+      "Shares accounts and contacts with Calendar, so you add them once.",
+      "Sandboxed: no access to your home folder."
+    ],
+    "privacy": "Talks to your mail servers and nothing else. It cannot read your home folder.",
+    "perms": {"network": true, "files": "Its own temporary folder", "devices": "None"},
+    "shot": null,
+    "credit": ""
+  },
+  {
+    "id": "photos",
+    "name": "Photos",
+    "category": "Media",
+    "pitch": "Your pictures, organised by when you took them.",
+    "features": [
+      "Photos are grouped into events by year, month and day.",
+      "Library, Raw Photos, Last Import and Trash, so nothing is lost by accident.",
+      "Search, undo and redo, and a zoom slider for the grid.",
+      "Finds pictures anywhere in your home folder and on removable drives."
+    ],
+    "privacy": "Works on your own files, in your own home folder and drives. No network access.",
+    "perms": {"network": false, "files": "Home folder and removable drives", "devices": "Graphics"},
+    "shot": {"id": "apps-photos-main", "w": 1920, "h": 1080, "alt": "Photos showing a grid of space and Earth pictures, with a Library and Events sidebar and a photo count."},
+    "credit": "Sample photos: NASA Image and Video Library, public domain."
+  },
+  {
+    "id": "videos",
+    "name": "Videos",
+    "category": "Media",
+    "pitch": "Press play. Pick up where you left off.",
+    "features": [
+      "Replay your last video in one click, or browse your library.",
+      "Playback controls that stay out of the way and reappear when you move the mouse.",
+      "Ogg Theora video plays out of the box."
+    ],
+    "privacy": "Reads your Videos folder. No network access.",
+    "perms": {"network": false, "files": "Videos folder", "devices": "Graphics"},
+    "shot": {"id": "apps-videos-main", "w": 1020, "h": 700, "alt": "Videos playing an animated film, with playback controls along the bottom."},
+    "credit": "Sample video: Big Buck Bunny, © Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0."
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "category": "Productivity",
+    "pitch": "See the month, plan the week.",
+    "features": [
+      "A month view next to an agenda of what is on today, tomorrow and next week.",
+      "Repeating events and reminders, with a place and a note on every event.",
+      "Open an <code>.ics</code> file from Files to import it into the calendar you choose.",
+      "Shares accounts with Mail and Tasks."
+    ],
+    "privacy": "Syncs only with the accounts you add. It may use the location service and shows notifications for reminders.",
+    "perms": {"network": true, "files": "None", "devices": "Graphics"},
+    "shot": {"id": "apps-calendar-main", "w": 1920, "h": 1080, "alt": "Calendar showing December 2026 with events on most days and an agenda for the coming week on the right."},
+    "credit": "Sample events are fictional."
+  },
+  {
+    "id": "files",
+    "name": "Files",
+    "category": "Utilities",
+    "pitch": "Find it, open it, tidy it.",
+    "features": [
+      "Icon, list and column views, with a preview of the selected file.",
+      "Tabs and a sidebar of bookmarks, drives and the network.",
+      "Connect to a server or browse the network from the sidebar.",
+      "Trash keeps deleted files until you empty it."
+    ],
+    "privacy": "Part of the system, so it works with your files directly. It reaches the network only for servers you connect to.",
+    "perms": {"network": null, "files": "Everything you can open", "devices": "n/a (system app)"},
+    "shot": {"id": "apps-files-main", "w": 1020, "h": 700, "alt": "Files in column view showing a Documents folder, a Trip folder and a list of document files."},
+    "credit": "Sample files are fictional."
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "category": "Developer",
+    "pitch": "A friendly terminal for real work.",
+    "features": [
+      "Tabs, with each tab named after its folder.",
+      "Search the scrollback.",
+      "Runs the same commands you would anywhere: <code>podman</code> and <code>toolbox</code> are on the system, and <code>sudo bootc status</code> shows your image."
+    ],
+    "privacy": "Nothing leaves your machine unless a command you run sends it. It runs as you, with your permissions.",
+    "perms": {"network": null, "files": "Everything you can open", "devices": "n/a (system app)"},
+    "shot": {"id": "apps-terminal-main", "w": 1040, "h": 716, "alt": "Terminal showing the podman version and the output of sudo bootc status for the running image."},
+    "credit": ""
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "category": "Media",
+    "pitch": "Point, shoot, done.",
+    "features": [
+      "Photo and video modes, with a single switch between them.",
+      "A self-timer for photos.",
+      "Saves to your Pictures and Videos folders."
+    ],
+    "privacy": "Uses the camera when you open it. Saves only to Pictures and Videos. No network access.",
+    "perms": {"network": false, "files": "Pictures and Videos folders", "devices": "Cameras"},
+    "shot": null,
+    "credit": ""
+  }
+]

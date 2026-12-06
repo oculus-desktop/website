@@ -1,0 +1,6 @@
+{% macro shot(s, lazy=true) -%}
+<img src="/assets/shots/{{ s.id }}-dark-2x.webp"
+     srcset="/assets/shots/{{ s.id }}-dark-1x.webp {{ s.w // 2 }}w, /assets/shots/{{ s.id }}-dark-2x.webp {{ s.w }}w"
+     sizes="(min-width: 1040px) {{ s.w }}px, 100vw" width="{{ s.w }}" height="{{ s.h }}"{% if lazy %} loading="lazy"{% endif %}
+     alt="{{ s.alt }}">
+{%- endmacro %}

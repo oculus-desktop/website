@@ -1,0 +1,20 @@
+---
+title: 'Apps | Oculus Desktop'
+description: 'The apps that come with Oculus Desktop: Music, Web, Mail, Photos, Videos, Calendar, Files, Terminal and Camera.'
+layout: page
+h1: 'Apps'
+lead: 'Everything you need on day one, and every app tells you what it can access.'
+---
+<div class="grid appgrid">
+{%- for app in data.apps %}
+  <article class="card">
+    <h3><a href="/apps/{{ app.id }}/">{{ app.name }}</a></h3>
+    <p>{{ app.pitch }}</p>
+    <span class="pill">{{ app.category }}</span>
+  </article>
+{%- endfor %}
+</div>
+
+## Also included
+
+Calculator, Tasks and Screenshot come preinstalled, and the system has Software for finding more apps, System Monitor for seeing what your computer is doing, and System Settings.

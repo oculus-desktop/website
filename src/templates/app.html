@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import shot %}
+{% block body %}
+  <main id="main" class="page app">
+    <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; {{ app.category }}</p>
+    <h1>{{ app.name }}</h1>
+    <p class="lead">{{ app.pitch }}</p>
+    {%- if app.shot %}
+    <figure class="stage">{{ shot(app.shot, lazy=false) }}
+      {%- if app.credit %}<figcaption>{{ app.credit }}</figcaption>{% endif %}</figure>
+    {%- endif %}
+    <h2>What it does</h2>
+    <ul class="feat">{% for f in app.features %}<li>{{ f }}</li>{% endfor %}</ul>
+    {%- if app.get("shot2") %}
+    <figure class="stage">{{ shot(app.get("shot2")) }}</figure>
+    {%- endif %}
+    <h2>How it treats your privacy</h2>
+    <p>{{ app.privacy }}</p>
+    <table class="perms">
+      <caption class="sr">What {{ app.name }} is allowed to access</caption>
+      <tr><th scope="row">Network</th><td>{% if app.perms.network is none %}Only for servers you connect to{% elif app.perms.network %}Yes{% else %}No{% endif %}</td></tr>
+      <tr><th scope="row">Files</th><td>{{ app.perms.files }}</td></tr>
+      <tr><th scope="row">Devices</th><td>{{ app.perms.devices }}</td></tr>
+    </table>
+    {%- if not app.shot %}<p class="fine">A screenshot of {{ app.name }} will be added soon.</p>{% endif %}
+    <nav class="pn" aria-label="Other apps"><a href="/apps/{{ prev.id }}/">&larr; {{ prev.name }}</a><a href="/apps/{{ next.id }}/">{{ next.name }} &rarr;</a></nav>
+  </main>
+{% endblock %}

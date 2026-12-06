@@ -1,5 +1,6 @@
 {
   "main": [
+    {"title": "Apps", "href": "/apps/"},
     {"title": "Basics", "href": "/basics/"},
     {"title": "Get Help", "href": "/help/"},
     {"title": "Get Involved", "href": "/get-involved/"}

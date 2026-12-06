@@ -91,6 +91,18 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html)
         count += 1
+    # One page per app, from src/templates/app.html and src/data/apps.json.
+    apps = data["apps"]
+    for i, app in enumerate(apps):
+        url = f"/apps/{app['id']}/"
+        page = {"url": url, "title": f"{app['name']} | Oculus Desktop", "description": app["pitch"],
+                "h1": "", "lead": "", "pill": "", "back": False}
+        ctx = {"page": page, "nav": data["nav"], "data": data, "app": app,
+               "prev": apps[i - 1], "next": apps[(i + 1) % len(apps)]}
+        dest = OUT / "apps" / app["id"] / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template("app.html").render(**ctx))
+        count += 1
     print(f"built {count} pages into {OUT}")
 
 

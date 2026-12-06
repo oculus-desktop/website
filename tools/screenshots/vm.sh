@@ -3,6 +3,7 @@
 #   vm.sh shot <name>        capture the display to $RAW/<name>.png
 #   vm.sh key KEY [KEY...]   send keys (Linux key names, e.g. KEY_TAB KEY_ENTER)
 #   vm.sh type "text"        type ASCII text
+#   vm.sh super N            Super+N (launch dock item N)
 #   vm.sh move|click X Y      pointer in 1920x1080 pixel coordinates
 set -euo pipefail
 DOM=${DOM:-oculus}
@@ -14,21 +15,14 @@ case "${1:-}" in
         "$PY" -c "import sys;from PIL import Image;Image.open(sys.argv[1]).save(sys.argv[2])" "$RAW/$2.ppm" "$RAW/$2.png"
         rm -f "$RAW/$2.ppm"; echo "$RAW/$2.png" ;;
   key)  shift; for k in "$@"; do virsh send-key "$DOM" "$k" >/dev/null; sleep 0.15; done ;;
-  type) shift; s="$*"
-        for ((i=0;i<${#s};i++)); do c="${s:$i:1}"; sh=""
-          case "$c" in
-            [a-z]) k="KEY_${c^^}";; [A-Z]) k="KEY_${c}"; sh=1;;
-            [0-9]) k="KEY_$c";; " ") k=KEY_SPACE;; ".") k=KEY_DOT;; "-") k=KEY_MINUS;; "@") k=KEY_2; sh=1;;
-            *) echo "unsupported char: $c" >&2; exit 1;;
-          esac
-          if [ -n "$sh" ]; then virsh send-key "$DOM" KEY_LEFTSHIFT "$k" >/dev/null; else virsh send-key "$DOM" "$k" >/dev/null; fi
-          sleep 0.1; done ;;
+  type) shift; exec python3 "$(dirname "$0")/typekeys.py" "$DOM" "$@" ;;
   move|click) cmd=$1; x=$2; y=$3
         ax=$(( x * 32767 / 1919 )); ay=$(( y * 32767 / 1079 ))
         q(){ virsh qemu-monitor-command "$DOM" "$1" >/dev/null; }
         q "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[{\"type\":\"abs\",\"data\":{\"axis\":\"x\",\"value\":$ax}},{\"type\":\"abs\",\"data\":{\"axis\":\"y\",\"value\":$ay}}]}}"
-        if [ "$cmd" = click ]; then sleep 0.2
+        if [ "$cmd" = click ]; then sleep 0.7
           q '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":true,"button":"left"}}]}}'; sleep 0.1
           q '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":false,"button":"left"}}]}}'; fi ;;
-  *) sed -n '2,8p' "$0"; exit 2 ;;
+  super) shift; virsh send-key "$DOM" KEY_LEFTMETA "KEY_$1" >/dev/null ;;
+  *) sed -n '2,9p' "$0"; exit 2 ;;
 esac

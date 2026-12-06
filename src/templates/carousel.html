@@ -1,0 +1,22 @@
+{% from "macros.html" import shot %}
+<section id="apps" class="carousel" aria-labelledby="car-h">
+  <h2 id="car-h">Apps that come with it</h2>
+  <p class="lead">A full set of everyday apps is installed from the start. Every one runs in the background of your life, not in the way.</p>
+  <div class="slides">
+  {%- for app in data.apps if app.shot %}
+    <article class="slide" id="app-{{ app.id }}" data-name="{{ app.name }}">
+      <div class="slide-text">
+        <h3>{{ app.name }}</h3>
+        <p class="pitch">{{ app.pitch }}</p>
+        <ul>{% for f in app.features %}<li>{{ f }}</li>{% endfor %}</ul>
+        <p class="privacy"><strong>Privacy.</strong> {{ app.privacy }}</p>
+        <p><a href="/apps/{{ app.id }}/">More about {{ app.name }}</a></p>
+      </div>
+      <figure class="stage">{{ shot(app.shot, lazy=not loop.first) }}
+        {%- if app.credit %}<figcaption>{{ app.credit }}</figcaption>{% endif %}</figure>
+    </article>
+  {%- endfor %}
+  </div>
+  <p class="fine">Also included: Calculator, Tasks and Screenshot, plus System Monitor and Software. <a href="/apps/">See every app</a>.</p>
+</section>
+<script src="/assets/carousel.js" defer></script>
