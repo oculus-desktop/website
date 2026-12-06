@@ -3,6 +3,7 @@
 {% block body %}
   <main id="main" class="page app">
     <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; {{ app.category }}</p>
+    <img class="appicon" src="/assets/icons/{{ app.id }}.svg" width="72" height="72" alt="">
     <h1>{{ app.name }}</h1>
     <p class="lead">{{ app.pitch }}</p>
     {%- if app.shot %}

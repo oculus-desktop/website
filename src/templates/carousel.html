@@ -4,7 +4,7 @@
   <p class="lead">A full set of everyday apps is installed from the start. Every one runs in the background of your life, not in the way.</p>
   <div class="slides">
   {%- for app in data.apps if app.shot %}
-    <article class="slide" id="app-{{ app.id }}" data-name="{{ app.name }}">
+    <article class="slide" id="app-{{ app.id }}" data-name="{{ app.name }}" data-icon="/assets/icons/{{ app.id }}.svg">
       <div class="slide-text">
         <h3>{{ app.name }}</h3>
         <p class="pitch">{{ app.pitch }}</p>

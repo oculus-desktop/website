@@ -8,7 +8,10 @@
   var tabs = slides.map(function (s, i) {
     var b = document.createElement("button");
     b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + s.id;
-    b.setAttribute("aria-controls", s.id); b.textContent = s.getAttribute("data-name");
+    b.setAttribute("aria-controls", s.id);
+    var im = document.createElement("img"); im.src = s.getAttribute("data-icon"); im.alt = ""; im.width = 48; im.height = 48;
+    var t = document.createElement("span"); t.textContent = s.getAttribute("data-name");
+    b.appendChild(im); b.appendChild(t);
     b.addEventListener("click", function () { show(i, false); });
     b.addEventListener("keydown", function (e) {
       var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: slides.length - 1 }[e.key];
