@@ -42,30 +42,40 @@
    "cells": [
     {
      "peer": "elementary",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "No elementary source found that describes whole-image OS updates or a rollback feature. OS updates are described as installed offline at restart; the elementary/os repo README describes mkosi build configs for ISOs only (build tooling, not an update mechanism). The Custom Image wiki describes adding .deb files to the installed system. Absence of a feature is not stated anywhere I could fetch.",
+     "v": "No",
+     "cls": "no",
+     "note": "Current stable (8.1.1 'Circe', the only release offered on elementary.io as of 2026-12-05) is built with Debian live-build on an Ubuntu base (elementary/os 'livebuild' branch) and is a traditional dpkg/apt system updated package-by-package via PackageKit/AppCenter; no ostree/bootc/btrfs-snapshot/timeshift rollback is built in (btrfs is only an installer filesystem option). The elementary/os main branch (the elementary OS 9.0 development line, Ubuntu 'resolute') has moved to mkosi image builds with systemd-sysupdate A/B /usr partitions (InstancesMax=2, boot-counting TriesLeft=3 so a failed new UKI falls back to the old one) and a settings-daemon SystemDSystemUpdate backend, so image-based updating with automatic fallback is coming in 9.0 - but 9.0 is not released as stable and I found no explicit user-facing one-step 'roll back' button in repos or docs. So: not for current stable; partly true only for the unreleased 9.0 branch.",
      "sources": [
-      "https://blog.elementary.io/os-8-available-now/",
-      "https://github.com/elementary/os",
-      "https://github.com/elementary/os/wiki/Creating-a-Custom-Image"
+      "https://github.com/elementary/os/tree/livebuild",
+      "https://raw.githubusercontent.com/elementary/os/livebuild/README.md",
+      "https://raw.githubusercontent.com/elementary/os/main/README.md",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.conf",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.conf",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.extra/usr/lib/sysupdate.d/20-uki.transfer",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.extra/usr/lib/sysupdate.d/12-usr.transfer",
+      "https://raw.githubusercontent.com/elementary/settings-daemon/main/src/Backends/SystemUpdate/SystemDSystemUpdate.vala",
+      "https://elementary.io/",
+      "https://blog.elementary.io/"
      ]
     },
     {
      "peer": "COSMIC",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "No source found describing whole-system image updates or rollback for Pop!_OS 26.04 / COSMIC. Pop!_OS 26.04 coverage mentions only automatic updates settings.",
+     "v": "No",
+     "cls": "no",
+     "note": "Pop!_OS 26.04 is a conventional apt/dpkg, writable-root system. pop-os/system-updater applies updates in place with apt-get (apt.rs upgrade/autoremove; apt_pop.rs writes /etc/apt sources). It has no snapshots, no A/B image and no one-step rollback. System76's recovery docs describe only a Recovery partition (a copy of the install ISO), Refresh Install (reinstalls the OS, keeps /home, but deb/apt apps must be reinstalled) and Clean Install. The recovery page says nothing about rollback or snapshots. Refresh Install installs whatever version is in the recovery partition, so it is a reinstall, not an undo. cosmic-store has an optional rpm-ostree backend (src/backend/rpm_ostree.rs, behind a cargo feature) and It's FOSS reports a new rpm-ostree backend, but the apt-based Pop system updater does not use it. I found no atomic or image-based Pop!_OS 26.04 variant. I could not run GitHub code search (rate-limited) and Phoronix returned 403, so 'no image variant' rests on the tree listings and release coverage I did read.",
      "sources": [
-      "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
-      "https://system76.com/download-pop/"
+      "https://system76.com/support/pop-recovery",
+      "https://github.com/pop-os/system-updater/blob/master/daemon/src/package_managers/apt.rs",
+      "https://github.com/pop-os/system-updater/blob/master/daemon/src/package_managers/mod.rs",
+      "https://github.com/pop-os/cosmic-store/blob/master/src/backend/mod.rs",
+      "https://itsfoss.com/news/pop-os-26-04-release/"
      ]
     },
     {
      "peer": "GNOME",
      "v": "Partly",
      "cls": "partly",
-     "note": "GNOME OS (not a general-purpose stable OS) uses systemd-sysupdate, keeps 2 OS versions installed, and rollback is done by pressing a key at boot and picking the other version, or 'updatectl update host@nightly.N'. Not a one-step Settings action. User guide says GNOME Software 'should work just fine' for updates; the gnome-software sysupdate plugin MR (opened 2024) was not confirmed merged. Distro-level: Fedora/Ubuntu etc. ship GNOME without this.",
+     "note": "GNOME OS (a preview and nightly image, not a general-purpose stable OS) uses systemd-sysupdate and keeps two OS versions. Rollback is done from the boot menu or with a command, not one step in Settings. Distributions that ship GNOME do not do this.",
      "sources": [
       "https://os.gnome.org/docs/using.html",
       "https://os.gnome.org/",
@@ -94,12 +104,15 @@
     },
     {
      "peer": "macOS",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "Apple pages checked describe updating via Software Update and reinstalling via macOS Recovery, and do not describe a one-step rollback or downgrade; no source states that none exists, so recorded as unknown rather than no.",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "The system is a sealed, signed volume updated with snapshots, and a failed update is restored automatically. Users can remove Background Security Improvements in Settings, but Apple documents no rollback or downgrade for full macOS updates.",
      "sources": [
-      "https://support.apple.com/en-us/102662",
-      "https://support.apple.com/en-au/guide/mac-help/mchlpx1065/mac"
+      "https://support.apple.com/102657",
+      "https://support.apple.com/guide/security/sec87fc038c2/1/web/1",
+      "https://support.apple.com/guide/security/signed-system-volume-security-secd698747c9/web",
+      "https://support.apple.com/en-us/102655",
+      "https://support.apple.com/guide/mac-help/mchl44c4c70c/mac"
      ]
     }
    ]
@@ -113,11 +126,17 @@
    "cells": [
     {
      "peer": "elementary",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "No source found stating the root is read-only or signed/verified. The Custom Image wiki describes adding .deb files and Flatpaks as system apps on a normal install; no verified-root statement found.",
+     "v": "No",
+     "cls": "no",
+     "note": "On current stable 8.1.1 the root is an ordinary writable ext4/btrfs filesystem installed from an ISO; only individual apt packages and repo metadata are GPG-signed; there is no immutable root or dm-verity. The unreleased 9.0 mkosi branch is different: /usr is a read-only erofs partition with dm-verity hash plus signature partitions, and the kernel command line image policy requires usr=signed (sysupdate transfers ship usr-verity-sig). However even there the root is mounted 'rw' with a writable /etc populated from /usr, mkosi Validation has SecureBoot=no, and ipe.enforce=0, so it is a signed read-only /usr, not a fully immutable signed-whole-system image. That is 9.0 development only, not shipped stable.",
      "sources": [
-      "https://github.com/elementary/os/wiki/Creating-a-Custom-Image"
+      "https://raw.githubusercontent.com/elementary/os/livebuild/README.md",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.conf",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.repart/12-usr.conf",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.repart/11-usr-verity.conf",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/sysupdate/mkosi.extra/usr/lib/sysupdate.d/10-usr-verity-sig.transfer",
+      "https://raw.githubusercontent.com/elementary/os/main/mkosi.images/base/mkosi.extra/usr/lib/tmpfiles.d/etc.conf",
+      "https://elementary.io/"
      ]
     },
     {
@@ -181,7 +200,7 @@
      "peer": "elementary",
      "v": "Partly",
      "cls": "partly",
-     "note": "System updates appear in System Settings, are installed offline at restart and always require a restart; AppCenter/Flatpak app updates need no restart. Automatic download is an opt-in during Onboarding. Whether a reboot can be forced is not stated; the claim that the shutdown dialog lets the user skip/apply a pending update came from a search summary and was not confirmed on a fetched page.",
+     "note": "System updates are installed offline at restart and always need a restart. App updates from Flatpak do not.",
      "sources": [
       "https://blog.elementary.io/os-8-1-available-now/",
       "https://blog.elementary.io/os-8-available-now/",
@@ -190,11 +209,14 @@
     },
     {
      "peer": "COSMIC",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "Pop!_OS 26.04 adds automatic updates (enable during initial setup or Settings > System & accounts > System & application updates; notifications Disabled/Daily/Weekly/Monthly per It's FOSS). Staging in background and restart behavior are not documented in any source found.",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "COSMIC Settings has a 'System & application updates' page (system/os_updates) with 'Enable automatic updates', 'Update notifications' and an automatic update schedule (Disabled/Daily/Weekly/Monthly, day and time), driven by pop-system-updater over D-Bus. So updates can run unattended in the background and the user is not forced to reboot. However, the updater runs apt-get upgrade in place on the live system (and may run Flatpak and fwupd refreshes). It is not an offline or staged-image update with a 'restart to apply' step. I found no code that forces a reboot, and none that stages a new image. A reboot is needed only for kernel or core components and is left to the user. cosmic-store takes logind shutdown and sleep inhibitor locks while it runs package operations, so it blocks shutdown instead of forcing a restart. I did not find an explicit 'update ready, restart now or later' prompt.",
      "sources": [
-      "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
+      "https://github.com/pop-os/cosmic-settings/blob/master/cosmic-settings/src/pages/system/os_updates/system_updates.rs",
+      "https://raw.githubusercontent.com/pop-os/cosmic-settings/master/i18n/en/cosmic_settings.ftl",
+      "https://github.com/pop-os/system-updater/blob/master/daemon/src/package_managers/apt.rs",
+      "https://github.com/pop-os/cosmic-store/blob/master/src/logind.rs",
       "https://itsfoss.com/news/pop-os-26-04-release/"
      ]
     },
@@ -324,12 +346,14 @@
     },
     {
      "peer": "COSMIC",
-     "v": "Not confirmed",
-     "cls": "unknown",
-     "note": "No source found stating apps are sandboxed by default or that COSMIC Settings has per-app permission controls. cosmic-settings README and COSMIC Epoch 1 update post list no Applications/permissions page.",
+     "v": "No",
+     "cls": "no",
+     "note": "Only Flatpak apps from COSMIC Store are sandboxed, and that comes from Flatpak, not from COSMIC. Apt/deb apps (the default Pop base) run unsandboxed as the user. COSMIC Settings has no per-app permissions page. The Applications section (cosmic-settings/src/pages/applications) contains only default_apps, startup_apps and legacy_applications. legacy_applications is X11/Xwayland settings (eavesdropping, descaling), not app permissions. A filename search of the cosmic-settings tree for permission, flatpak, sandbox, portal and privacy found nothing, and the cosmic-settings i18n strings have no per-app permission entries. cosmic-store's flatpak backend has no permission or override viewing or editing code. Users must use CLI flatpak override or Flatseal.",
      "sources": [
-      "https://github.com/pop-os/cosmic-settings",
-      "https://system76.com/blog/post/cosmic-epoch-1-updates"
+      "https://github.com/pop-os/cosmic-settings/tree/master/cosmic-settings/src/pages/applications",
+      "https://github.com/pop-os/cosmic-settings/blob/master/cosmic-settings/src/pages/applications/mod.rs",
+      "https://github.com/pop-os/cosmic-store/blob/master/src/backend/flatpak.rs",
+      "https://github.com/pop-os/cosmic-store/tree/master/src"
      ]
     },
     {

@@ -41,7 +41,7 @@ Podman and Toolbox are included, with Terminal on the dock and your toolchains k
 
 ## How Oculus compares
 
-A factual look at six things, checked against each project's own documentation on {{ data.compare.reviewed }}. "Not confirmed" means we could not find a source that says it either way, so we make no claim. KDE Plasma and GNOME are desktops that run on a distribution, so rows about the operating system itself say n/a for them where that applies.
+A factual look at six things, checked against each project's own documentation on {{ data.compare.reviewed }}. Every answer links to the project's own documentation or source code. For elementary OS we looked at its build configuration on GitHub, and an unreleased 9.0 branch there uses a different design than the current stable release. KDE Plasma and GNOME are desktops that run on a distribution, so rows about the operating system itself say n/a for them where that applies.
 
 <div class="cmp-wrap" role="region" aria-label="Comparison table" tabindex="0">
 <table class="cmp">
