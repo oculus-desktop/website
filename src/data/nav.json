@@ -1,6 +1,9 @@
 {
   "main": [
+    {"title": "Features", "href": "/features/"},
     {"title": "Apps", "href": "/apps/"},
+    {"title": "Security", "href": "/security/"},
+    {"title": "Developers", "href": "/developers/"},
     {"title": "Basics", "href": "/basics/"},
     {"title": "Get Help", "href": "/help/"},
     {"title": "Get Involved", "href": "/get-involved/"}
@@ -8,6 +11,8 @@
   "cta": {"title": "Download", "href": "/download/"},
   "footer": [
     {"title": "github.com/oculus-desktop", "href": "https://github.com/oculus-desktop"},
+    {"title": "Privacy", "href": "/privacy/"},
+    {"title": "Open source", "href": "/open-source/"},
     {"title": "Credits", "href": "/credits/"}
   ]
 }

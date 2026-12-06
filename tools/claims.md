@@ -18,6 +18,15 @@ command or screen that proved it. Image under test: release `2026.12.05-1949`, Q
 | Web loads real pages | Opened wikipedia.org and gutenberg.org tabs in Web | Pages render (user-mode NIC has internet) | 2026-12-05 |
 | Calendar imports `.ics` | Open `alex.ics` from Files | "Select a Calendar to Import Into" dialog, events appear in month and agenda | 2026-12-05 |
 | Guest sudo password | n/a | The `alex` account password is the demo one, not the lock-screen word. | 2026-12-05 |
+| Secure Boot state | `mokutil --sb-state` | VM firmware doesn't support Secure Boot, so **not confirmed**. `shim-x64 16.1-7` and `grub2-efi-x64 2.12-83` are installed. | 2026-12-05 |
+| Graphics stack | `rpm -q` | `mesa-dri-drivers`, `mesa-vulkan-drivers` 26.2.8, `amd-gpu-firmware`, `intel-gpu-firmware`, `linux-firmware` present. **`mesa-va-drivers` is NOT installed**, so no hardware video decode claim. | 2026-12-05 |
+| Home is encrypted | `homectl inspect alex` | `Storage: luks (strong encryption)` | 2026-12-05 |
+| Telemetry units | `systemctl list-unit-files` | `rpm-ostree-countme.timer` **enabled**; abrt and libreport not installed. Can't say "nothing is counted". | 2026-12-05 |
+| Time source | `/etc/chrony.conf` | `pool 2.fedora.pool.ntp.org` | 2026-12-05 |
+| ntsync | `lsmod` | module loaded | 2026-12-05 |
+| firewalld running | `firewall-cmd --state` | D-Bus timeout, **not confirmed**; package installed | 2026-12-05 |
+| Boot-menu rollback | `/boot/loader/entries` | only `ostree-1.conf` (one deployment), **not confirmed** | 2026-12-05 |
+| `powerprofilesctl` | run | command not found, no power-profile claim | 2026-12-05 |
 
 Still to check before the matching claims go live: `mokutil --sb-state`, `rpm -q shim-x64 grub2-efi-x64`,
 `rpm -q mesa-dri-drivers mesa-vulkan-drivers mesa-va-drivers`, `homectl inspect alex`, telemetry units and
