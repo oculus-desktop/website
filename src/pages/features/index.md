@@ -49,24 +49,29 @@ A factual look at six things, checked against each project's own documentation o
 {%- for p in data.compare.peers %}<th scope="col">{{ p.name }}</th>{% endfor %}</tr></thead>
 <tbody>
 {%- for r in data.compare.rows %}
-<tr><th scope="row">{{ r.label }}</th><td class="us"><strong>{{ r.oculus.v }}</strong><span>{{ r.oculus.note }}</span></td>
-{%- for c in r.cells %}<td class="v-{{ c.cls }}"><strong>{{ c.v }}</strong><span>{{ c.note }}</span></td>{% endfor %}</tr>
+<tr><th scope="row">{{ r.label }}</th><td class="us"><span class="badge yes">{{ r.oculus.v }}</span></td>
+{%- for c in r.cells %}<td><span class="badge {{ c.cls }}">{{ c.v }}</span></td>{% endfor %}</tr>
 {%- endfor %}
 </tbody>
 </table>
 </div>
 
-<details class="cmp-src"><summary>Versions and sources</summary>
-<p>Versions checked:
-{%- for p in data.compare.peers %} {{ p.name }}: {{ p.version }}{% if not loop.last %};{% endif %}{% endfor %}.</p>
+### Notes and sources
+
+Versions checked:
+{%- for p in data.compare.peers %} {{ p.name }}, {{ p.version }}{% if not loop.last %};{% endif %}{% endfor %}.
+
+<div class="cmp-notes">
 {%- for r in data.compare.rows %}
-<h3>{{ r.label }}</h3>
-<ul>
-{%- for c in r.cells %}{% for s in c.sources %}
-<li>{{ c.peer }}: <a href="{{ s }}" rel="noopener">{{ s }}</a></li>
-{%- endfor %}{% endfor %}
-</ul>
+<details><summary>{{ r.label }}</summary>
+<dl>
+<dt class="ours">Oculus</dt><dd>{{ r.oculus.note }}</dd>
+{%- for c in r.cells %}
+<dt>{{ c.peer }}</dt><dd>{{ c.note }}{% for s in c.sources %} <a href="{{ s }}" rel="noopener">[{{ loop.index }}]</a>{% endfor %}</dd>
 {%- endfor %}
+</dl>
 </details>
+{%- endfor %}
+</div>
 
 Spot a mistake? [Tell us](https://github.com/oculus-desktop/website/issues) and we will correct it.

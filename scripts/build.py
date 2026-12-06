@@ -13,6 +13,7 @@ Pages live in src/pages/ as .md or .html files with YAML front matter:
 home page. Jinja2 runs over every page body, so pages can use {{ data.* }}.
 Static files (assets/, CNAME, downloads.json, favicon.svg) are copied as is.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -31,7 +32,12 @@ FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
 def load_data():
-    return {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
+    d = {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
+    h = hashlib.md5()
+    for f in ("site.css", "carousel.js"):
+        h.update((ROOT / "assets" / f).read_bytes())
+    d["v"] = h.hexdigest()[:8]
+    return d
 
 
 def split(text):
