@@ -38,3 +38,35 @@ Podman and Toolbox are included, with Terminal on the dock and your toolchains k
 ## Learn more
 
 [Security](/security/) &middot; [Privacy](/privacy/) &middot; [Open source](/open-source/) &middot; [Apps](/apps/)
+
+## How Oculus compares
+
+A factual look at six things, checked against each project's own documentation on {{ data.compare.reviewed }}. "Not confirmed" means we could not find a source that says it either way, so we make no claim. KDE Plasma and GNOME are desktops that run on a distribution, so rows about the operating system itself say n/a for them where that applies.
+
+<div class="cmp-wrap" role="region" aria-label="Comparison table" tabindex="0">
+<table class="cmp">
+<thead><tr><th scope="col">Capability</th><th scope="col" class="us">Oculus</th>
+{%- for p in data.compare.peers %}<th scope="col">{{ p.name }}</th>{% endfor %}</tr></thead>
+<tbody>
+{%- for r in data.compare.rows %}
+<tr><th scope="row">{{ r.label }}</th><td class="us"><strong>{{ r.oculus.v }}</strong><span>{{ r.oculus.note }}</span></td>
+{%- for c in r.cells %}<td class="v-{{ c.cls }}"><strong>{{ c.v }}</strong><span>{{ c.note }}</span></td>{% endfor %}</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+
+<details class="cmp-src"><summary>Versions and sources</summary>
+<p>Versions checked:
+{%- for p in data.compare.peers %} {{ p.name }}: {{ p.version }}{% if not loop.last %};{% endif %}{% endfor %}.</p>
+{%- for r in data.compare.rows %}
+<h3>{{ r.label }}</h3>
+<ul>
+{%- for c in r.cells %}{% for s in c.sources %}
+<li>{{ c.peer }}: <a href="{{ s }}" rel="noopener">{{ s }}</a></li>
+{%- endfor %}{% endfor %}
+</ul>
+{%- endfor %}
+</details>
+
+Spot a mistake? [Tell us](https://github.com/oculus-desktop/website/issues) and we will correct it.

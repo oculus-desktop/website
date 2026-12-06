@@ -27,6 +27,8 @@ command or screen that proved it. Image under test: release `2026.12.05-1949`, Q
 | firewalld running | `firewall-cmd --state` | D-Bus timeout, **not confirmed**; package installed | 2026-12-05 |
 | Boot-menu rollback | `/boot/loader/entries` | only `ostree-1.conf` (one deployment), **not confirmed** | 2026-12-05 |
 | `powerprofilesctl` | run | command not found, no power-profile claim | 2026-12-05 |
+| Compare table, Oculus column | repo review + VM | Read-only root, local-user setup, sandbox permissions and public source were checked on the VM or in the repo. **Settings rollback and staged-update behaviour come from repo code and were not exercised in the VM**; image signing is checked at download, not at every boot. Re-test before release. | 2026-12-05 |
+| Compare table, peers | web research | `src/data/compare.json` holds the verdict, note and fetched source URLs for every peer cell. "Not confirmed" = no source found. Re-review each release. | 2026-12-05 |
 
 Still to check before the matching claims go live: `mokutil --sb-state`, `rpm -q shim-x64 grub2-efi-x64`,
 `rpm -q mesa-dri-drivers mesa-vulkan-drivers mesa-va-drivers`, `homectl inspect alex`, telemetry units and

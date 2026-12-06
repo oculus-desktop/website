@@ -1,0 +1,448 @@
+{
+ "reviewed": "2026-12-05",
+ "peers": [
+  {
+   "key": "elementary OS",
+   "name": "elementary",
+   "version": "elementary OS 8.1.1"
+  },
+  {
+   "key": "COSMIC (System76)",
+   "name": "COSMIC",
+   "version": "COSMIC Epoch 1.12 as shipped in Pop!_OS 26.04 LTS"
+  },
+  {
+   "key": "GNOME",
+   "name": "GNOME",
+   "version": "GNOME 51 'A Coruña'"
+  },
+  {
+   "key": "KDE Plasma",
+   "name": "KDE",
+   "version": "Plasma 6.8.4"
+  },
+  {
+   "key": "Windows 11",
+   "name": "Windows",
+   "version": "Windows 11 version 26H2"
+  },
+  {
+   "key": "macOS",
+   "name": "macOS",
+   "version": "macOS Tahoe 26.7.3"
+  }
+ ],
+ "rows": [
+  {
+   "label": "Updates as a whole image, with one-step rollback",
+   "oculus": {
+    "v": "Yes",
+    "note": "The system updates as one signed image, and Settings offers a roll back to the previous version."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "No elementary source found that describes whole-image OS updates or a rollback feature. OS updates are described as installed offline at restart; the elementary/os repo README describes mkosi build configs for ISOs only (build tooling, not an update mechanism). The Custom Image wiki describes adding .deb files to the installed system. Absence of a feature is not stated anywhere I could fetch.",
+     "sources": [
+      "https://blog.elementary.io/os-8-available-now/",
+      "https://github.com/elementary/os",
+      "https://github.com/elementary/os/wiki/Creating-a-Custom-Image"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "No source found describing whole-system image updates or rollback for Pop!_OS 26.04 / COSMIC. Pop!_OS 26.04 coverage mentions only automatic updates settings.",
+     "sources": [
+      "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
+      "https://system76.com/download-pop/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "GNOME OS (not a general-purpose stable OS) uses systemd-sysupdate, keeps 2 OS versions installed, and rollback is done by pressing a key at boot and picking the other version, or 'updatectl update host@nightly.N'. Not a one-step Settings action. User guide says GNOME Software 'should work just fine' for updates; the gnome-software sysupdate plugin MR (opened 2024) was not confirmed merged. Distro-level: Fedora/Ubuntu etc. ship GNOME without this.",
+     "sources": [
+      "https://os.gnome.org/docs/using.html",
+      "https://os.gnome.org/",
+      "https://gitlab.gnome.org/GNOME/gnome-software/-/merge_requests/2004"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Plasma is a desktop shell, not an OS image; KDE describes it as 'a Desktop' running on a Linux distribution. System image updates and rollback are distro-level (not checked here).",
+     "sources": [
+      "https://kde.org/plasma-desktop/",
+      "https://kde.org/announcements/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Feature updates can be rolled back via Settings > System > Recovery > Go back, but 'in most cases' only for 10 days; keeps files, removes apps/drivers installed after upgrade. This is an in-place upgrade mechanism, not a whole-image swap. The 26H2 IT-pro post does not say how 26H2 specifically is rolled back.",
+     "sources": [
+      "https://support.microsoft.com/windows/deployment/install-upgrade/go-back-to-the-previous-version-of-windows",
+      "https://techcommunity.microsoft.com/blog/windows-itpro-blog/an-it-pro%e2%80%99s-guide-to-windows-11-version-26h2/4559760"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "Apple pages checked describe updating via Software Update and reinstalling via macOS Recovery, and do not describe a one-step rollback or downgrade; no source states that none exists, so recorded as unknown rather than no.",
+     "sources": [
+      "https://support.apple.com/en-us/102662",
+      "https://support.apple.com/en-au/guide/mac-help/mchlpx1065/mac"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Read-only, verified system",
+   "oculus": {
+    "v": "Yes",
+    "note": "The root is mounted read-only (composefs) and system images are signed."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "No source found stating the root is read-only or signed/verified. The Custom Image wiki describes adding .deb files and Flatpaks as system apps on a normal install; no verified-root statement found.",
+     "sources": [
+      "https://github.com/elementary/os/wiki/Creating-a-Custom-Image"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "No",
+     "cls": "no",
+     "note": "System76's download and install pages state Secure Boot must be disabled to install Pop!_OS. No source found stating a read-only or verified root.",
+     "sources": [
+      "https://system76.com/download-pop/",
+      "https://system76.com/support/install-pop/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Codethink (2024) states the OSTree variant is 'immutable (read-only)' and that a bootloader-to-userspace trust chain is a goal of the sysupdate migration, not stated as current. GNOME OS user guide does not mention Secure Boot/signing. A search result listed a GNOME OS 'experimental sysupdate image with secure boot' MR (page not fetchable), so signed-by-default is unconfirmed.",
+     "sources": [
+      "http://www.codethink.co.uk/articles/2024/GNOME-OS-systemd-sysupdate/",
+      "https://discourse.gnome.org/t/why-did-gnome-os-choose-systemd-sysupdate-over-bootc/24642",
+      "https://os.gnome.org/docs/using.html"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Root filesystem and its signing are determined by the distro, not by Plasma. KDE pages checked make no claim about it.",
+     "sources": [
+      "https://kde.org/plasma-desktop/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Secure Boot/Trusted Boot verify signatures of firmware, bootloader, kernel and boot drivers; Windows 11 requires Secure Boot. No source fetched states the system root is read-only.",
+     "sources": [
+      "https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/trusted-boot"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Apple Platform Security guide: read-only system volume (since macOS 10.15) plus signed system volume; root hash signature covers the whole volume, kernel verifies content at runtime, and on Apple silicon the bootloader verifies the seal.",
+     "sources": [
+      "https://support.apple.com/guide/security/signed-system-volume-security-secd698747c9/web"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Updates staged, you choose when to restart",
+   "oculus": {
+    "v": "Yes",
+    "note": "Updates are staged in the background and never force a restart."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "System updates appear in System Settings, are installed offline at restart and always require a restart; AppCenter/Flatpak app updates need no restart. Automatic download is an opt-in during Onboarding. Whether a reboot can be forced is not stated; the claim that the shutdown dialog lets the user skip/apply a pending update came from a search summary and was not confirmed on a fetched page.",
+     "sources": [
+      "https://blog.elementary.io/os-8-1-available-now/",
+      "https://blog.elementary.io/os-8-available-now/",
+      "https://www.github.com/elementary/settings-daemon/issues/94"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "Pop!_OS 26.04 adds automatic updates (enable during initial setup or Settings > System & accounts > System & application updates; notifications Disabled/Daily/Weekly/Monthly per It's FOSS). Staging in background and restart behavior are not documented in any source found.",
+     "sources": [
+      "https://system76.com/blog/post/pop_os-26-04-lts-has-landed",
+      "https://itsfoss.com/news/pop-os-26-04-release/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "GNOME OS: sysupdate downloads the new image into its final slot and 'you can reboot into the new image' afterward (user guide); old version stays bootable. Whether GNOME Software downloads in background and defers restart on GNOME OS is not documented. Distro-level behavior varies and was not checked.",
+     "sources": [
+      "https://os.gnome.org/docs/using.html",
+      "https://discourse.gnome.org/t/why-did-gnome-os-choose-systemd-sysupdate-over-bootc/24642"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Update staging/reboot behaviour is distro and package-manager level. Discover is the KDE front-end; the Discover pages fetched (userbase.kde.org/Discover, Plasma 6.8 and 6.5 announcements) do not describe offline/staged updates, so no Plasma-level claim is made.",
+     "sources": [
+      "https://userbase.kde.org/Discover",
+      "https://kde.org/announcements/plasma/6/6.5.0/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Updates install automatically; restart is attempted outside active hours, users can schedule restart within a grace period, but Microsoft docs describe a deadline after which restart is forced (15-minute warning, cannot be delayed).",
+     "sources": [
+      "https://learn.microsoft.com/windows/deployment/update/waas-restart",
+      "https://support.microsoft.com/en-us/help/17154"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Mac User Guide: users can install updates immediately or later that night, and can enable automatic installs. Apple's background-updates page says those background updates don't force a restart. Apple pages fetched do not explicitly describe a user-chosen restart for full macOS updates; MDM-enforced updates can force restart.",
+     "sources": [
+      "https://support.apple.com/en-au/guide/mac-help/mchlpx1065/mac",
+      "https://support.apple.com/en-mide/101591"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Set up without an online account",
+   "oculus": {
+    "v": "Yes",
+    "note": "You create a local user the first time you start."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "The Initial Setup utility creates a local user account on first boot ('Initial Setup will guide the end user to create a new user account'). Neither fetched page mentions an online-account step; no page explicitly states that none is required.",
+     "sources": [
+      "https://github.com/elementary/os/wiki/Creating-a-Custom-Image",
+      "https://elementary.io/oem"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Pop!_OS installer has a page to create a local user account (name, username, password). Install guide does not mention an online account; no page explicitly states none is required.",
+     "sources": [
+      "https://system76.com/support/install-pop/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "gnome-initial-setup in new-user mode creates a local account (pages: Language, Keyboard, Network, Privacy, Timezone, Account, Password, Summary); no online-account page listed in its README. Behavior of GNOME OS's own first boot is not documented in sources fetched; distro installers vary.",
+     "sources": [
+      "https://github.com/GNOME/gnome-initial-setup/"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Plasma has no OS installer or account setup; initial setup is done by the distro installer. Plasma itself has no account requirement found in KDE sources.",
+     "sources": [
+      "https://kde.org/plasma-desktop/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "No",
+     "cls": "no",
+     "note": "Microsoft's specifications page states Windows 11 Home and Pro (personal use) require internet connectivity and a Microsoft account during initial setup. PCWorld (2026-10-13) reports the 'Learn more' local-account workaround was closed server-side on the 26H2 ISO.",
+     "sources": [
+      "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+      "https://www.pcworld.com/article/3259577/windows-11s-easy-local-account-trick-is-dead-patched-by-microsoft.html"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Apple's setup guide: click 'Set Up Later' to skip signing in to or creating an Apple Account during setup; sign in later in System Settings.",
+     "sources": [
+      "https://support.apple.com/en-ge/guide/macbook-air/apd831707cb3/2025/mac/26"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Sandboxed apps, permissions managed in Settings",
+   "oculus": {
+    "v": "Yes",
+    "note": "Apps are Flatpaks, with permissions shown per app."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Apps install as Flatpak and are confined with Portals; System Settings > Applications lets the user manage per-app permissions (background running, notifications, Flatpak Permissions Store run-time permissions). Apps/.deb packages added as system apps are a separate case.",
+     "sources": [
+      "https://blog.elementary.io/os-8-available-now/",
+      "https://blog.elementary.io/os-8-1-available-now/"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Not confirmed",
+     "cls": "unknown",
+     "note": "No source found stating apps are sandboxed by default or that COSMIC Settings has per-app permission controls. cosmic-settings README and COSMIC Epoch 1 update post list no Applications/permissions page.",
+     "sources": [
+      "https://github.com/pop-os/cosmic-settings",
+      "https://system76.com/blog/post/cosmic-epoch-1-updates"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Settings has an Applications panel showing Flatpak permissions per app (GNOME 3.32 design: files, system integration, notifications, link to Privacy). A GNOME Discourse thread (Nov 2022, GNOME 43) says Flatpak static permissions were displayed but not editable in Settings; no GNOME 50/51 source found changing that. GNOME 51 release notes only say Software shows a fuller Flatpak permission list before install. Only Flatpak apps are sandboxed; distro-packaged apps are not.",
+     "sources": [
+      "https://www.omgubuntu.co.uk/2019/02/gnome-3-32-gives-users-more-say-on-what-apps-can-access",
+      "https://discourse.gnome.org/t/gnome-application-settings-should-include-flatpak-permissions/12359",
+      "https://release.gnome.org/51/"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Since Plasma 6.5 System Settings has an 'Application Permissions' page (expanded from Flatpak Permissions) for settings such as screenshots and remote-control requests. No KDE source fetched states that apps are sandboxed by default; sandboxing depends on app packaging (e.g. Flatpak) and distro.",
+     "sources": [
+      "https://kde.org/announcements/plasma/6/6.5.0/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Per-app permissions are manageable in Settings > Privacy & security, but Microsoft says apps with full system access are not listed. Win32 app isolation (sandbox) is marked 'in preview' and requires developers to opt in by repackaging, so it is not default for desktop apps.",
+     "sources": [
+      "https://support.microsoft.com/help/10557/windows-10-app-permissions",
+      "https://learn.microsoft.com/windows/win32/secauthz/app-isolation-overview"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "App Sandbox is required for Mac App Store apps and only 'recommended' outside it; all apps must be notarized by default. Per-app file-access permissions are managed in System Settings > Privacy & Security.",
+     "sources": [
+      "https://developer.apple.com/macos/distribution",
+      "https://support.apple.com/guide/mac-help/control-access-to-files-and-folders-on-mac-mchld5a35146/mac",
+      "https://support.apple.com/guide/security/app-security-overview-sec35dd877d0/web"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Full source anyone can build",
+   "oculus": {
+    "v": "Yes",
+    "note": "All repositories are public on GitHub."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "elementary/os repo (GPL-3.0) contains mkosi configs to build the OS ISO locally; components are in the elementary GitHub org (e.g. switchboard-plug-applications, GPL-3.0).",
+     "sources": [
+      "https://github.com/elementary/os",
+      "https://github.com/elementary/switchboard-plug-applications"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "cosmic-epoch umbrella repo has build-from-source instructions (git submodules, just); cosmic-settings and cosmic-store are GPL-3.0.",
+     "sources": [
+      "https://github.com/pop-os/cosmic-epoch",
+      "https://github.com/pop-os/cosmic-settings",
+      "https://github.com/pop-os/cosmic-store"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "GNOME Shell is GPL-2.0-or-later with build docs in-repo; GNOME OS build definitions are in GNOME/gnome-build-meta on GitLab (page confirmed to exist, license text not retrieved).",
+     "sources": [
+      "https://github.com/GNOME/gnome-shell",
+      "https://gitlab.gnome.org/GNOME/gnome-build-meta"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Source is public on invent.kde.org and the 6.8.0 announcement links community compile instructions and a source info page. KDE's page describes Plasma as Free Open Source Software (specific license not named on pages fetched).",
+     "sources": [
+      "https://invent.kde.org/plasma/plasma-desktop",
+      "https://kde.org/announcements/plasma/6/6.8.0/",
+      "https://kde.org/plasma-desktop/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "No",
+     "cls": "no",
+     "note": "Microsoft's Government Security Program offers read-only online source review of Windows 11 only to qualifying national government agencies; no public build-from-source availability is described.",
+     "sources": [
+      "https://learn.microsoft.com/en-us/security/engineering/programoverview"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Apple publishes source releases and Git repositories for parts of its operating systems (opensource.apple.com); the page does not state this covers all of macOS or that a complete macOS can be built from it.",
+     "sources": [
+      "https://opensource.apple.com/"
+     ]
+    }
+   ]
+  }
+ ]
+}
