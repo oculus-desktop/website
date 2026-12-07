@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-downloads
@@ -47,3 +48,10 @@ jobs:
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Downloads: $(jq -r .version downloads.json)"
           git push
+
+      # A push made with the workflow token doesn't trigger other workflows, so start the deploy explicitly
+      # (workflow_dispatch is the exception GitHub allows). Runs even when nothing changed, so a re-run redeploys.
+      - name: Deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
