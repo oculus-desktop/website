@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import open_in_software %}
+{% block body %}
+  <main id="main" class="page app">
+    <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; <a href="/apps/catalog/">Catalog</a> &rsaquo; {{ app.category|e }}</p>
+    <img class="appicon" src="{{ app.icon }}" width="64" height="64" alt="">
+    <h1>{{ app.name }}</h1>
+    <p class="lead">{{ app.summary }}</p>
+    <p class="badges">
+      {%- if app.included %}<span class="pill">Included with Oculus Desktop</span>{% else %}<span class="pill">Optional</span>{% endif %}
+      {%- if app.proprietary %} <span class="pill warn">Proprietary</span>{% endif %}</p>
+    {{ open_in_software(app.component_id) }}
+    {%- for s in app.shots %}
+    <figure class="stage"><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" alt="{{ s.alt }}"{% if not loop.first %} loading="lazy"{% endif %}></figure>
+    {%- endfor %}
+    <h2>About</h2>
+    <div class="desc">{{ app.description }}</div>
+    <h2>What it can access</h2>
+    <ul class="feat">{% for p in app.permissions %}<li>{{ p }}</li>{% endfor %}</ul>
+    <h2>Details</h2>
+    <table class="perms">
+      <caption class="sr">Details about {{ app.name }}</caption>
+      {%- if app.developer %}<tr><th scope="row">Developer</th><td>{{ app.developer }}</td></tr>{% endif %}
+      {%- if app.version %}<tr><th scope="row">Version</th><td>{{ app.version }}</td></tr>{% endif %}
+      {%- if app.size %}<tr><th scope="row">Download</th><td>{{ app.size }}</td></tr>{% endif %}
+      {%- if app.license %}<tr><th scope="row">Licence</th><td>{{ app.license }}</td></tr>{% endif %}
+      <tr><th scope="row">App ID</th><td><code>{{ app.id }}</code></td></tr>
+      {%- if app.homepage %}<tr><th scope="row">Website</th><td><a href="{{ app.homepage }}" rel="noopener nofollow">{{ app.homepage }}</a></td></tr>{% endif %}
+    </table>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/assets/open-in-software.js?v={{ data.v }}" defer></script>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+  <main id="main" class="page catalog">
+    <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; Catalog</p>
+    <h1>App Catalog</h1>
+    <p class="lead">Every app in the Oculus Apps source, updated automatically.</p>
+    <p>These are the apps <strong>Software</strong> offers on Oculus Desktop without turning on any other source.</p>
+    <form class="filter" role="search" hidden>
+      <label>Search <input type="search" id="q" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    </form>
+    <p class="fine" id="count" role="status">{{ apps|length }} apps</p>
+    <ul class="catgrid">
+    {%- for a in apps %}
+      <li class="card" data-cat="{{ a.category|e }}" data-text="{{ a.name }} {{ a.summary }} {{ a.developer }}">
+        <img src="{{ a.icon }}" width="48" height="48" alt="" loading="lazy">
+        <h2><a href="/apps/catalog/{{ a.id }}/">{{ a.name }}</a></h2>
+        <p>{{ a.summary }}</p>
+        <p class="badges"><span class="pill">{{ a.category|e }}</span>
+          {%- if a.included %} <span class="pill">Included</span>{% else %} <span class="pill">Optional</span>{% endif %}
+          {%- if a.proprietary %} <span class="pill warn">Proprietary</span>{% endif %}</p>
+      </li>
+    {%- endfor %}
+    </ul>
+    <p id="none" hidden>No apps match.</p>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/assets/catalog.js?v={{ data.v }}" defer></script>{% endblock %}

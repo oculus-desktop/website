@@ -1,3 +1,10 @@
+{% macro open_in_software(component_id) -%}
+<div class="software">
+  <p class="open-software" hidden><a class="btn" href="appstream://{{ component_id }}">Open in Software</a> <span class="fine">Requires Oculus Desktop</span></p>
+  <p class="needs-oculus fine">Available on Oculus Desktop, in Software.</p>
+</div>
+{%- endmacro %}
+
 {% macro shot(s, lazy=true) -%}
 <img src="/assets/shots/{{ s.id }}-dark-2x.webp"
      srcset="/assets/shots/{{ s.id }}-dark-1x.webp {{ s.w // 2 }}w, /assets/shots/{{ s.id }}-dark-2x.webp {{ s.w }}w"

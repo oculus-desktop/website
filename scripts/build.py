@@ -25,6 +25,8 @@ import jinja2
 import markdown
 import yaml
 
+import catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "_site"
@@ -36,7 +38,7 @@ FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 def load_data():
     d = {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
     h = hashlib.md5()
-    for f in ("site.css", "carousel.js"):
+    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://oculusdesktop.com"
@@ -118,9 +120,33 @@ def main():
         dest.write_text(html)
         count += 1
         entries.append((url, page["title"], page["description"], html.split("<main", 1)[1].split("</main>", 1)[0]))
+    # The App Catalog, generated from the Flatpak index.
+    listed = catalog.load(OUT)
+    names = [a["name"] for a in listed]
+    blank = {"h1": "", "lead": "", "pill": "", "back": False, "section": ""}
+    page = {**blank, "url": "/apps/catalog/", "title": "App Catalog | Oculus Desktop",
+            "description": "Every app in the Oculus Apps source, with what each one can access."}
+    html = env.get_template("catalog.html").render(page=page, nav=data["nav"], data=data, apps=listed,
+                                                   categories=sorted({a["category"] for a in listed}, key=lambda c: (c == "Other", c)))
+    (OUT / "apps" / "catalog").mkdir(parents=True, exist_ok=True)
+    (OUT / "apps" / "catalog" / "index.html").write_text(html)
+    entries.append((page["url"], page["title"], page["description"], page["description"]))
+    extra_urls = []
+    for app in listed:
+        url = f"/apps/catalog/{app['id']}/"
+        name = app["name"] if names.count(app["name"]) == 1 else f"{app['name']} ({app['id']})"
+        summary = html_lib.unescape(app["summary"]) or f"{html_lib.unescape(app['name'])} for Oculus Desktop."
+        page = {**blank, "url": url, "title": f"{name} in the App Catalog | Oculus Desktop",
+                "description": html_lib.escape(summary[:150])}
+        dest = OUT / url.lstrip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template("catalog_app.html").render(page=page, nav=data["nav"], data=data, app=app))
+        extra_urls.append(url)
+    count += 1 + len(listed)
+
     # sitemap, robots, search index
     origin = data["origin"]
-    urls = sorted(u for u, *_ in entries) + ["/download/"]
+    urls = sorted([u for u, *_ in entries] + extra_urls) + ["/download/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{origin}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n")
