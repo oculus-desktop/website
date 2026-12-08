@@ -53,11 +53,12 @@ rollback from Settings and from the boot menu; `oculus-vm`; local services with 
 
 Fixed in release `2026.12.08-2324` and checked on it (2026-12-08): Super opens the Applications menu and Super+T opens
 Terminal; Code's terminal has a terminal name and job control; no startup ordering loop between the SSH agent and
-`oculus-session-env`; the new signature bundle verifies with cosign 3.
+`oculus-session-env`; the new signature bundle verifies with cosign 3. Maps titles search results with the place's name
+(checked on the published Flatpak).
 
 Fixed, checked only before release: tools installed on first use stay available (they become the global default);
 Alt+F2 and Super+Print; update status refreshes when a deployment changes; the welcome tour no longer blames the
-network for a cancelled password prompt; Maps titles search results with the place's name.
+network for a cancelled password prompt.
 
 Open: Web was once reported "not responding" while its "Open in External App?" prompt was open (not reproduced);
 Super+Print shows a "running in the background" notice for Screenshot.
