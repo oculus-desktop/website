@@ -18,7 +18,7 @@ lead: 'Your tools, ready on day one, without touching the system.'
 
 **Many common developer tools install themselves the first time you use them.** Type <code>node</code>, <code>go</code> or <code>cargo</code> in Terminal and Oculus fetches it with [mise](https://mise.jdx.dev/), using the version your project asks for. This needs an internet connection, and works in a terminal, not from scripts or other apps.
 
-Outside a project that names a version, keep a tool for next time by making it your default, for example <code>mise use -g node</code>.
+Outside a project that names a version, the newest release is installed and becomes your default. Change it any time, for example <code>mise use -g node@22</code>.
 
 <details class="toollist">
 <summary>Every command that installs on first use</summary>

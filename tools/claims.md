@@ -49,16 +49,15 @@ that signing in, browsing a drive or sharing works with the real services.
 Real Google, Microsoft and Tailscale sign-in; game controllers; Secure Boot; hardware security keys;
 rollback from Settings and from the boot menu; `oculus-vm`; local services with `oculus-dev up`; Screen Time.
 
-## Known problems found while checking (2026-12-07)
+## Problems found while checking, and where they stand
 
-1. Pressing Super (or Alt+F2) does not open the Applications menu: Gala runs `io.elementary.wingpanel`, which no
-   longer exists (`oculus-gala/data/gala.gschema.xml`).
-2. Super+T does not open Terminal: the override sets a `media-keys` key that GNOME 51 removed
-   (`oculus-default-settings`).
-3. Auto-installed tools work only once outside a project: `mise activate` puts the shims on `PATH`, so the
-   command-not-found handler no longer runs (`os-image/rootfs/etc/profile.d/oculus-mise.sh`).
-4. Code's terminal prints "cannot set terminal process group" and has no job control.
-5. Maps search results show "Unknown, Unknown, Unknown".
-6. In the welcome tour, cancelling the password prompt for a software source reports a network error.
-7. Web was reported "not responding" while its "Open in External App?" prompt was open (seen on the first try,
-   not the second; the VM renders in software).
+Fixed in release `2026.12.08-2324` and checked on it (2026-12-08): Super opens the Applications menu and Super+T opens
+Terminal; Code's terminal has a terminal name and job control; no startup ordering loop between the SSH agent and
+`oculus-session-env`; the new signature bundle verifies with cosign 3.
+
+Fixed, checked only before release: tools installed on first use stay available (they become the global default);
+Alt+F2 and Super+Print; update status refreshes when a deployment changes; the welcome tour no longer blames the
+network for a cancelled password prompt; Maps titles search results with the place's name.
+
+Open: Web was once reported "not responding" while its "Open in External App?" prompt was open (not reproduced);
+Super+Print shows a "running in the background" notice for Screenshot.

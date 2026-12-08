@@ -19,7 +19,7 @@ The bar along the top has **Applications** on the left, the date and time in the
 
 ## The Applications menu
 
-Click **Applications** to see your apps. Start typing to search apps, and settings too. The menu has a grid view and a list view.
+Click **Applications**, or tap <kbd>Super</kbd>, to see your apps. Start typing to search apps, and settings too. The menu has a grid view and a list view.
 
 ## The dock
 

@@ -26,5 +26,5 @@ Also handy: the [keyboard shortcuts](/basics/shortcuts/) and a [glossary](/basic
 - **How do I install an app?** Open Software from the Applications menu. See [Apps](/basics/apps/).
 - **How do I update?** The system tells you when an update is ready. See [Updates](/basics/updates/).
 - **Where can I look through apps online?** In the [App Catalog](/apps/catalog/).
-- **How do I open an app?** Click Applications at the top left.
+- **How do I open an app?** Click Applications at the top left, or tap <kbd>Super</kbd>.
 - **Something isn't working.** Try [Get Help](/help/).
