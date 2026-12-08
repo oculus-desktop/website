@@ -2,6 +2,7 @@
 title: 'Oculus Desktop'
 description: 'Oculus Desktop is a calm, focused, open-source desktop that updates in one piece and rolls back if anything goes wrong.'
 ---
+{% from "macros.html" import themed %}
   <main id="main">
     <section class="home-hero">
       <span class="pill">Version 27.0</span>
@@ -14,12 +15,12 @@ description: 'Oculus Desktop is a calm, focused, open-source desktop that update
       <p class="fine">Open source, built in the open on <a href="https://github.com/oculus-desktop">GitHub</a>.</p>
       <figure class="hero-shot">
         <picture>
-          <source srcset="/assets/shots/hero-menu-dark-1x.webp 960w, /assets/shots/hero-menu-dark-2x.webp 1920w" sizes="(min-width: 1040px) 1040px, 100vw" media="(prefers-color-scheme: dark)">
+          <source srcset="/assets/shots/hero-menu-dark-1x.webp 1920w, /assets/shots/hero-menu-dark-2x.webp 3840w" sizes="(min-width: 1040px) 1040px, 100vw" media="(prefers-color-scheme: dark)">
           <img src="/assets/shots/hero-menu-light-2x.webp"
-               srcset="/assets/shots/hero-menu-light-1x.webp 960w, /assets/shots/hero-menu-light-2x.webp 1920w"
+               srcset="/assets/shots/hero-menu-light-1x.webp 1920w, /assets/shots/hero-menu-light-2x.webp 3840w"
                sizes="(min-width: 1040px) 1040px, 100vw"
                width="1920" height="1080" fetchpriority="high"
-               alt="The Oculus Desktop with the Applications menu open, showing Calculator, Calendar, Camera, Files, Mail, Music, Photos, Software, System Settings, Tasks, Terminal and more, with a search field above them.">
+               alt="The Oculus Desktop with the Applications menu open, showing Calculator, Calendar, Camera, Code, Developer Setup, Files, Keyring, Mail, Maps, Music, Photos and more, with a search field above them.">
         </picture>
       </figure>
     </section>
@@ -46,45 +47,45 @@ description: 'Oculus Desktop is a calm, focused, open-source desktop that update
       <div class="grid hl">
         <article class="card">
           <h3>Updates that can&rsquo;t break your system</h3>
-          <p>The whole system is one signed image. Updates download in the background, you choose when to restart, and one button rolls back to what worked before.</p>
-          <picture class="inset">
-            <source srcset="/assets/shots/updates-status-dark-1x.webp 1x, /assets/shots/updates-status-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
-            <img src="/assets/shots/updates-status-light-1x.webp" srcset="/assets/shots/updates-status-light-1x.webp 1x, /assets/shots/updates-status-light-2x.webp 2x" width="310" height="142" loading="lazy"
-                 alt="System Settings showing the system is up to date, with a Refresh button and links to the Basics Guide, Get Help, the website and Get Involved.">
-          </picture>
+          <p>The whole system is one signed image. Updates download in the background, you choose when to restart, and one button rolls back to what worked before. Settings shows the size and progress.</p>
+          {{ themed("home-updates", "System Settings showing the system version and update status.") }}
         </article>
         <article class="card">
           <h3>Calm, consistent design</h3>
           <p>A panel, an Applications menu, a dock and Quick Settings, with a light or dark style that follows you everywhere.</p>
-          <picture class="inset">
-            <source srcset="/assets/shots/quick-settings-dark-1x.webp 1x, /assets/shots/quick-settings-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
-            <img src="/assets/shots/quick-settings-light-1x.webp" srcset="/assets/shots/quick-settings-light-1x.webp 1x, /assets/shots/quick-settings-light-2x.webp 2x" width="255" height="275" loading="lazy"
-                 alt="The Quick Settings panel with Prevent Sleep, Dark Mode, Screen Reader and Onscreen Keyboard toggles, a text size slider, and settings, night light, lock and power buttons.">
-          </picture>
+          {{ themed("home-quick-settings", "The panel with Quick Settings open: toggles, a text size slider and system buttons.") }}
         </article>
         <article class="card">
           <h3>Set up in minutes</h3>
           <p>Create your account the first time you start, take a short welcome tour, and you are on your desktop.</p>
-          <picture class="inset">
-            <img src="/assets/shots/onboarding-light-2x.webp" width="470" height="444" loading="lazy"
-                 alt="The Welcome tour: links to the Basics Guide, Get Help, the website and Get Involved, with Skip All and Next buttons.">
-          </picture>
+          {{ themed("home-welcome", "The welcome tour that opens after you first sign in.") }}
         </article>
         <article class="card">
           <h3>Apps that respect you</h3>
-          <p>One place to find, update and remove apps. They run in a sandbox, and you pick where they come from.</p>
+          <p>One place to find, update and remove apps. Most run in a sandbox, and Software warns you before you install one that can reach more.</p>
+          <p><a href="/apps/catalog/">Browse the App Catalog</a></p>
+          {{ themed("home-software", "An app&rsquo;s page in Software, warning what it can access before you install it.") }}
         </article>
         <article class="card">
           <h3>Signed and verifiable</h3>
           <p>System images and installer checksums are signed, and the download page shows you how to check them.</p>
+          {{ themed("home-verify", "Terminal checking a release: the checksum matches and the signature is verified.") }}
         </article>
         <article class="card">
           <h3>Built for developers</h3>
-          <p>Podman and Toolbox are included, and your tools live in containers, not on the system. Terminal is one click away.</p>
-          <picture class="inset">
-            <img src="/assets/shots/apps-terminal-main-dark-1x.webp" srcset="/assets/shots/apps-terminal-main-dark-1x.webp 1x, /assets/shots/apps-terminal-main-dark-2x.webp 2x" width="520" height="358" loading="lazy"
-                 alt="Terminal showing the podman version and the output of sudo bootc status for the running image.">
-          </picture>
+          <p>Git, containers, language tools and virtual machines are ready when you are. Your projects stay separate from the system.</p>
+          <p><a href="/developers/">Oculus for developers</a></p>
+          {{ themed("home-developers", "Code with a project open and its built-in terminal.") }}
+        </article>
+        <article class="card">
+          <h3>Your devices and files, connected</h3>
+          <p>Open Google Drive and OneDrive in Files, and reach your other computers with Tailscale if you turn it on.</p>
+          {{ themed("home-connected", "Files with cloud drives and other devices listed in the sidebar.") }}
+        </article>
+        <article class="card">
+          <h3>Saved passwords, locked to your computer</h3>
+          <p>On computers with a security chip (TPM), your saved passwords are encrypted with a key only that machine holds.</p>
+          {{ themed("home-keyring", "The Keyring app listing saved passwords.") }}
         </article>
       </div>
     </section>

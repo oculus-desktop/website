@@ -4,6 +4,8 @@ import re
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 OUT = Path(__file__).resolve().parent.parent / "_site"
 errors = []
 titles = {}
@@ -41,6 +43,18 @@ for f in OUT.rglob("*.html"):
         d = OUT / p.lstrip("/")
         if not (d.is_file() or (d / "index.html").is_file()):
             errors.append(f"{f.relative_to(OUT)}: broken link {p}")
+# Screenshots must have two image pixels for every pixel they are shown at, or they look blurry.
+CONTENT_WIDTH = 1040
+for f in OUT.rglob("*.html"):
+    for tag in re.findall(r"<img\b[^>]*>", f.read_text()):
+        width = re.search(r'\swidth="?(\d+)', tag)
+        files = re.findall(r'(/assets/shots/[^"\s,]+)', tag)
+        if not width or not files:
+            continue
+        have = max((Image.open(OUT / p.lstrip("/")).width for p in files if (OUT / p.lstrip("/")).is_file()), default=None)
+        need = 2 * min(int(width.group(1)), CONTENT_WIDTH)
+        if have is not None and have < need:
+            errors.append(f"{f.relative_to(OUT)}: {files[0]} is {have}px wide, needs {need}px to be sharp")
 for title, pages in titles.items():
     if len(pages) > 1 and "404.html" not in pages:
         errors.append(f"duplicate title {title!r}: {pages}")

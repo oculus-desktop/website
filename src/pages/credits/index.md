@@ -12,6 +12,10 @@ The desktop shell and the core apps (Files, Terminal, AppCenter, Settings, the w
 
 Oculus Desktop is a separate project. It is not affiliated with, endorsed by or supported by elementary, Inc., and problems with it should be reported to us, not to them.
 
+## Also built on
+
+Code is our fork of elementary Code, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
+
 ## Fedora
 
 Oculus Desktop includes modified Fedora software. Unmodified Fedora software is available from the [Fedora Project website](https://fedoraproject.org/).
@@ -22,4 +26,4 @@ GNOME, GTK, Flatpak and the wider free-software community make the rest possible
 
 ## Sample content in screenshots
 
-The screenshots on this site use free material. Music: Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Video: *Big Buck Bunny*, © Blender Foundation | [www.bigbuckbunny.org](https://www.bigbuckbunny.org), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Photos: NASA Image and Video Library, public domain. Web: text from Wikipedia, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) by its contributors. Calendar entries, documents and names are fictional.
+The screenshots on this site use free material. Music: Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Video: *Big Buck Bunny*, © Blender Foundation | [www.bigbuckbunny.org](https://www.bigbuckbunny.org), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Photos: NASA Image and Video Library, public domain. Web: text from Wikipedia, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) by its contributors. Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Calendar entries, documents, accounts, devices and names are fictional.

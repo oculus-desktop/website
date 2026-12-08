@@ -3,7 +3,7 @@
   <h2 id="car-h">Apps that come with it</h2>
   <p class="lead">A full set of everyday apps is installed from the start. Every one runs in the background of your life, not in the way.</p>
   <div class="slides">
-  {%- for app in data.apps if app.shot %}
+  {%- for app in data.apps if app.shot and not app.get("optional") %}
     <article class="slide" id="app-{{ app.id }}" data-name="{{ app.name }}" data-icon="/assets/icons/{{ app.id }}.svg">
       <div class="slide-text">
         <h3>{{ app.name }}</h3>
@@ -17,6 +17,6 @@
     </article>
   {%- endfor %}
   </div>
-  <p class="fine">Also included: Calculator, Tasks and Screenshot, plus System Monitor and Software. <a href="/apps/">See every app</a>.</p>
+  <p class="fine">Also included: Calculator, Tasks, Screenshot, Document Viewer, Fonts, Archive Manager and Keyring. <a href="/apps/">See every app</a> or browse the <a href="/apps/catalog/">App Catalog</a>.</p>
 </section>
 <script src="/assets/carousel.js?v={{ data.v }}" defer></script>

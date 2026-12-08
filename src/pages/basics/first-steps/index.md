@@ -11,17 +11,17 @@ lead: 'Make an account, take the tour, and you are done.'
 The first time your computer starts, Oculus Desktop asks for your name, a username, a password, and a name for the device. You don't need an online account.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="850" height="600" loading="lazy" alt="The Create an Account screen with name, username, password and device name fields.">
+<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen with name, username, password and device name fields.">
 </figure>
 
-Your home folder is created as an encrypted volume tied to your password. Pick a password you will remember, because it protects your files.
+Your home folder is created as an encrypted volume tied to your password. Pick a password you will remember, because it protects your files. If encryption isn't possible on your computer, setup says so and asks before carrying on without it.
 
 ## The welcome tour
 
-After you sign in, a short tour opens with links to this guide, to Get Help and to Get Involved. You can skip it and reopen it later.
+After you sign in, a short tour opens with links to this guide, to Get Help and to Get Involved. It also offers to set up [Tailscale](/basics/tailscale/), which you can skip. You can skip the whole tour and reopen it later.
 
 <figure class="inset-row">
-<img src="/assets/shots/onboarding-light-2x.webp" width="470" height="444" loading="lazy" alt="The welcome tour with links to the Basics Guide, Get Help, the website and Get Involved, and Skip All and Next buttons.">
+<img src="/assets/shots/onboarding-light-2x.webp" width="471" height="444" loading="lazy" alt="The welcome tour with links to the Basics Guide, Get Help, the website and Get Involved, and Skip All and Next buttons.">
 </figure>
 
 ## Make it yours

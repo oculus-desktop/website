@@ -9,6 +9,7 @@ lead: 'You need a computer, a USB drive and about half an hour.'
 ## Before you start
 
 - A computer that starts with **UEFI** (most computers made in the last decade).
+- A disk of at least **42 GB** to install on.
 - A **USB drive** of 4 GB or more. Everything on it will be erased.
 - An **internet connection**. The installer downloads the system while it installs.
 - Back up anything important. Installing can erase the disk you choose.
@@ -32,7 +33,7 @@ Restart the computer and open its boot menu (the key depends on the maker, often
 The installer asks you to choose a language and a disk. It also offers to **encrypt the drive**, and asks for a password if you say yes.
 
 <figure class="inset-row">
-<img src="/assets/shots/installer-encrypt-light-2x.webp" width="850" height="600" loading="lazy" alt="The installer's drive encryption step, with an optional encryption password and a Don't Encrypt button.">
+<img src="/assets/shots/installer-encrypt-light-2x.webp" width="849" height="600" loading="lazy" alt="The installer's drive encryption step, with an optional encryption password and a Don't Encrypt button.">
 </figure>
 
 When it finishes, restart and remove the USB drive.

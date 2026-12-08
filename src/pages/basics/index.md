@@ -17,11 +17,14 @@ Work through these in order, or jump to what you need.
 5. **[Updates](/basics/updates/)**: how updates work, and how to go back.
 6. **[Stay safe](/basics/stay-safe/)**: passwords, encryption, permissions and backups.
 
+Guides for particular things: [passwords](/basics/passwords/), [Tailscale](/basics/tailscale/), [cloud drives](/basics/cloud-drives/) and [game controllers](/basics/game-controllers/).
+
 Also handy: the [keyboard shortcuts](/basics/shortcuts/) and a [glossary](/basics/glossary/) of the few new words.
 
 ## Quick answers
 
 - **How do I install an app?** Open Software from the Applications menu. See [Apps](/basics/apps/).
 - **How do I update?** The system tells you when an update is ready. See [Updates](/basics/updates/).
-- **How do I open an app?** Click Applications at the top left, or tap <kbd>Super</kbd>.
+- **Where can I look through apps online?** In the [App Catalog](/apps/catalog/).
+- **How do I open an app?** Click Applications at the top left.
 - **Something isn't working.** Try [Get Help](/help/).

@@ -1,0 +1,137 @@
+[
+ {
+  "tool": "Node.js",
+  "commands": [
+   "node",
+   "npm",
+   "npx",
+   "corepack"
+  ]
+ },
+ {
+  "tool": "pnpm",
+  "commands": [
+   "pnpm"
+  ]
+ },
+ {
+  "tool": "Yarn",
+  "commands": [
+   "yarn"
+  ]
+ },
+ {
+  "tool": "Bun",
+  "commands": [
+   "bun",
+   "bunx"
+  ]
+ },
+ {
+  "tool": "Deno",
+  "commands": [
+   "deno"
+  ]
+ },
+ {
+  "tool": "Python",
+  "commands": [
+   "pip",
+   "pip3"
+  ]
+ },
+ {
+  "tool": "uv",
+  "commands": [
+   "uv",
+   "uvx"
+  ]
+ },
+ {
+  "tool": "Ruby",
+  "commands": [
+   "ruby",
+   "gem",
+   "bundle",
+   "bundler"
+  ]
+ },
+ {
+  "tool": "Go",
+  "commands": [
+   "go",
+   "gofmt"
+  ]
+ },
+ {
+  "tool": "Java",
+  "commands": [
+   "java",
+   "javac"
+  ]
+ },
+ {
+  "tool": "Maven",
+  "commands": [
+   "mvn"
+  ]
+ },
+ {
+  "tool": "Gradle",
+  "commands": [
+   "gradle"
+  ]
+ },
+ {
+  "tool": "Kotlin",
+  "commands": [
+   "kotlin",
+   "kotlinc"
+  ]
+ },
+ {
+  "tool": ".NET",
+  "commands": [
+   "dotnet"
+  ]
+ },
+ {
+  "tool": "Rust",
+  "commands": [
+   "cargo",
+   "rustc"
+  ]
+ },
+ {
+  "tool": "PHP",
+  "commands": [
+   "php"
+  ]
+ },
+ {
+  "tool": "Elixir",
+  "commands": [
+   "elixir",
+   "mix",
+   "iex"
+  ]
+ },
+ {
+  "tool": "Erlang",
+  "commands": [
+   "erl"
+  ]
+ },
+ {
+  "tool": "Zig",
+  "commands": [
+   "zig"
+  ]
+ },
+ {
+  "tool": "Terraform",
+  "commands": [
+   "terraform"
+  ]
+ }
+]

@@ -8,7 +8,7 @@ lead: 'The defaults are safe. A few habits make them safer.'
 
 ## Your password
 
-Your password unlocks your account, your encrypted home folder and your saved passwords. Make it long, and don't reuse it. If you forget it, it can't be recovered, so keep it somewhere safe.
+Your password unlocks your account and your encrypted home folder. Make it long, and don't reuse it. If you forget it, it can't be recovered, so keep it somewhere safe. Your [saved passwords](/basics/passwords/) may also be tied to your computer's security chip.
 
 ## Encrypt your disk
 
@@ -16,7 +16,11 @@ The installer offers to encrypt the whole drive. Turning it on protects everythi
 
 ## Apps and permissions
 
-Apps run in a sandbox. Each [app page](/apps/) shows exactly what that app can reach, for example whether it can use the network. Keep apps to the sources you trust.
+Most apps run in a sandbox. Each [app page](/apps/) shows exactly what that app can reach, for example whether it can use the network. Keep apps to the sources you trust.
+
+## Firewall
+
+**System Settings**, then **Security & Privacy**, has the firewall. You can choose how much to trust each network, block everything incoming, and add rules that expire by themselves.
 
 ## Keep updated
 

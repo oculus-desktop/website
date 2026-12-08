@@ -1,11 +1,15 @@
 {% extends "base.html" %}
-{% from "macros.html" import shot %}
+{% from "macros.html" import shot, open_in_software %}
 {% block body %}
   <main id="main" class="page app">
     <p class="crumb"><a href="/apps/">Apps</a> &rsaquo; {{ app.category }}</p>
     <img class="appicon" src="/assets/icons/{{ app.id }}.svg" width="72" height="72" alt="">
     <h1>{{ app.name }}</h1>
     <p class="lead">{{ app.pitch }}</p>
+    {%- if app.get("optional") %}
+    <p class="badges"><span class="pill">Optional: get it in Software</span></p>
+    {{ open_in_software(app.component) }}
+    {%- endif %}
     {%- if app.shot %}
     <figure class="stage">{{ shot(app.shot, lazy=false) }}
       {%- if app.credit %}<figcaption>{{ app.credit }}</figcaption>{% endif %}</figure>
@@ -27,3 +31,4 @@
     <nav class="pn" aria-label="Other apps"><a href="/apps/{{ prev.id }}/">&larr; {{ prev.name }}</a><a href="/apps/{{ next.id }}/">{{ next.name }} &rarr;</a></nav>
   </main>
 {% endblock %}
+{% block scripts %}{% if app.get("optional") %}<script src="/assets/open-in-software.js?v={{ data.v }}" defer></script>{% endif %}{% endblock %}

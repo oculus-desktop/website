@@ -16,6 +16,8 @@ lead: 'The few new words, one sentence each.'
 
 **Image-based.** The system is one signed image that is replaced as a whole, instead of thousands of separate packages.
 
+**Keyring.** The encrypted store for passwords that apps remember.
+
 **Portal.** A safe door an app uses to ask you for things like a file, the camera or your location.
 
 **Rollback.** Going back to the previous system image after an update.
@@ -23,5 +25,11 @@ lead: 'The few new words, one sentence each.'
 **Sandbox.** A fence around an app that limits what it can reach.
 
 **systemd-homed.** The way your home folder is created and encrypted along with your account.
+
+**Tailscale.** An optional service that links your own devices in a private network, called a *tailnet*.
+
+**Toolbox.** A container that behaves like an ordinary Linux system, for developer tools.
+
+**TPM.** A security chip in your computer that can lock keys to that machine.
 
 **Wayland.** The system that draws windows on your screen.

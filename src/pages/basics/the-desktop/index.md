@@ -19,7 +19,7 @@ The bar along the top has **Applications** on the left, the date and time in the
 
 ## The Applications menu
 
-Click **Applications**, or tap <kbd>Super</kbd>, to see your apps. Start typing to search apps, and settings too. The menu has a grid view and a list view.
+Click **Applications** to see your apps. Start typing to search apps, and settings too. The menu has a grid view and a list view.
 
 ## The dock
 
@@ -27,12 +27,12 @@ The dock along the bottom holds your favourite apps. Apps that are running show 
 
 ## Quick Settings
 
-The button at the far right of the panel opens switches for dark mode, preventing sleep, the screen reader and the onscreen keyboard, a text size slider, and buttons for settings, night light, lock and power.
+The button at the far right of the panel opens switches for dark mode, preventing sleep, the screen reader and the onscreen keyboard, a text size slider, and buttons for settings, night light, lock and power. If you use [Tailscale](/basics/tailscale/), it can be switched here and in the network menu.
 
 <figure class="inset-row">
 <picture>
 <source srcset="/assets/shots/quick-settings-dark-2x.webp" media="(prefers-color-scheme: dark)">
-<img src="/assets/shots/quick-settings-light-2x.webp" width="255" height="275" loading="lazy" alt="Quick Settings with toggles for Prevent Sleep, Dark Mode, Screen Reader and Onscreen Keyboard, and a text size slider.">
+<img src="/assets/shots/quick-settings-light-2x.webp" width="528" height="330" loading="lazy" alt="Quick Settings with toggles for Prevent Sleep, Dark Mode, Screen Reader and Onscreen Keyboard, and a text size slider.">
 </picture>
 </figure>
 

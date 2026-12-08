@@ -12,7 +12,9 @@ Released {{ data.downloads.date }}. Download it from the [download page](/downlo
 | File | SHA-256 |
 |---|---|
 {%- for f in data.downloads.files %}
-| [{{ f.name }}]({{ f.url }}) | <code>{{ f.sha256 }}</code> |
+{#- A file split into parts is not on the release as a whole, so it gets its checksum but no link #}
+{%- set split = data.downloads.files | selectattr("name", "equalto", f.name ~ ".part00") | list %}
+| {% if split %}{{ f.name }} (join the parts){% else %}[{{ f.name }}]({{ f.url }}){% endif %} | <code>{{ f.sha256 }}</code> |
 {%- endfor %}
 
 System image: <code>{{ data.downloads.image }}</code>

@@ -1,13 +1,13 @@
 ---
 title: 'Apps | Oculus Desktop'
-description: 'The apps that come with Oculus Desktop: Music, Web, Mail, Photos, Videos, Calendar, Files, Terminal and Camera.'
+description: 'The apps that come with Oculus Desktop, more made by Oculus in Software, and the full App Catalog.'
 layout: page
 h1: 'Apps'
-lead: 'Everything you need on day one, and every app tells you what it can access.'
+lead: 'Everything you need on day one, more in Software, and every app page here tells you what it can access.'
 ---
-<h2 class="sr">All apps</h2>
+<h2>Included</h2>
 <div class="grid appgrid">
-{%- for app in data.apps %}
+{%- for app in data.apps if not app.get("optional") %}
   <article class="card">
     <img src="/assets/icons/{{ app.id }}.svg" width="48" height="48" alt="">
     <h3><a href="/apps/{{ app.id }}/">{{ app.name }}</a></h3>
@@ -17,6 +17,27 @@ lead: 'Everything you need on day one, and every app tells you what it can acces
 {%- endfor %}
 </div>
 
-## Also included
+<p>Also included: Calculator, Tasks, Screenshot, Document Viewer, Fonts, Archive Manager and Keyring, plus System Monitor, Software and System Settings.</p>
 
-Calculator, Tasks and Screenshot come preinstalled, and the system has Software for finding more apps, System Monitor for seeing what your computer is doing, and System Settings.
+<h2>Also Available in Software</h2>
+<p>Made for Oculus Desktop, and yours to add when you want them.</p>
+<div class="grid appgrid">
+{%- for app in data.apps if app.get("optional") %}
+  <article class="card">
+    <img src="/assets/icons/{{ app.id }}.svg" width="48" height="48" alt="">
+    <h3><a href="/apps/{{ app.id }}/">{{ app.name }}</a></h3>
+    <p>{{ app.pitch }}</p>
+    <span class="pill">{{ app.category }}</span>
+  </article>
+{%- endfor %}
+  <article class="card">
+    <img src="/assets/logo.svg" width="48" height="48" alt="">
+    <h3><a href="/apps/catalog/com.oculusdesktop.ExtraCodecs/">Extra Codecs</a></h3>
+    <p>More audio and video formats, downloaded to your computer when you install it.</p>
+    <span class="pill">Media</span>
+  </article>
+</div>
+
+<h2>App Catalog</h2>
+<p>Browse every app in the Oculus Apps source, with what each one can access.</p>
+<p><a class="btn" href="/apps/catalog/">Open the App Catalog</a></p>

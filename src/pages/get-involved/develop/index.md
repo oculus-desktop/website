@@ -18,6 +18,11 @@ All under [github.com/oculus-desktop](https://github.com/oculus-desktop):
 | <code>flatpak-remote</code> | The Oculus Apps source |
 | <code>docs</code> | Documentation and decisions |
 | <code>website</code> | This website |
+| <code>oculus-code</code> | The Code editor |
+| <code>oculus-quill</code> | The Quill word processor |
+| <code>oculus-keyring</code> | Saved passwords |
+| <code>oculus-tailscale</code> | Tailscale integration |
+| <code>oculus-settings-*</code> | One repository for each settings panel |
 
 ## How a change is made
 

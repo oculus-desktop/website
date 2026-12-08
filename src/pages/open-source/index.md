@@ -15,10 +15,11 @@ Design decisions are recorded in the [documentation repository](https://github.c
 
 ## What is not open source
 
-Be aware of two exceptions:
+Be aware of these exceptions:
 
 - **NVIDIA's graphics driver**, on computers with NVIDIA hardware, is proprietary.
 - **Extra media codecs** are an opt-in download and are not part of the base system.
+- **Some optional apps** in Software, such as Claude and Antigravity IDE, are proprietary. The [App Catalog](/apps/catalog/) marks them.
 
 ## Join in
 

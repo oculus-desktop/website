@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-05",
+ "reviewed": "2026-12-07",
  "peers": [
   {
    "key": "elementary OS",
@@ -44,7 +44,7 @@
      "peer": "elementary",
      "v": "No",
      "cls": "no",
-     "note": "Current stable (8.1.1 'Circe', the only release offered on elementary.io as of 2026-12-05) is built with Debian live-build on an Ubuntu base (elementary/os 'livebuild' branch) and is a traditional dpkg/apt system updated package-by-package via PackageKit/AppCenter; no ostree/bootc/btrfs-snapshot/timeshift rollback is built in (btrfs is only an installer filesystem option). The elementary/os main branch (the elementary OS 9.0 development line, Ubuntu 'resolute') has moved to mkosi image builds with systemd-sysupdate A/B /usr partitions (InstancesMax=2, boot-counting TriesLeft=3 so a failed new UKI falls back to the old one) and a settings-daemon SystemDSystemUpdate backend, so image-based updating with automatic fallback is coming in 9.0 - but 9.0 is not released as stable and I found no explicit user-facing one-step 'roll back' button in repos or docs. So: not for current stable; partly true only for the unreleased 9.0 branch.",
+     "note": "Current stable (8.1.1 'Circe', the only release offered on elementary.io as of 2026-12-05) is built with Debian live-build on an Ubuntu base (elementary/os 'livebuild' branch) and is a traditional dpkg/apt system updated package-by-package via PackageKit/AppCenter; no ostree/bootc/btrfs-snapshot/timeshift rollback is built in (btrfs is only an installer filesystem option). The elementary/os main branch (the elementary OS 9.0 development line, Ubuntu 'resolute') has moved to mkosi image builds with systemd-sysupdate A/B /usr partitions (InstancesMax=2, boot-counting TriesLeft=3 so a failed new UKI falls back to the old one) and a settings-daemon SystemDSystemUpdate backend, so image-based updating with automatic fallback is coming in 9.0 - but 9.0 is not released as stable and no explicit user-facing one-step 'roll back' button in repos or docs. So: not for current stable; partly true only for the unreleased 9.0 branch.",
      "sources": [
       "https://github.com/elementary/os/tree/livebuild",
       "https://raw.githubusercontent.com/elementary/os/livebuild/README.md",
@@ -62,7 +62,7 @@
      "peer": "COSMIC",
      "v": "No",
      "cls": "no",
-     "note": "Pop!_OS 26.04 is a conventional apt/dpkg, writable-root system. pop-os/system-updater applies updates in place with apt-get (apt.rs upgrade/autoremove; apt_pop.rs writes /etc/apt sources). It has no snapshots, no A/B image and no one-step rollback. System76's recovery docs describe only a Recovery partition (a copy of the install ISO), Refresh Install (reinstalls the OS, keeps /home, but deb/apt apps must be reinstalled) and Clean Install. The recovery page says nothing about rollback or snapshots. Refresh Install installs whatever version is in the recovery partition, so it is a reinstall, not an undo. cosmic-store has an optional rpm-ostree backend (src/backend/rpm_ostree.rs, behind a cargo feature) and It's FOSS reports a new rpm-ostree backend, but the apt-based Pop system updater does not use it. I found no atomic or image-based Pop!_OS 26.04 variant. I could not run GitHub code search (rate-limited) and Phoronix returned 403, so 'no image variant' rests on the tree listings and release coverage I did read.",
+     "note": "Pop!_OS 26.04 is a conventional apt/dpkg, writable-root system. pop-os/system-updater applies updates in place with apt-get (apt.rs upgrade/autoremove; apt_pop.rs writes /etc/apt sources). It has no snapshots, no A/B image and no one-step rollback. System76's recovery docs describe only a Recovery partition (a copy of the install ISO), Refresh Install (reinstalls the OS, keeps /home, but deb/apt apps must be reinstalled) and Clean Install. The recovery page says nothing about rollback or snapshots. Refresh Install installs whatever version is in the recovery partition, so it is a reinstall, not an undo. cosmic-store has an optional rpm-ostree backend (src/backend/rpm_ostree.rs, behind a cargo feature) and It's FOSS reports a new rpm-ostree backend, but the apt-based Pop system updater does not use it. No atomic or image-based Pop!_OS 26.04 variant was found in the repository listings and release coverage reviewed.",
      "sources": [
       "https://system76.com/support/pop-recovery",
       "https://github.com/pop-os/system-updater/blob/master/daemon/src/package_managers/apt.rs",
@@ -203,7 +203,7 @@
      "peer": "COSMIC",
      "v": "Partly",
      "cls": "partly",
-     "note": "COSMIC Settings has a 'System & application updates' page (system/os_updates) with 'Enable automatic updates', 'Update notifications' and an automatic update schedule (Disabled/Daily/Weekly/Monthly, day and time), driven by pop-system-updater over D-Bus. So updates can run unattended in the background and the user is not forced to reboot. However, the updater runs apt-get upgrade in place on the live system (and may run Flatpak and fwupd refreshes). It is not an offline or staged-image update with a 'restart to apply' step. I found no code that forces a reboot, and none that stages a new image. A reboot is needed only for kernel or core components and is left to the user. cosmic-store takes logind shutdown and sleep inhibitor locks while it runs package operations, so it blocks shutdown instead of forcing a restart. I did not find an explicit 'update ready, restart now or later' prompt.",
+     "note": "COSMIC Settings has a 'System & application updates' page (system/os_updates) with 'Enable automatic updates', 'Update notifications' and an automatic update schedule (Disabled/Daily/Weekly/Monthly, day and time), driven by pop-system-updater over D-Bus. So updates can run unattended in the background and the user is not forced to reboot. However, the updater runs apt-get upgrade in place on the live system (and may run Flatpak and fwupd refreshes). It is not an offline or staged-image update with a 'restart to apply' step. No code was found that forces a reboot, and none that stages a new image. A reboot is needed only for kernel or core components and is left to the user. cosmic-store takes logind shutdown and sleep inhibitor locks while it runs package operations, so it blocks shutdown instead of forcing a restart. No explicit 'update ready, restart now or later' prompt was found.",
      "sources": [
       "https://github.com/pop-os/cosmic-settings/blob/master/cosmic-settings/src/pages/system/os_updates/system_updates.rs",
       "https://raw.githubusercontent.com/pop-os/cosmic-settings/master/i18n/en/cosmic_settings.ftl",
@@ -216,7 +216,7 @@
      "peer": "GNOME",
      "v": "Yes",
      "cls": "yes",
-     "note": "Upstream GNOME Software feature, backed by PackageKit/systemd offline updates. GSettings org.gnome.software 'download-updates' defaults to true: updates are downloaded in the background and, for PackageKit, 'prepared' (gs-plugin-packagekit re-prepares the update automatically after the prepared-update file is removed). Nothing is applied until the user clicks 'Restart & Update' in the Updates page (the plugin then calls PackageKit Offline.Trigger with action reboot, creating /system-update); updates that need no reboot may be installed automatically. The user can cancel a pending offline update before reboot. Notifications about auto-updates are controlled by 'download-updates-notify'; 'allow-updates=false' hides the whole panel. Distro-dependent: it requires the PackageKit backend with offline-update support (pk-offline-update service, systemd system-update target) and a distro that ships those; Fedora and Ubuntu do, while distros using other backends (e.g. flatpak-only, rpm-ostree, apt without offline trigger) behave differently. Distros may override the gschema defaults. Flatpak updates are separate and apply without reboot. (Note: I read current main source as the GNOME 51 release source was not separately checked; behaviour has been stable for years.)",
+     "note": "Upstream GNOME Software feature, backed by PackageKit/systemd offline updates. GSettings org.gnome.software 'download-updates' defaults to true: updates are downloaded in the background and, for PackageKit, 'prepared' (gs-plugin-packagekit re-prepares the update automatically after the prepared-update file is removed). Nothing is applied until the user clicks 'Restart & Update' in the Updates page (the plugin then calls PackageKit Offline.Trigger with action reboot, creating /system-update); updates that need no reboot may be installed automatically. The user can cancel a pending offline update before reboot. Notifications about auto-updates are controlled by 'download-updates-notify'; 'allow-updates=false' hides the whole panel. Distro-dependent: it requires the PackageKit backend with offline-update support (pk-offline-update service, systemd system-update target) and a distro that ships those; Fedora and Ubuntu do, while distros using other backends (e.g. flatpak-only, rpm-ostree, apt without offline trigger) behave differently. Distros may override the gschema defaults. Flatpak updates are separate and apply without reboot. Based on the current main branch; the GNOME 51 release source was not checked separately.",
      "sources": [
       "https://gitlab.gnome.org/GNOME/gnome-software/-/raw/main/data/org.gnome.software.gschema.xml",
       "https://gitlab.gnome.org/GNOME/gnome-software/-/raw/main/plugins/packagekit/gs-plugin-packagekit.c",
@@ -287,7 +287,7 @@
      "peer": "GNOME",
      "v": "Yes",
      "cls": "yes",
-     "note": "gnome-initial-setup (main branch) page table is welcome, language, keyboard, network, privacy, timezone, software, account, password, (parental controls), summary. There is no online-accounts (GOA) page in the current page list. The account page offers a local-user mode (UM_LOCAL) and an enterprise-login mode (UM_ENTERPRISE); the default path creates a local user with a password via AccountsService, so no online account or sign-in is needed. The network page is not mandatory. Distros can skip pages through the vendor.conf 'skip' list, and distro installers (e.g. Anaconda/Calamares/Ubiquity) often replace the user-creation step entirely, so what a user sees on a given distro depends on the distro. Caveat: I did not locate a GNOME 51 tagged release; checked main.",
+     "note": "gnome-initial-setup (main branch) page table is welcome, language, keyboard, network, privacy, timezone, software, account, password, (parental controls), summary. There is no online-accounts (GOA) page in the current page list. The account page offers a local-user mode (UM_LOCAL) and an enterprise-login mode (UM_ENTERPRISE); the default path creates a local user with a password via AccountsService, so no online account or sign-in is needed. The network page is not mandatory. Distros can skip pages through the vendor.conf 'skip' list, and distro installers (e.g. Anaconda/Calamares/Ubiquity) often replace the user-creation step entirely, so what a user sees on a given distro depends on the distro. Based on the current main branch.",
      "sources": [
       "https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/raw/main/gnome-initial-setup/gnome-initial-setup.c",
       "https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/raw/main/gnome-initial-setup/pages/account/gis-account-page.c",
@@ -298,7 +298,7 @@
      "peer": "KDE",
      "v": "Yes",
      "cls": "yes",
-     "note": "Plasma Setup (formerly KISS, first released with Plasma 6.6) is KDE's first-boot wizard. Its README lists features: user account creation (local), language, keyboard layout, time zone and network configuration; no online-account sign-in is part of it. It is aimed at OEM/pre-installed or refurbished machines where the installer left no user; it separates installation from account creation. Which path a user sees depends on the distro: most distro installers (Calamares, Anaconda, Debian installer) create the local user during installation and Plasma Setup does not run; Fedora KDE has proposed/moved to deferring accounts to first boot via Plasma Setup. plasma-welcome (the post-login Welcome Center) is informational and offers optional links (e.g. KDE Account/online accounts) but requires nothing. I did not verify Plasma 6.8 release notes specifically; README is from master.",
+     "note": "Plasma Setup (formerly KISS, first released with Plasma 6.6) is KDE's first-boot wizard. Its README lists features: user account creation (local), language, keyboard layout, time zone and network configuration; no online-account sign-in is part of it. It is aimed at OEM/pre-installed or refurbished machines where the installer left no user; it separates installation from account creation. Which path a user sees depends on the distro: most distro installers (Calamares, Anaconda, Debian installer) create the local user during installation and Plasma Setup does not run; Fedora KDE has proposed/moved to deferring accounts to first boot via Plasma Setup. plasma-welcome (the post-login Welcome Center) is informational and offers optional links (e.g. KDE Account/online accounts) but requires nothing. Based on the master branch.",
      "sources": [
       "https://invent.kde.org/plasma/plasma-setup/-/raw/master/README.md",
       "https://planet.kde.org/kristen-mcwilliam-2026-02-17-plasma-setup-released/",
@@ -330,7 +330,7 @@
    "label": "Sandboxed apps, permissions managed in Settings",
    "oculus": {
     "v": "Yes",
-    "note": "Apps are Flatpaks, with permissions shown per app."
+    "note": "Most apps are sandboxed Flatpaks with permissions in Settings; a few developer tools, such as Code, are not sandboxed."
    },
    "cells": [
     {

@@ -24,11 +24,27 @@ The system is a read-only image that updates as a whole. Install apps with Softw
 
 ## How do I get more apps?
 
-Open Software. It shows apps from the Oculus Apps source, and you can turn on more sources in its settings.
+Open Software. It shows apps from the Oculus Apps source, which you can browse in the [App Catalog](/apps/catalog/). More sources can be turned on in System Settings, then Applications.
 
 ## Why won't some streaming video play?
 
 Video that uses DRM copy protection is not built in. Playing other video works, and an optional Extra Codecs package is available for more formats.
+
+## Can I develop on it?
+
+Yes. Git, containers, virtual machines and an editor are included, and many language tools install on first use. See [Oculus for developers](/developers/).
+
+## Can I use Google Drive or OneDrive?
+
+Yes, in Files and in open and save windows. See [Cloud drives](/basics/cloud-drives/).
+
+## Can I edit Word documents?
+
+Install [Quill](/apps/quill/) from Software. It is early software, and complex documents may look different.
+
+## Do game controllers work?
+
+Yes. See [Game controllers](/basics/game-controllers/).
 
 ## Which languages are supported?
 
@@ -40,7 +56,7 @@ Open System Settings, then System, and use the roll back option. See [Updates](/
 
 ## Will it work on my computer?
 
-It targets modern computers that start with UEFI, and it supports AMD, Intel and NVIDIA graphics. We haven't published minimum specifications or a hardware list yet.
+It targets modern computers that start with UEFI and have a disk of at least 42 GB, and it supports AMD, Intel and NVIDIA graphics. We haven't published minimum specifications or a hardware list yet.
 
 ## Where do I report a problem?
 

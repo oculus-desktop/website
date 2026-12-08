@@ -7,25 +7,40 @@ lead: 'A desktop that stays out of your way, and a system that is hard to break.
 
 ## Updates that can't break your system
 
-The whole system is one signed image on a read-only root. Updates are downloaded and staged in the background, they take effect when you restart, and the previous version is kept so you can go back. You don't maintain packages one by one, so the system can't drift into a half-updated state.
+The whole system is one signed image on a read-only root. Updates are downloaded and staged in the background, they take effect when you restart, and the previous version is kept so you can go back. You don't maintain packages one by one, so the system can't drift into a half-updated state. Settings shows the download size, which packages change, and progress.
 
-![Terminal showing the running image from sudo bootc status](/assets/shots/apps-terminal-main-dark-2x.webp){ width=1040 height=716 loading=lazy }
+<picture>
+<source srcset="/assets/shots/updates-status-dark-1x.webp 1x, /assets/shots/updates-status-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
+<img src="/assets/shots/updates-status-light-2x.webp" width="831" height="591" loading="lazy" alt="System Settings saying Restart to Apply Update, with a Restart button.">
+</picture>
 
 ## Calm and consistent
 
 A panel with an Applications menu, a dock, Multitasking view and Quick Settings, in a light or dark style. First start takes you through creating an account and a short welcome tour.
 
 <figure class="inset-row">
-<img src="/assets/shots/firstrun-account-light-2x.webp" width="850" height="600" loading="lazy" alt="The Create an Account screen shown the first time Oculus Desktop starts.">
+<img src="/assets/shots/firstrun-account-light-2x.webp" width="849" height="600" loading="lazy" alt="The Create an Account screen shown the first time Oculus Desktop starts.">
 </figure>
 
 ## Apps that respect you
 
-Software is the one place to find, update and remove apps. Apps run in a Flatpak sandbox and ship from the Oculus Apps source by default. Each [app page](/apps/) lists exactly what that app can reach.
+Software is the one place to find, update and remove apps. Most apps run in a Flatpak sandbox and ship from the Oculus Apps source by default; developer tools such as Code can reach your whole system. Each [app page](/apps/) lists exactly what that app can reach, and the [App Catalog](/apps/catalog/) shows everything on offer.
 
 ## Your files, protected
 
-Each person's home folder is created as an encrypted systemd-homed volume (LUKS). The installer can also encrypt the whole disk.
+Each person's home folder is created as an encrypted systemd-homed volume (LUKS). The installer can also encrypt the whole disk. Saved passwords are locked to your computer's security chip where it has one, and Settings includes a firewall with plain-language rules.
+
+## Your files, wherever they are
+
+Add a Google or Microsoft account and Google Drive or OneDrive appears in [Files](/apps/files/) and in apps' open and save windows. See [Cloud drives](/basics/cloud-drives/).
+
+## Your devices, connected
+
+[Tailscale](/basics/tailscale/) is built in and off until you choose it. Send files, share folders or use another of your devices as an exit node, from Settings, Files and the panel. It needs a Tailscale account.
+
+## Game controllers
+
+Settings shows your [controller](/basics/game-controllers/) live, with its battery level and a rumble test.
 
 ## Graphics that work
 
@@ -33,7 +48,7 @@ The open-source Mesa drivers, with OpenGL and Vulkan, are installed along with A
 
 ## Built for developers
 
-Podman and Toolbox are included, with Terminal on the dock and your toolchains kept in containers instead of on the system. See [Oculus for developers](/developers/).
+Git, containers, language tools and virtual machines are ready when you are, and your projects stay separate from the system. See [Oculus for developers](/developers/).
 
 ## Learn more
 

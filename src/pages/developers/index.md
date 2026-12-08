@@ -1,33 +1,60 @@
 ---
 title: 'Developers | Oculus Desktop'
-description: 'Oculus Desktop for developers: Podman and Toolbox on the system, tools in containers, and a system image you can read and build on.'
+description: 'Oculus Desktop for developers: Git, containers, language tools that install on first use, and virtual machines.'
+section: developers
 h1: 'Oculus for developers'
-lead: 'A workstation you can''t easily break, with your tools kept where they belong: in containers.'
+lead: 'Your tools, ready on day one, without touching the system.'
 ---
 
 ## What's included
 
-- **Terminal** with tabs and search, on the dock.
-- **Podman**, for rootless containers. Version 6.2 in this release.
+- **Git** and the **GitHub CLI**.
+- **Code**, an editor with completion, error checking and a built-in terminal.
+- **Terminal**.
+- **Podman** for rootless containers, which also answers to <code>docker</code>.
 - **Toolbox**, for a normal development environment inside a container.
-- <code>bootc</code>, for looking at and managing the system image.
+- **mise**, which installs and switches language versions.
+- **Virtual machines** with QEMU and KVM.
 
-Git is not installed on the system itself. Use it inside a toolbox or a container, or from your editor.
+**Many common developer tools install themselves the first time you use them.** Type <code>node</code>, <code>go</code> or <code>cargo</code> in Terminal and Oculus fetches it with [mise](https://mise.jdx.dev/), using the version your project asks for. This needs an internet connection, and works in a terminal, not from scripts or other apps.
 
-![Terminal running podman and bootc](/assets/shots/apps-terminal-main-dark-2x.webp){ width=1040 height=716 loading=lazy }
+Outside a project that names a version, keep a tool for next time by making it your default, for example <code>mise use -g node</code>.
 
-## See what you are running
+<details class="toollist">
+<summary>Every command that installs on first use</summary>
+<table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Commands</th></tr></thead>
+<tbody>
+{%- for t in data.devtools %}
+<tr><th scope="row">{{ t.tool }}</th><td>{% for c in t.commands %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+<p><code>python</code> and <code>python3</code> are already included.</p>
+</details>
+
+## Get set up
 
 ```
-sudo bootc status
+oculus-dev setup
 ```
 
-This shows the booted image and any staged update. It needs administrator rights.
+This sets your Git name and email, makes an SSH key, signs you in to GitHub and turns on signed commits. To check that everything is working:
+
+```
+oculus-dev doctor
+```
 
 ## Keep the system clean
 
-The system root is read-only, so tools you install for a project don't change it. Put toolchains in a toolbox, in a container, or in your home folder, and throw them away when you are done.
+The system root is read-only, so what you install for a project doesn't change it. Tools live in your home folder or in containers, and you can throw them away when you are done.
 
 ## Read it, build it
 
-The system image is published at <code>ghcr.io/oculus-desktop/os-image</code>, and its source, the installer and the website are all on [GitHub](https://github.com/oculus-desktop). See [Open source](/open-source/).
+The system image is published at <code>ghcr.io/oculus-desktop/os-image</code>, and its source, the installer and this website are all on [GitHub](https://github.com/oculus-desktop). See [Open source](/open-source/).
+
+## Go further
+
+- [Tools and languages](/developers/tools/)
+- [Containers and local services](/developers/containers/)
+- [Virtual machines](/developers/virtual-machines/)

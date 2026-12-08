@@ -11,10 +11,14 @@ Using Oculus Desktop does not need an online account. You create a local user on
 
 ## What talks to the network
 
-- **System updates:** your computer checks the public image registry, <code>ghcr.io</code>, for new system images, and downloads them when you allow it.
+- **System updates:** your computer checks the public image registry, <code>ghcr.io</code>, for new system images. By default it downloads them in the background, except on metered connections, and installs them when you next restart.
 - **Apps and codecs:** Software uses the Oculus Apps source, <code>flatpakrepo.oculusdesktop.com</code>.
 - **Time:** the clock is set from <code>2.fedora.pool.ntp.org</code>.
 - **Feedback:** the Feedback app opens a pre-filled GitHub issue in your browser. You read it before you send it.
+- **Cloud drives:** if you add a Google or Microsoft account, your computer talks to that company.
+- **Tailscale:** nothing unless you turn it on.
+- **Developer tools:** running a tool that isn't installed yet downloads it with mise, and local services download container images.
+- **Optional apps:** some, such as Extra Codecs, download from their makers when you install them. Software loads app screenshots from their authors.
 - **Location:** the location service is installed. Web and Calendar can ask it where you are, and you can turn that off per app.
 
 ## One thing we are still checking

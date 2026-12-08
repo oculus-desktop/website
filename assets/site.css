@@ -90,8 +90,9 @@ header nav a.btn{color:var(--bg)}
 .facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.9375rem;color:var(--muted)}
 .facts strong{color:var(--fg)}
 #highlights,section[aria-labelledby=join]{margin-top:72px}
-.grid.hl{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.inset{margin-top:8px;display:block}
+.grid.hl{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.grid.hl{grid-template-columns:minmax(0,1fr)}}
+.inset{margin-top:auto;padding-top:8px;display:block}
 .inset img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 @media (max-width:760px){.band{grid-template-columns:1fr;padding:24px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -189,3 +190,13 @@ kbd{font:inherit;font-size:.8125em;padding:1px 6px;border:1px solid var(--line);
 .software{margin:16px 0}
 .software p{margin:0}
 .desc{overflow-wrap:anywhere}
+
+.toollist{margin:16px 0}
+.toollist summary{cursor:pointer;font-weight:600}
+
+/* Long checksums, commands and tables must not widen the page on small screens */
+main pre { overflow-x: auto; }
+main table code, main li code, main p code { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main .prose > table, main article > table, main > table { display: block; overflow-x: auto; }
+}

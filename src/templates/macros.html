@@ -5,9 +5,18 @@
 </div>
 {%- endmacro %}
 
+{#- s.w and s.h are the pixels of the 2x file, so the image is shown at half that size or less. #}
 {% macro shot(s, lazy=true) -%}
 <img src="/assets/shots/{{ s.id }}-dark-2x.webp"
      srcset="/assets/shots/{{ s.id }}-dark-1x.webp {{ s.w // 2 }}w, /assets/shots/{{ s.id }}-dark-2x.webp {{ s.w }}w"
-     sizes="(min-width: 1040px) {{ s.w }}px, 100vw" width="{{ s.w }}" height="{{ s.h }}"{% if lazy %} loading="lazy"{% endif %}
+     sizes="(min-width: 1040px) {{ [s.w // 2, 1040]|min }}px, 100vw" width="{{ s.w // 2 }}" height="{{ s.h // 2 }}"{% if lazy %} loading="lazy"{% endif %}
      alt="{{ s.alt }}">
+{%- endmacro %}
+
+{#- A light/dark screenshot for a card or the middle of a page. w and h are the display size. #}
+{% macro themed(id, alt, w=464, h=290) -%}
+<picture class="inset">
+  <source srcset="/assets/shots/{{ id }}-dark-1x.webp 1x, /assets/shots/{{ id }}-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
+  <img src="/assets/shots/{{ id }}-light-1x.webp" srcset="/assets/shots/{{ id }}-light-1x.webp 1x, /assets/shots/{{ id }}-light-2x.webp 2x" width="{{ w }}" height="{{ h }}" loading="lazy" alt="{{ alt }}">
+</picture>
 {%- endmacro %}

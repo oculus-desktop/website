@@ -11,9 +11,23 @@
       "MP3 plays out of the box, with no extra codecs to install."
     ],
     "privacy": "Reads your Music folder and cannot change it. No network access.",
-    "perms": {"network": false, "files": "Music folder, read-only", "devices": "Graphics"},
-    "shot": {"id": "apps-music-main", "w": 670, "h": 496, "alt": "Music playing Bossa Antigua by Kevin MacLeod, with a play queue on the left that has a search field, Open Files and Clear Queue, and previous, pause and next buttons on the right."},
-    "shot2": {"id": "apps-music-detail", "w": 670, "h": 496, "alt": "Music with \u201cmo\u201d typed into the queue search, leaving only the matching track, Monkeys Spinning Monkeys."},
+    "perms": {
+      "network": false,
+      "files": "Music folder, read-only",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-music-main",
+      "w": 670,
+      "h": 496,
+      "alt": "Music playing Bossa Antigua by Kevin MacLeod, with a play queue on the left that has a search field, Open Files and Clear Queue, and previous, pause and next buttons on the right."
+    },
+    "shot2": {
+      "id": "apps-music-detail",
+      "w": 670,
+      "h": 496,
+      "alt": "Music with “mo” typed into the queue search, leaving only the matching track, Monkeys Spinning Monkeys."
+    },
     "credit": "Sample music: Kevin MacLeod (incompetech.com), licensed CC BY 4.0."
   },
   {
@@ -28,8 +42,17 @@
       "Based on GNOME Web (Epiphany 51)."
     ],
     "privacy": "Network access and your Downloads folder. It may ask the location service where you are when a site requests it.",
-    "perms": {"network": true, "files": "Downloads folder", "devices": "Graphics"},
-    "shot": {"id": "apps-web-main", "w": 1920, "h": 1080, "alt": "Web showing the Wikipedia article about the Moon, with three tabs open along the top."},
+    "perms": {
+      "network": true,
+      "files": "Downloads folder",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-web-main",
+      "w": 3840,
+      "h": 2160,
+      "alt": "Web showing the Wikipedia article about the Moon."
+    },
     "credit": "Page shown: the Wikipedia article “Moon”, text licensed CC BY-SA 4.0 by its contributors."
   },
   {
@@ -43,7 +66,11 @@
       "Sandboxed: no access to your home folder."
     ],
     "privacy": "Talks to your mail servers and nothing else. It cannot read your home folder.",
-    "perms": {"network": true, "files": "Its own temporary folder", "devices": "None"},
+    "perms": {
+      "network": true,
+      "files": "Its own temporary folder",
+      "devices": "None"
+    },
     "shot": null,
     "credit": ""
   },
@@ -59,8 +86,17 @@
       "Finds pictures anywhere in your home folder and on removable drives."
     ],
     "privacy": "Works on your own files, in your own home folder and drives. No network access.",
-    "perms": {"network": false, "files": "Home folder and removable drives", "devices": "Graphics"},
-    "shot": {"id": "apps-photos-main", "w": 1920, "h": 1080, "alt": "Photos showing a grid of space and Earth pictures, with a Library and Events sidebar and a photo count."},
+    "perms": {
+      "network": false,
+      "files": "Home folder and removable drives",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-photos-main",
+      "w": 1920,
+      "h": 1080,
+      "alt": "Photos showing a grid of space and Earth pictures, with a Library and Events sidebar and a photo count."
+    },
     "credit": "Sample photos: NASA Image and Video Library, public domain."
   },
   {
@@ -74,8 +110,17 @@
       "Ogg Theora video plays out of the box."
     ],
     "privacy": "Reads your Videos folder. No network access.",
-    "perms": {"network": false, "files": "Videos folder", "devices": "Graphics"},
-    "shot": {"id": "apps-videos-main", "w": 1020, "h": 700, "alt": "Videos playing an animated film, with playback controls along the bottom."},
+    "perms": {
+      "network": false,
+      "files": "Videos folder",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-videos-main",
+      "w": 1020,
+      "h": 700,
+      "alt": "Videos playing an animated film, with playback controls along the bottom."
+    },
     "credit": "Sample video: Big Buck Bunny, © Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0."
   },
   {
@@ -90,8 +135,17 @@
       "Shares accounts with Mail and Tasks."
     ],
     "privacy": "Syncs only with the accounts you add. It may use the location service and shows notifications for reminders.",
-    "perms": {"network": true, "files": "None", "devices": "Graphics"},
-    "shot": {"id": "apps-calendar-main", "w": 1920, "h": 1080, "alt": "Calendar showing December 2026 with events on most days and an agenda for the coming week on the right."},
+    "perms": {
+      "network": true,
+      "files": "None",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-calendar-main",
+      "w": 3840,
+      "h": 2160,
+      "alt": "Calendar showing December 2026 with events on most days and an agenda for the coming week on the right."
+    },
     "credit": "Sample events are fictional."
   },
   {
@@ -102,12 +156,22 @@
     "features": [
       "Icon, list and column views, with a preview of the selected file.",
       "Tabs and a sidebar of bookmarks, drives and the network.",
-      "Connect to a server or browse the network from the sidebar.",
+      "Google Drive and OneDrive appear in the sidebar once you add the account, and in apps' open and save windows.",
+      "Connect to a server, browse the network, or with Tailscale send files to your other devices and share folders with them.",
       "Trash keeps deleted files until you empty it."
     ],
-    "privacy": "Part of the system, so it works with your files directly. It reaches the network only for servers you connect to.",
-    "perms": {"network": null, "files": "Everything you can open", "devices": "n/a (system app)"},
-    "shot": {"id": "apps-files-main", "w": 1020, "h": 700, "alt": "Files in column view showing a Documents folder, a Trip folder and a list of document files."},
+    "privacy": "Part of the system, so it works with your files directly. It reaches the network only for the drives, servers and devices you connect.",
+    "perms": {
+      "network": null,
+      "files": "Everything you can open",
+      "devices": "n/a (system app)"
+    },
+    "shot": {
+      "id": "apps-files-main",
+      "w": 1998,
+      "h": 1359,
+      "alt": "Files in column view showing a Documents folder, a Trip folder and the files inside it."
+    },
     "credit": "Sample files are fictional."
   },
   {
@@ -118,11 +182,21 @@
     "features": [
       "Tabs, with each tab named after its folder.",
       "Search the scrollback.",
-      "Runs the same commands you would anywhere: <code>podman</code> and <code>toolbox</code> are on the system, and <code>sudo bootc status</code> shows your image."
+      "Built on the terminal engine from <a href=\"https://ghostty.org/\">Ghostty</a>.",
+      "Git, containers and language tools are ready to use. See <a href=\"/developers/\">Oculus for developers</a>."
     ],
     "privacy": "Nothing leaves your machine unless a command you run sends it. It runs as you, with your permissions.",
-    "perms": {"network": null, "files": "Everything you can open", "devices": "n/a (system app)"},
-    "shot": {"id": "apps-terminal-main", "w": 1040, "h": 716, "alt": "Terminal showing the podman version and the output of sudo bootc status for the running image."},
+    "perms": {
+      "network": null,
+      "files": "Everything you can open",
+      "devices": "n/a (system app)"
+    },
+    "shot": {
+      "id": "apps-terminal-main",
+      "w": 2048,
+      "h": 1401,
+      "alt": "Terminal showing the versions of Node and Podman and the recent changes in a project."
+    },
     "credit": ""
   },
   {
@@ -136,8 +210,88 @@
       "Saves to your Pictures and Videos folders."
     ],
     "privacy": "Uses the camera when you open it. Saves only to Pictures and Videos. No network access.",
-    "perms": {"network": false, "files": "Pictures and Videos folders", "devices": "Cameras"},
+    "perms": {
+      "network": false,
+      "files": "Pictures and Videos folders",
+      "devices": "Cameras"
+    },
     "shot": null,
+    "credit": ""
+  },
+  {
+    "id": "code",
+    "name": "Code",
+    "category": "Developer",
+    "pitch": "Edit code with completion, error checking, Git and a built-in terminal.",
+    "features": [
+      "Completion, errors as you type, go to definition, rename and formatting, using your language's own tools.",
+      "Run Task runs the build and test commands of common project types.",
+      "The terminal and Git are your computer's own, so your SSH keys, hooks and commit signing work.",
+      "Opens files from your cloud drives."
+    ],
+    "privacy": "Not sandboxed. As a developer tool it can read your files and run commands on your computer as you.",
+    "perms": {
+      "network": true,
+      "files": "Every file on the computer",
+      "devices": "Runs commands on your computer"
+    },
+    "shot": {
+      "id": "apps-code-main",
+      "w": 1698,
+      "h": 1098,
+      "alt": "Code with a project’s files, a Python file open and the built-in terminal below."
+    },
+    "credit": ""
+  },
+  {
+    "id": "maps",
+    "name": "Maps",
+    "category": "Utilities",
+    "pitch": "Find places and get your bearings.",
+    "features": [
+      "Search for any place.",
+      "Jump to where you are."
+    ],
+    "privacy": "Uses the network to load maps and search. It has no access to your files.",
+    "perms": {
+      "network": true,
+      "files": "None",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-maps-main",
+      "w": 1998,
+      "h": 1602,
+      "alt": "Maps showing central Lisbon with a pin."
+    },
+    "credit": ""
+  },
+  {
+    "id": "quill",
+    "name": "Quill",
+    "category": "Productivity",
+    "optional": true,
+    "component": "com.oculusdesktop.quill",
+    "pitch": "A word processor that opens and saves Word and OpenDocument files. Early software.",
+    "features": [
+      "Opens and saves DOCX, ODT, RTF, Markdown, HTML and plain text, and opens older DOC files.",
+      "Styles, tables, pictures, headers and footers, with PDF export and printing.",
+      "Spell checking, comments and tracked changes.",
+      "Footnotes, tables of contents and mail merge.",
+      "Complex documents may not look exactly as they do in other word processors."
+    ],
+    "privacy": "No network access. You choose the files it opens.",
+    "perms": {
+      "network": false,
+      "files": "Files you open with it",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-quill-main",
+      "w": 1800,
+      "h": 1440,
+      "alt": "Quill with a garden newsletter open: headings, a table and a bulleted list."
+    },
     "credit": ""
   }
 ]

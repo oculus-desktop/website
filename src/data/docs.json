@@ -28,6 +28,22 @@
     "href": "/basics/stay-safe/"
    },
    {
+    "title": "Passwords",
+    "href": "/basics/passwords/"
+   },
+   {
+    "title": "Tailscale",
+    "href": "/basics/tailscale/"
+   },
+   {
+    "title": "Cloud drives",
+    "href": "/basics/cloud-drives/"
+   },
+   {
+    "title": "Game controllers",
+    "href": "/basics/game-controllers/"
+   },
+   {
     "title": "Shortcuts",
     "href": "/basics/shortcuts/"
    },
@@ -82,6 +98,24 @@
    {
     "title": "Add an app",
     "href": "/get-involved/add-an-app/"
+   }
+  ]
+ },
+ "developers": {
+  "title": "Developers",
+  "home": "/developers/",
+  "pages": [
+   {
+    "title": "Tools and languages",
+    "href": "/developers/tools/"
+   },
+   {
+    "title": "Containers",
+    "href": "/developers/containers/"
+   },
+   {
+    "title": "Virtual machines",
+    "href": "/developers/virtual-machines/"
    }
   ]
  }

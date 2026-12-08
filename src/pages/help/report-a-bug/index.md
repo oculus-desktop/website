@@ -12,6 +12,7 @@ lead: 'A good report gets fixed faster.'
 - What happened instead.
 - Your version, from System Settings, then System.
 - The output of <code>sudo bootc status</code>, if it relates to updates or booting.
+- The output of <code>oculus-dev doctor</code>, for developer tools.
 
 ## Where to report
 

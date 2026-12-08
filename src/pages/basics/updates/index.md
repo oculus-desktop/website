@@ -14,6 +14,10 @@ Oculus Desktop is one signed system image. When a new one is ready, your compute
 
 You'll see a notification that an update is ready, with a **Restart Now** button. You can also open **System Settings**, then **System**, and use **Restart to Apply Update** when you are ready.
 
+## What's in an update
+
+**System Settings**, then **System**, shows how big the download is, which packages change, and progress while it downloads. It also lists the packages you have installed.
+
 ## Going back
 
 If something isn't right after an update, the previous system is kept. In **System Settings**, then **System**, you can roll back to it. Your files and apps are not affected.
