@@ -1,15 +1,34 @@
-# Source of truth for every screenshot used on the site.
-# Output: assets/shots/<id>-{light,dark}-{1x,2x}.webp (made by process.py)
+# Every screenshot used on the site. Files: assets/shots/<id>-{light,dark}-{1x,2x}.webp (made by process.py).
+# Alt text lives with the page or data file that uses the shot.
 persona: {name: Alex Rivera, user: alex, host: oculus}
-resolution: 1920x1080
+display: {resolution: 3840x2160, scale: 2}
 shots:
-  hero-menu:
-    page: /
-    alt: The Oculus Desktop with the Applications menu open, listing the default apps and a search field.
-    caption: The default desktop with the Applications menu open.
-  installer-language:
-    page: /basics/install/
-    alt: The Oculus Desktop installer asking you to select a language.
-  installer-encrypt:
-    page: /basics/install/
-    alt: The installer's Enable Drive Encryption step, with an optional encryption password and a Don't Encrypt button.
+  hero-menu:           {page: /, themes: [light, dark], note: also the source of assets/og.png}
+  home-updates:        {page: /, themes: [light, dark]}
+  home-quick-settings: {page: /, themes: [light, dark]}
+  home-welcome:        {page: /, themes: [light, dark]}
+  home-software:       {page: /, themes: [light, dark]}
+  home-verify:         {page: /, themes: [light, dark]}
+  home-developers:     {page: /, themes: [light, dark]}
+  home-connected:      {page: /, themes: [light, dark], note: fake accounts}
+  home-keyring:        {page: /, themes: [light, dark], note: fictional entries}
+  updates-status:      {page: /features/, themes: [light, dark]}
+  firstrun-account:    {page: /basics/first-steps/, themes: [light]}
+  onboarding:          {page: /basics/first-steps/, themes: [light, dark]}
+  installer-encrypt:   {page: /basics/install/, themes: [light]}
+  quick-settings:      {page: /basics/the-desktop/, themes: [light, dark]}
+  tailscale-settings:  {page: /basics/tailscale/, themes: [light, dark], note: fake tailnet}
+  files-connected:     {page: /basics/cloud-drives/, themes: [light, dark], note: fake accounts}
+  keyring:             {page: /basics/passwords/, themes: [light, dark], note: fictional entries}
+  apps-calendar-main:  {page: /apps/calendar/, themes: [dark]}
+  apps-code-main:      {page: /apps/code/, themes: [dark]}
+  apps-files-main:     {page: /apps/files/, themes: [dark]}
+  apps-maps-main:      {page: /apps/maps/, themes: [dark]}
+  apps-quill-main:     {page: /apps/quill/, themes: [dark]}
+  apps-terminal-main:  {page: /apps/terminal/, themes: [dark]}
+  apps-web-main:       {page: /apps/web/, themes: [dark]}
+  # Not retaken in the 2026-12-07 round (they need the downloaded sample media in SOURCES.md)
+  apps-music-main:     {page: /apps/music/, themes: [dark]}
+  apps-music-detail:   {page: /apps/music/, themes: [dark]}
+  apps-photos-main:    {page: /apps/photos/, themes: [dark]}
+  apps-videos-main:    {page: /apps/videos/, themes: [dark]}

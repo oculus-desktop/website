@@ -10,3 +10,6 @@ Everything used in screenshots is free to reuse. Credits are repeated on `/credi
 - **Video:** Big Buck Bunny, (c) Blender Foundation | www.bigbuckbunny.org, licensed CC BY 3.0, 720p Ogg from the Internet Archive.
 - **Calendar, mail, documents:** written for this project, fictional, using example.com addresses.
 - **Project for Code and Terminal:** a clone of the real `oculus-desktop/website` repository.
+- **Passwords, cloud accounts and Tailscale devices:** fictional, from `fixtures/`.
+- **Map:** OpenStreetMap contributors (ODbL), imagery CC BY-SA 2.0, as credited on the map itself.
+- **Software app page:** Minder's own listing in the Oculus Apps source.
