@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hello
+GenericName=Greeter
+Comment=Say hello
+Exec=io.github.yourname.hello
+Icon=io.github.yourname.hello
+Terminal=false
+Categories=Utility;
+Keywords=Hello;Greeting;

@@ -200,3 +200,26 @@ main table code, main li code, main p code { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   main .prose > table, main article > table, main > table { display: block; overflow-x: auto; }
 }
+
+/* Code blocks */
+.page pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.8125rem;line-height:1.5;tab-size:4}
+.page code{font-family:ui-monospace,"JetBrains Mono","Fira Code",monospace;font-size:.9em}
+.page pre code{font-size:inherit}
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .cp{color:var(--muted);font-style:italic}
+.highlight .k,.highlight .kd,.highlight .kr,.highlight .kt,.highlight .kc,.highlight .nt{color:var(--accent);font-weight:600}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .se,.highlight .si{color:var(--code-string)}
+.highlight .m,.highlight .mi,.highlight .mf{color:var(--code-number)}
+.highlight .na,.highlight .nc,.highlight .nf{color:var(--code-name)}
+:root{--code-string:#0F6E3F;--code-number:#9A4D00;--code-name:#1D5FA8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--code-string:#86D9A8;--code-number:#F2B56B;--code-name:#8FC4F5}}
+:root[data-theme="dark"]{--code-string:#86D9A8;--code-number:#F2B56B;--code-name:#8FC4F5}
+
+/* App developer documentation: longer pages with real headings and wider code */
+.page.docs{max-width:48rem}
+.docs h2{font-size:1.5rem;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin:40px 0 12px}
+.docs h3{font-size:1.125rem;margin:28px 0 8px}
+.docs h2,.docs h3{scroll-margin-top:16px}
+.docs .toc{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px;margin:20px 0;font-size:.9375rem}
+.docs .toc ul{margin:0;padding-left:1.1rem;columns:2 14rem}
+.docs .filename{margin:20px 0 -8px;font-size:.8125rem;color:var(--muted)}
+.docs .callout p{margin:0}

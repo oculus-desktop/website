@@ -1,0 +1,18 @@
+app-id: io.github.yourname.hello
+runtime: com.oculusdesktop.Platform
+runtime-version: '27.0'
+sdk: com.oculusdesktop.Sdk
+command: io.github.yourname.hello
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+
+modules:
+  - name: hello
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: .

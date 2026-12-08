@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="io.github.yourname.settings" path="/io/github/yourname/settings/">
+    <key name="window-width" type="i">
+      <default>600</default>
+      <summary>Window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>400</default>
+      <summary>Window height</summary>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window is maximized</summary>
+    </key>
+    <key name="spell-check" type="b">
+      <default>true</default>
+      <summary>Check spelling</summary>
+    </key>
+  </schema>
+</schemalist>

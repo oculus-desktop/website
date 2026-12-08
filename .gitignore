@@ -2,3 +2,5 @@
 _site/
 __pycache__/
 .cache/
+build-dir/
+.flatpak-builder/

@@ -12,6 +12,10 @@ Pages live in src/pages/ as .md or .html files with YAML front matter:
 `foo.md` becomes /foo/, `foo/index.md` becomes /foo/ too, `index.md` is the
 home page. Jinja2 runs over every page body, so pages can use {{ data.* }}.
 Static files (assets/, CNAME, downloads.json, favicon.svg) are copied as is.
+
+{{ example("first-app/meson.build", "meson") }} puts a file of examples/ on a page, so that the
+code shown is the code that is built. The design guidelines are also written as plain Markdown
+(/developers/hig.md), listed in /llms.txt, for AI tools.
 """
 import hashlib
 import html as html_lib
@@ -33,6 +37,25 @@ OUT = ROOT / "_site"
 STATIC = ["assets", "CNAME", "downloads.json", "favicon.svg"]
 TAGS = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.S)
 FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+HIG = SRC / "pages" / "developers" / "hig" / "index.md"
+HIG_PREAMBLE = ("# Oculus Desktop Human Interface Guidelines\n\n"
+                "Follow these when designing or reviewing GTK 4 and Granite 9 apps for Oculus Desktop. "
+                "This document is complete on its own.\n")
+
+
+def example(name, language):
+    """A file of examples/ as a fenced code block."""
+    text = (ROOT / "examples" / name).read_text().rstrip("\n")
+    return f"~~~{language}\n{text}\n~~~"
+
+
+def plain_markdown(body, origin):
+    """The guidelines without what only makes sense on the web page."""
+    body = re.sub(r'<p class="web-only">.*?</p>\n?', "", body, flags=re.S)
+    body = re.sub(r"^\[TOC\]\n", "", body, flags=re.M)
+    body = re.sub(r"[ \t]*\{:[^}\n]*\}$", "", body, flags=re.M)
+    body = re.sub(r"\]\((/[^)]*)\)", lambda m: f"]({origin}{m.group(1)})", body)
+    return HIG_PREAMBLE + "\n" + re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
 
 
 def load_data():
@@ -67,7 +90,9 @@ def main():
         autoescape=False, keep_trailing_newline=True,
         undefined=jinja2.StrictUndefined,
     )
-    md = markdown.Markdown(extensions=["extra", "toc", "sane_lists"])
+    env.globals["example"] = example
+    md = markdown.Markdown(extensions=["extra", "toc", "sane_lists", "codehilite"],
+                           extension_configs={"codehilite": {"guess_lang": False, "css_class": "highlight"}})
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -150,10 +175,18 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{origin}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n")
+    guidelines = plain_markdown(split(HIG.read_text())[1], origin)
+    (OUT / "developers" / "hig.md").write_text(guidelines)
+    (OUT / "llms.txt").write_text(
+        "# Oculus Desktop\n\n> A Linux desktop. Apps for it are GTK 4 and Granite 9 Flatpaks.\n\n"
+        "## App development\n\n"
+        f"- [Human Interface Guidelines]({origin}/developers/hig.md): how apps should look and behave\n"
+        f"- [Building apps]({origin}/developers/apps/): the SDK, building, guides and publishing\n")
     index = []
     for u, title, desc, body in entries:
         text = re.sub(r"\s+", " ", html_lib.unescape(TAGS.sub(" ", body))).strip()
-        index.append({"u": u, "t": title.split(" | ")[0], "d": desc, "x": text[:4000]})
+        limit = 20000 if u.startswith("/developers/") else 4000  # reference pages are long
+        index.append({"u": u, "t": title.split(" | ")[0], "d": desc, "x": text[:limit]})
     (OUT / "search-index.json").write_text(json.dumps(index, separators=(",", ":"), ensure_ascii=False))
     print(f"built {count} pages into {OUT}")
 

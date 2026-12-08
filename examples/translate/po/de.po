@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/Application.vala
+msgid "Welcome"
+msgstr "Willkommen"
+
+#: src/Application.vala
+#, c-format
+msgid "%d unread message"
+msgid_plural "%d unread messages"
+msgstr[0] "%d ungelesene Nachricht"
+msgstr[1] "%d ungelesene Nachrichten"
+
+#: src/Application.vala
+msgid "Messages"
+msgstr "Nachrichten"

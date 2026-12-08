@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.yourname.hello</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Hello</name>
+  <summary>Say hello</summary>
+  <developer id="io.github.yourname">
+    <name>Your Name</name>
+  </developer>
+  <description>
+    <p>A first app for Oculus Desktop.</p>
+  </description>
+  <launchable type="desktop-id">io.github.yourname.hello.desktop</launchable>
+  <url type="homepage">https://github.com/yourname/hello</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-08">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
