@@ -58,7 +58,7 @@ Terminal; Code's terminal has a terminal name and job control; no startup orderi
 background" notice for Screenshot (checked on release `2026.12.08-8546`).
 
 Fixed, checked only before release: tools installed on first use stay available (they become the global default);
-Alt+F2 and Super+Print; update status refreshes when a deployment changes; the welcome tour no longer blames the
+Alt+F2; update status refreshes when a deployment changes; the welcome tour no longer blames the
 network for a cancelled password prompt.
 
 Open: Web was once reported "not responding" while its "Open in External App?" prompt was open (not reproduced).
