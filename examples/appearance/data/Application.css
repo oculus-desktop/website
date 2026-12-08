@@ -1,0 +1,10 @@
+.note {
+    border-left: 3px solid var(--accent-color);
+    padding: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .note {
+        font-weight: 500;
+    }
+}

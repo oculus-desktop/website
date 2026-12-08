@@ -106,6 +106,10 @@
   "home": "/developers/",
   "pages": [
    {
+    "title": "Build apps",
+    "href": "/developers/apps/"
+   },
+   {
     "title": "Tools and languages",
     "href": "/developers/tools/"
    },
@@ -116,6 +120,40 @@
    {
     "title": "Virtual machines",
     "href": "/developers/virtual-machines/"
+   }
+  ]
+ },
+ "appdev": {
+  "title": "Build apps",
+  "home": "/developers/apps/",
+  "pages": [
+   {
+    "title": "Set up",
+    "href": "/developers/apps/setup/"
+   },
+   {
+    "title": "SDK",
+    "href": "/developers/apps/sdk/"
+   },
+   {
+    "title": "Build and run",
+    "href": "/developers/apps/build/"
+   },
+   {
+    "title": "Guides",
+    "href": "/developers/apps/guides/"
+   },
+   {
+    "title": "Design",
+    "href": "/developers/hig/"
+   },
+   {
+    "title": "Publish",
+    "href": "/developers/apps/publish/"
+   },
+   {
+    "title": "Differences from elementary",
+    "href": "/developers/apps/platform/"
    }
   ]
  }

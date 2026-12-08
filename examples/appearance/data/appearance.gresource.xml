@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <!-- Granite loads Application.css from the app's resource path: its ID with slashes -->
+  <gresource prefix="/io/github/yourname/appearance">
+    <file>Application.css</file>
+  </gresource>
+</gresources>

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Dock Demo
+GenericName=Downloader
+Comment=Show progress in the dock
+Exec=io.github.yourname.dock
+Icon=application-default-icon
+Terminal=false
+Categories=Utility;
+DBusActivatable=true
+Actions=new-download;
+
+# Shown in the dock's menu for your app. The action name matches a GLib action.
+[Desktop Action new-download]
+Name=New Download
+Exec=io.github.yourname.dock

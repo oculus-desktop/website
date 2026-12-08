@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.yourname.dock
+Exec=/app/bin/io.github.yourname.dock --gapplication-service

@@ -1,0 +1,18 @@
+# All the guide examples in one Flatpak, to check that they build. Run one with
+# flatpak run --command=io.github.yourname.layouts io.github.yourname.examples
+app-id: io.github.yourname.examples
+runtime: com.oculusdesktop.Platform
+runtime-version: '27.0'
+sdk: com.oculusdesktop.Sdk
+command: io.github.yourname.layouts
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: examples
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: .

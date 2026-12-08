@@ -1,12 +1,24 @@
 ---
 title: 'Developers | Oculus Desktop'
-description: 'Oculus Desktop for developers: Git, containers, language tools that install on first use, and virtual machines.'
+description: 'Build apps for Oculus Desktop with its SDK, or build anything else on it: Git, containers, language tools and virtual machines.'
 section: developers
 h1: 'Oculus for developers'
-lead: 'Your tools, ready on day one, without touching the system.'
+lead: 'Build apps for Oculus, or build anything else on it.'
 ---
 
-## What's included
+## Build apps for Oculus
+
+Native apps are written with GTK and Granite, packaged as Flatpaks, and listed in Oculus Software.
+
+- [Building apps for Oculus Desktop](/developers/apps/)
+- [Human Interface Guidelines](/developers/hig/)
+- [Get your app listed](/developers/apps/publish/)
+
+## Develop on Oculus
+
+Your tools, ready on day one, without touching the system.
+
+### What's included
 
 - **Git** and the **GitHub CLI**.
 - **Code**, an editor with completion, error checking and a built-in terminal.
@@ -33,7 +45,7 @@ Outside a project that names a version, the newest release is installed and beco
 <p><code>python</code> and <code>python3</code> are already included.</p>
 </details>
 
-## Get set up
+### Get set up
 
 ```
 oculus-dev setup
@@ -45,15 +57,15 @@ This sets your Git name and email, makes an SSH key, signs you in to GitHub and 
 oculus-dev doctor
 ```
 
-## Keep the system clean
+### Keep the system clean
 
 The system root is read-only, so what you install for a project doesn't change it. Tools live in your home folder or in containers, and you can throw them away when you are done.
 
-## Read it, build it
+### Read it, build it
 
 The system image is published at <code>ghcr.io/oculus-desktop/os-image</code>, and its source, the installer and this website are all on [GitHub](https://github.com/oculus-desktop). See [Open source](/open-source/).
 
-## Go further
+### Go further
 
 - [Tools and languages](/developers/tools/)
 - [Containers and local services](/developers/containers/)
