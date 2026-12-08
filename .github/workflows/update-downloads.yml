@@ -1,7 +1,7 @@
 name: Update downloads
 
 # Sent by oculus-desktop/installer after it published a release (event `installer-release`).
-# client_payload: version, image, image_digest, base_url, files[{name,url,sha256}]
+# client_payload: version, image, image_digest, base_url, files[{name,url,sha256}], bundle (signature bundles published)
 on:
   repository_dispatch:
     types: [installer-release]
@@ -36,8 +36,8 @@ jobs:
               and all(.files[]; (.name|type=="string") and (.url|test("^https://github.com/oculus-desktop/")) and (.sha256|test("^[0-9a-f]{64}$")))
             ' > /dev/null || { echo "invalid payload"; exit 1; }
           echo "$payload" | jq --arg date "$(date -u +%Y-%m-%d)" '
-              {version, date: $date, image, image_digest, base_url,
-               files: [.files[] | select(.name | test("\\.(sig|pem)$") | not)]}' > downloads.json
+              {version, date: $date, image, image_digest, base_url, bundle: (.bundle == true),
+               files: [.files[] | select(.name | test("\\.(sig|pem|sigstore\\.json)$") | not)]}' > downloads.json
           cat downloads.json
 
       - name: Commit

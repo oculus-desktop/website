@@ -32,8 +32,8 @@ description: 'Download the Oculus Desktop network installer ISO or the virtual m
       <p>Check the checksum before you write or run anything:</p>
       <pre><code id="sumcmd">sha256sum -c SHA256SUMS</code></pre>
       <p>Each file on the <a id="relink" href="https://github.com/oculus-desktop/installer/releases">release page</a> also has a
-        <code>.sig</code> and <code>.pem</code>, made with <a href="https://docs.sigstore.dev/">Sigstore</a>. To check the signature of <code>SHA256SUMS</code>:</p>
-      <pre><code>cosign verify-blob SHA256SUMS \
+        <span id="sigfiles"><code>.sig</code> and <code>.pem</code></span>, made with <a href="https://docs.sigstore.dev/">Sigstore</a>. To check the signature of <code>SHA256SUMS</code>:</p>
+      <pre><code id="sigcmd">cosign verify-blob SHA256SUMS \
   --signature SHA256SUMS.sig --certificate SHA256SUMS.pem \
   --certificate-identity-regexp '^https://github.com/oculus-desktop/installer/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
@@ -85,5 +85,13 @@ fetch('/downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promis
     box.append(card);
   }
   document.getElementById('sumcmd').textContent = 'sha256sum -c SHA256SUMS --ignore-missing';
+  if (d.bundle) {
+    // Releases with signature bundles: current cosign takes one file instead of the signature and certificate pair
+    const cmd = document.getElementById('sigcmd');
+    cmd.textContent = cmd.textContent.replace('--signature SHA256SUMS.sig --certificate SHA256SUMS.pem', '--bundle SHA256SUMS.sigstore.json');
+    const files = document.getElementById('sigfiles'), code = document.createElement('code');
+    code.textContent = '.sigstore.json';
+    files.replaceChildren(code);
+  }
 }).catch(() => { document.getElementById('status').textContent = 'No release has been published yet.'; });
 </script>
