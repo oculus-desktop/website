@@ -40,6 +40,8 @@ flatpak install oculus com.oculusdesktop.Sdk//27.0 com.oculusdesktop.Platform//2
 
 The version number (27.0) matches the Oculus release.
 
+The Oculus Apps source is signed. Flatpak 1.17.1 or newer checks the signatures, and Oculus turns that on for you.
+
 ## Recommended tools
 
 | Tool | For | On Oculus |
