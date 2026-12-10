@@ -14,7 +14,7 @@ Oculus Desktop is a separate project. It is not affiliated with, endorsed by or 
 
 ## Also built on
 
-Code is our fork of elementary Code, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
+Code is our fork of elementary Code, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Cellmere calculates with the GridCraft engine and runs macros with tiny-vba. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
 
 ## Fedora
 

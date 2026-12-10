@@ -22,6 +22,7 @@ shots:
   keyring:             {page: /basics/passwords/, themes: [light, dark], note: fictional entries}
   apps-calendar-main:  {page: /apps/calendar/, themes: [dark]}
   apps-code-main:      {page: /apps/code/, themes: [dark]}
+  apps-cellmere-main:  {page: /apps/cellmere/, themes: [dark]}
   apps-files-main:     {page: /apps/files/, themes: [dark]}
   apps-maps-main:      {page: /apps/maps/, themes: [dark]}
   apps-quill-main:     {page: /apps/quill/, themes: [dark]}

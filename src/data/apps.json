@@ -293,5 +293,34 @@
       "alt": "Quill with a garden newsletter open: headings, a table and a bulleted list."
     },
     "credit": ""
+  },
+  {
+    "id": "cellmere",
+    "name": "Cellmere",
+    "category": "Productivity",
+    "optional": true,
+    "component": "com.oculusdesktop.cellmere",
+    "pitch": "A spreadsheet that opens and saves Excel files. Early software.",
+    "features": [
+      "Opens and saves XLSX and XLSM workbooks, CSV and TSV.",
+      "Formulas with function suggestions, point-and-click references and autofill.",
+      "Fonts, colours, borders, merged cells, number formats and frozen panes.",
+      "Shows the charts and conditional formatting already in a workbook, and exports to PDF or prints.",
+      "Runs many Excel macros once you allow it for that file. Macros cannot reach your files or the network.",
+      "Complex workbooks may not look or behave exactly as they do in other spreadsheets."
+    ],
+    "privacy": "No network access. You choose the files it opens.",
+    "perms": {
+      "network": false,
+      "files": "Files you open with it",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-cellmere-main",
+      "w": 2000,
+      "h": 1440,
+      "alt": "Cellmere with a small budget workbook open: a header row, rent and food costs, and a total with a formula in the formula bar."
+    },
+    "credit": ""
   }
 ]
