@@ -49,7 +49,7 @@ Updates are staged, installed as a whole and never forced. The previous system i
 - The keyring doesn't protect passwords from programs you run, or from an administrator of the computer.
 - For local development, each computer makes its own certificate authority and trusts it system-wide. Administrators of that computer can read its private key.
 - We have not yet confirmed Secure Boot on real hardware for this release. The signed Fedora boot loader packages are included, and NVIDIA's kernel modules are meant to be signed with a key you enroll.
-- Screen Time limits for children are included, but we have not yet confirmed that they are enforced, so we don't promise them.
+- Screen Time limits for children are not a security boundary. Someone with administrator rights, or who can start the computer from other media, can get around them, and a child who knows the terminal can get around website blocking. We have tested them in virtual machines, not widely on real hardware, and nobody independent has reviewed them.
 - Web video that uses DRM is not built in.
 
 ## Report a vulnerability
