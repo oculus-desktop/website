@@ -61,5 +61,5 @@ flatpak uninstall --user io.github.yourname.hello
 ## Dependencies and permissions
 
 - Add libraries the Platform lacks as extra modules in the manifest, with pinned sources.
-- Builds run without network access. List every download in `sources` (for Rust, generate `cargo-sources.json` and add the [`rust-stable` extension](/developers/apps/platform/#sdk-extensions)).
+- Builds run without network access. List every download in `sources` (for Rust, generate `cargo-sources.json` and add the [`rust-stable` extension](/developers/apps/sdk/#sdk-extensions)).
 - Ask for as little as possible. Open and save files through the [file chooser](../guides/files/), not `--filesystem=home`.
