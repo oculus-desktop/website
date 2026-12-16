@@ -24,13 +24,13 @@ Also: WebKitGTK (6.0 and 4.1), libsoup (3 and 2), GtkSourceView, VTE (GTK 3 only
 
 ## Build tools
 
-Vala 0.56, Meson, Ninja, CMake, GCC 16, Clang, Rust and Cargo, Blueprint, GJS, Python, Git.
+Vala 0.56, Meson, Ninja, CMake, GCC 16, Blueprint, GJS, Python, Git.
 
 Versions are as of December 2026. The runtime is rebuilt as Fedora and Oculus update, so minor versions move forward within 27.0.
 
 ## Not included
 
-Node.js, Go, .NET and the Java Development Kit. Add them with a [Fedora SDK extension](/developers/apps/platform/#sdk-extensions). Freedesktop SDK extensions don't work with this SDK.
+Rust, Clang, Node.js, Go, .NET and the Java Development Kit. Add them with a [Fedora SDK extension](/developers/apps/platform/#sdk-extensions). Freedesktop SDK extensions don't work with this SDK.
 
 See how this SDK [differs from elementary's](/developers/apps/platform/).
 

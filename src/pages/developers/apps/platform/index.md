@@ -11,6 +11,7 @@ Most GTK and Granite apps need no changes: build against `com.oculusdesktop.Plat
 Check these first:
 
 - **You bundle or ship prebuilt binaries:** OpenSSL, FFmpeg and Python have [new major versions](#new-major-versions).
+- **You build Rust or use Clang:** add an [SDK extension](#sdk-extensions).
 - **You use a Freedesktop extension:** use a [Fedora SDK extension](#sdk-extensions) instead.
 - **You use libgamemode, aspell or nuspell:** they're [not in the runtime](#not-in-oculus).
 - **You use Pantheon's own Wayland protocol:** Flatpak apps [don't see it](#hidden-from-flatpak-apps).
@@ -107,7 +108,7 @@ The [full list of libraries that differ](/assets/platform-libraries.txt) has eve
 
 ### SDK tools
 
-Both SDKs have Vala, Meson, Ninja, CMake, GCC, Blueprint, GJS, Python and Git. The Oculus SDK also has Clang, Rust and Cargo. Neither has Node.js or Go; get them from an [SDK extension](#sdk-extensions).
+Both SDKs have Vala, Meson, Ninja, CMake, GCC, Blueprint, GJS, Python and Git. The Oculus SDK has no Rust, Clang, Node.js or Go; get them from an [SDK extension](#sdk-extensions).
 
 ### Look
 
@@ -134,59 +135,94 @@ You don't declare these. Flatpak loads them when they're installed.
 
 | Extension | What it gives | Installed size |
 |---|---|---|
-| `com.oculusdesktop.Platform.Java` | Java runtimes 8, 17, 21 and 25 (Eclipse Temurin). 21 is the default. | 616 MB |
-| `com.oculusdesktop.Platform.Mono` | Mono 6.14, 64 and 32-bit | 143 MB |
+| `com.oculusdesktop.Platform.Jre8`, `.Jre17`, `.Jre21`, `.Jre25` | A Java runtime (Eclipse Temurin), one extension per version | 109 to 200 MB each |
+| `com.oculusdesktop.Platform.Jdk8`, `.Jdk17`, `.Jdk21`, `.Jdk25` | The matching Java Development Kit, with everything in the runtime | 204 to 361 MB each |
 | `com.oculusdesktop.Platform.Wine` | Wine 11, with Wine Mono, Gecko and Winetricks | 1.1 GB |
 | `com.oculusdesktop.Platform.Compat.i386` | 32-bit libraries. Needed for Wine. | 784 MB |
 
-Declare one in your manifest and create its folder. For Java:
+Declare one in your manifest and create its folder. For Java 21:
 
 ```yaml
 add-extensions:
-  com.oculusdesktop.Platform.Java:
-    directory: java
+  com.oculusdesktop.Platform.Jre21:
+    directory: jre
     version: "27.0"
     autodownload: true
 finish-args:
-  - --env=JAVA_HOME=/app/java/lib/jvm/temurin-21
-build-commands:
-  - mkdir -p /app/java
+  - --env=JAVA_HOME=/app/jre
 ```
 
-Put `build-commands` in one of your modules. Mono and Wine work the same way, in `/app/mono` and `/app/wine`, with their `bin` and `lib64` folders added to `PATH` and `LD_LIBRARY_PATH`. Compat.i386 goes in `/app/lib/i386-linux-gnu`.
+```yaml
+build-commands:
+  - mkdir -p /app/jre
+```
+
+Put `build-commands` in one of your modules. Wine works the same way, in `/app/wine`, with its `bin` and `lib64` folders added to `PATH` and `LD_LIBRARY_PATH`. Compat.i386 goes in `/app/lib/i386-linux-gnu`.
+
+For Mono, use the `mono6` SDK extension and copy it into your app with one module. It's 64-bit only, and `mcs` and `libgdiplus` aren't included.
+
+```yaml
+sdk-extensions:
+  - org.fedoraproject.Sdk.Extension.mono6
+```
+
+```yaml
+modules:
+  - name: mono
+    buildsystem: simple
+    build-commands:
+      - /usr/lib/sdk/mono6/install.sh
+```
 
 ### SDK extensions
 
-The SDK takes Fedora's SDK extensions. They're only needed to build, and they come from Fedora's Flatpak remote, which is off until you add it.
+The SDK takes Fedora's SDK extensions. They're only needed to build, and the Oculus remote has them.
 
 | `org.fedoraproject.Sdk.Extension.` | Tool |
 |---|---|
+| `rust-stable` | Rust, Cargo and cargo-c |
+| `llvm19` to `llvm23` | A particular LLVM, Clang and libclang |
 | `golang` | Go |
 | `node22`, `node24`, `node26` | Node.js |
 | `typescript` | TypeScript |
 | `dotnet10`, `dotnet11` | .NET |
 | `openjdk25` | Java Development Kit |
-| `rust-stable` | Rust |
-| `llvm19` to `llvm23` | A particular LLVM and Clang |
-| `mono6` | Mono build tools |
+| `mono6` | Mono |
 | `pandoc`, `texlive` | Documents |
 
-```bash
-flatpak remote-add --if-not-exists fedora oci+https://registry.fedoraproject.org
-```
+`flatpak-builder --install-deps-from=oculus` installs the ones your manifest names. To install one yourself:
 
 ```bash
-flatpak install fedora org.fedoraproject.Sdk.Extension.golang//f45
+flatpak install oculus org.fedoraproject.Sdk.Extension.rust-stable//f45
 ```
+
+For Rust:
 
 ```yaml
 sdk-extensions:
-  - org.fedoraproject.Sdk.Extension.golang
+  - org.fedoraproject.Sdk.Extension.rust-stable
 build-options:
-  append-path: /usr/lib/sdk/golang/bin
+  append-path: /usr/lib/sdk/rust-stable/bin
 ```
 
-We've tested `golang`. The others are what Fedora publishes for this runtime.
+For Clang:
+
+```yaml
+sdk-extensions:
+  - org.fedoraproject.Sdk.Extension.llvm22
+build-options:
+  append-path: /usr/lib/sdk/llvm22/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm22/lib64
+  env:
+    CC: clang -resource-dir=/usr/lib/sdk/llvm22/lib/clang/22
+```
+
+Rust crates that use bindgen need both extensions, all of the lines above, and these two variables under `env`:
+
+```yaml
+LIBCLANG_PATH: /usr/lib/sdk/llvm22/lib64
+BINDGEN_EXTRA_CLANG_ARGS: -resource-dir=/usr/lib/sdk/llvm22/lib/clang/22
+```
 
 ## Portals
 
