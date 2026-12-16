@@ -157,7 +157,7 @@ Put `build-commands` in one of your modules. Mono and Wine work the same way, in
 
 ### SDK extensions
 
-The SDK takes Fedora's SDK extensions, from the Fedora Flatpak remote that Oculus already has. They're only needed to build.
+The SDK takes Fedora's SDK extensions. They're only needed to build, and they come from Fedora's Flatpak remote, which is off until you add it.
 
 | `org.fedoraproject.Sdk.Extension.` | Tool |
 |---|---|
@@ -170,6 +170,10 @@ The SDK takes Fedora's SDK extensions, from the Fedora Flatpak remote that Oculu
 | `llvm19` to `llvm23` | A particular LLVM and Clang |
 | `mono6` | Mono build tools |
 | `pandoc`, `texlive` | Documents |
+
+```bash
+flatpak remote-add --if-not-exists fedora oci+https://registry.fedoraproject.org
+```
 
 ```bash
 flatpak install fedora org.fedoraproject.Sdk.Extension.golang//f45
