@@ -41,6 +41,7 @@ Image under test: release `2026.12.07-3967`, the QCOW2 booted in QEMU with a sof
 | Blocked page in Web offers to ask | Family release tests; filtering fix checked on real hardware | Not repeated on 2026.12.15. | 2026-12-14 |
 | Marquee has no comments or web links | Source (`oculus-marquee`) | As designed | 2026-12-15 |
 | Steam and Lutris use the faster graphics chip; performance profile and Do Not Disturb while gaming | `PrefersNonDefaultGPU` in the installed Steam and Lutris desktop files; source of `oculus-panel-power` (GameModeManager) and `oculus-settings-daemon` (GameQuiet) | In the release. Behaviour with a real game on real hardware **not** seen. | 2026-12-15 |
+| Kernel features on the Gaming page | Running installed system, kernel `7.3.8-300.fc45`: build config, `/dev/ntsync` with the module loaded, `vm.max_map_count`; `os-image` ships `modules-load.d/ntsync.conf` | `CONFIG_NTSYNC=m`, loaded at boot; `CONFIG_HZ=1000`; map count 1048576; `xpad`, `hid-playstation`, `hid-nintendo`, `hid-steam`. Steam and Lutris have `devices=all`. No game was run and nothing was benchmarked. | 2026-12-15 |
 | Secure Boot state | VM firmware has no Secure Boot | **Not confirmed** | 2026-12-05 |
 | Graphics stack; no hardware video decode claim | `rpm -q` | Mesa and firmware present, `mesa-va-drivers` not installed | 2026-12-05 |
 | Camera live feed | VM GPU has no GL | **Not confirmed**, no screenshot | 2026-12-05 |

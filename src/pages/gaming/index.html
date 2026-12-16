@@ -24,6 +24,15 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 <p>NVIDIA's driver is built in for NVIDIA hardware, and Mesa with OpenGL and Vulkan covers AMD and Intel. On laptops with two graphics chips, Steam and Lutris use the faster one by default.</p>
 <p>A driver arrives as part of a system update, so if one causes trouble you can <a href="/security/">roll it back</a>.</p>
 {% endcall %}
+{% call feature("A kernel ready for games") %}
+<p>Oculus Desktop runs Fedora's up-to-date kernel, which already has what games on Linux lean on:</p>
+<ul>
+<li><strong>NTSYNC</strong>, switched on at boot, so recent Proton versions can handle Windows games' threading with less overhead.</li>
+<li>A raised memory-map limit that some large games need.</li>
+<li>A 1000 Hz timer, for finer scheduling.</li>
+<li>Drivers for Xbox, PlayStation, Nintendo and Steam controllers.</li>
+</ul>
+{% endcall %}
 {% call feature("Stays out of the way while you play") %}
 <p>Your games appear in the Applications menu like any app. While a game asks for performance, the computer switches power profile and notifications hold back.</p>
 {% endcall %}
