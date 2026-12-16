@@ -245,20 +245,19 @@ GTK apps keep their own header bars. Toolkits that ask for server-side title bar
 A Flatpak app sees only an approved list of protocols. These are not on it:
 
 - `io_elementary_pantheon_shell_v1`
+- `gtk_shell1`
 - `oculus_desktop_shell_v1`
 - `wp_drm_lease_device_v1`
 - `wp_security_context_manager_v1`
 
-On elementary, Flatpak apps can use the first one. On Oculus, don't depend on it in a sandboxed app.
-
-Flatpak apps do see `gtk_shell1`, but Oculus ignores its requests that could take focus: `present`, `notify_launch`, `set_startup_id`, and `request_focus` with an unknown startup ID. Use `xdg_activation_v1`, as GTK does.
+On elementary, Flatpak apps can use the first two. On Oculus, don't depend on them in a sandboxed app.
 
 ### Available to Flatpak apps
 
 | Area | Protocols |
 |---|---|
 | Core | `wl_compositor`, `wl_subcompositor`, `wl_shm`, `wl_output`, `wl_seat`, `wl_data_device_manager`, `wl_fixes` |
-| Windows | `xdg_wm_base`, `gtk_shell1` (see above), `xdg_wm_dialog_v1`, `xdg_activation_v1`, `xdg_system_bell_v1`, `xdg_toplevel_drag_manager_v1`, `xdg_toplevel_icon_manager_v1`, `xdg_toplevel_tag_manager_v1`, `xdg_session_manager_v1`, `zxdg_output_manager_v1`, `zxdg_decoration_manager_v1`, `zxdg_exporter_v1` and `v2`, `zxdg_importer_v1` and `v2`, `zwlr_layer_shell_v1` (asks first) |
+| Windows | `xdg_wm_base`, `xdg_wm_dialog_v1`, `xdg_activation_v1`, `xdg_system_bell_v1`, `xdg_toplevel_drag_manager_v1`, `xdg_toplevel_icon_manager_v1`, `xdg_toplevel_tag_manager_v1`, `xdg_session_manager_v1`, `zxdg_output_manager_v1`, `zxdg_decoration_manager_v1`, `zxdg_exporter_v1` and `v2`, `zxdg_importer_v1` and `v2`, `zwlr_layer_shell_v1` (asks first) |
 | Graphics | `zwp_linux_dmabuf_v1`, `wp_linux_drm_syncobj_manager_v1`, `wp_presentation`, `wp_viewporter`, `wp_fractional_scale_manager_v1`, `wp_single_pixel_buffer_manager_v1`, `wp_fifo_manager_v1`, `wp_commit_timing_manager_v1`, `wp_color_manager_v1`, `wp_color_representation_manager_v1`, `wp_content_type_manager_v1`, `wp_tearing_control_manager_v1`, `wp_cursor_shape_manager_v1`, `ext_background_effect_manager_v1` |
 | Input | `zwp_pointer_constraints_v1`, `zwp_relative_pointer_manager_v1`, `zwp_pointer_gestures_v1`, `zwp_tablet_manager_v2`, `zwp_text_input_manager_v3`, `wp_pointer_warp_v1`, `zwp_primary_selection_device_manager_v1`, `zwp_keyboard_shortcuts_inhibit_manager_v1` |
 | Idle | `zwp_idle_inhibit_manager_v1`, `ext_idle_notifier_v1` |
