@@ -28,6 +28,7 @@ lead: 'No account to sign in to, no ads, and a plain list of everything that tal
 <li><strong>System updates:</strong> your computer checks the public image registry, <code>ghcr.io</code>, for new system images. By default it downloads them in the background, except on metered connections.</li>
 <li><strong>Apps and codecs:</strong> Software uses the Oculus Apps source, <code>flatpakrepo.oculusdesktop.com</code>.</li>
 <li><strong>Time:</strong> the clock is set from <code>2.fedora.pool.ntp.org</code>.</li>
+<li><strong>Counting installs:</strong> about once a week your computer tells Fedora's mirrors, anonymously, that it runs Oculus Desktop: the version, variant, processor type and roughly how long ago it was installed. To turn this off, run <code>sudo systemctl mask --now rpm-ostree-countme.timer</code>.</li>
 <li><strong>Feedback:</strong> the Feedback app opens a pre-filled GitHub issue in your browser. You read it before you send it.</li>
 <li><strong>Cloud drives:</strong> if you add a Google or Microsoft account, your computer talks to that company.</li>
 <li><strong>Tailscale:</strong> nothing unless you turn it on.</li>
