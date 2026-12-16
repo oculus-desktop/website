@@ -14,7 +14,7 @@ Your app runs on the **Platform** and is built with the **SDK**. Both are based 
 |---|---|---|
 | GTK | 4.24 (and 3.24) | The toolkit |
 | Granite | 9.0 (`granite-9`) | **Use this for new apps** |
-| Granite | 7.8 (`granite-7`), 6.2 (`granite`) | Existing GTK 4 and GTK 3 apps |
+| Granite | 7.9 (`granite-7`), 6.3 (`granite`) | Existing GTK 4 and GTK 3 apps |
 | libadwaita | 1.10 | Adaptive layout widgets |
 | libhandy | 1.8 | GTK 3 apps |
 | GLib / GIO | 2.90 | Files, settings, D-Bus, notifications |
@@ -30,7 +30,9 @@ Versions are as of December 2026. The runtime is rebuilt as Fedora and Oculus up
 
 ## Not included
 
-Node.js and Go. Freedesktop SDK extensions don't work with this SDK.
+Node.js, Go, .NET and the Java Development Kit. Add them with a [Fedora SDK extension](/developers/apps/platform/#sdk-extensions). Freedesktop SDK extensions don't work with this SDK.
+
+See how this SDK [differs from elementary's](/developers/apps/platform/).
 
 ## Check for yourself
 

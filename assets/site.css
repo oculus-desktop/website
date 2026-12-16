@@ -220,6 +220,7 @@ main table code, main li code, main p code { overflow-wrap: anywhere; }
 .docs h2{font-size:1.5rem;letter-spacing:-.01em;text-transform:none;color:var(--fg);margin:40px 0 12px}
 .docs h3{font-size:1.125rem;margin:28px 0 8px}
 .docs h2,.docs h3{scroll-margin-top:16px}
+.docs table td code{white-space:nowrap}
 .docs .toc{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px;margin:20px 0;font-size:.9375rem}
 .docs .toc ul{margin:0;padding-left:1.1rem;columns:2 14rem}
 .docs .filename{margin:20px 0 -8px;font-size:.8125rem;color:var(--muted)}
