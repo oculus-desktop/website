@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Solid and secure",
+    "href": "/security/",
+    "blurb": "A read-only system that updates in one piece and rolls back."
+  },
+  {
+    "title": "Private",
+    "href": "/privacy/",
+    "blurb": "No account, no ads, and a plain list of what talks to the network."
+  },
+  {
+    "title": "Family safety",
+    "href": "/family/",
+    "blurb": "Screen time, safe browsing and approvals, from your own computer."
+  },
+  {
+    "title": "Gaming",
+    "href": "/gaming/",
+    "blurb": "Steam, Lutris and Nexus Launcher, with NVIDIA built in."
+  },
+  {
+    "title": "Developing",
+    "href": "/developers/",
+    "blurb": "Containers, tools on first use, and an SDK for your own apps."
+  }
+]

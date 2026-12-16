@@ -20,4 +20,4 @@ Oculus tells you when a controller connects or its battery runs low, and keeps t
 
 ## Games
 
-Support for controllers in Steam is included. Steam itself is not preinstalled.
+Support for controllers in Steam is included. Steam itself is not preinstalled: install it from Software. See [Gaming](/gaming/).

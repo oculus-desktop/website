@@ -14,9 +14,27 @@
 {%- endmacro %}
 
 {#- A light/dark screenshot for a card or the middle of a page. w and h are the display size. #}
-{% macro themed(id, alt, w=464, h=290) -%}
+{% macro themed(id, alt, w=464, h=290, lazy=true) -%}
 <picture class="inset">
   <source srcset="/assets/shots/{{ id }}-dark-1x.webp 1x, /assets/shots/{{ id }}-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
-  <img src="/assets/shots/{{ id }}-light-1x.webp" srcset="/assets/shots/{{ id }}-light-1x.webp 1x, /assets/shots/{{ id }}-light-2x.webp 2x" width="{{ w }}" height="{{ h }}" loading="lazy" alt="{{ alt }}">
+  <img src="/assets/shots/{{ id }}-light-1x.webp" srcset="/assets/shots/{{ id }}-light-1x.webp 1x, /assets/shots/{{ id }}-light-2x.webp 2x" width="{{ w }}" height="{{ h }}"{% if lazy %} loading="lazy"{% endif %} alt="{{ alt }}">
 </picture>
+{%- endmacro %}
+
+{#- A text and screenshot row on a pillar page. Use with {% call feature(...) %}<p>…</p>{% endcall %}. #}
+{% macro feature(title, id=none, alt="", w=464, h=290, anchor=none) -%}
+<section class="row{% if not id %} textonly{% endif %}"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="row-text">
+    <h2>{{ title }}</h2>
+    {{ caller() }}
+  </div>
+  {%- if id %}
+  <figure class="row-shot">{{ themed(id, alt, w, h) }}</figure>
+  {%- endif %}
+</section>
+{%- endmacro %}
+
+{#- The one line a marketing page carries about its limits. #}
+{% macro limits(anchor) -%}
+<p class="limits-link"><a href="/help/limitations/#{{ anchor }}">See what this doesn&rsquo;t cover</a></p>
 {%- endmacro %}

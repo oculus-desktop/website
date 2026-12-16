@@ -6,7 +6,7 @@ h1: 'Tailscale'
 lead: 'A private network between your own devices, off until you want it.'
 ---
 
-[Tailscale](https://tailscale.com/) is a service from another company that links your devices privately, wherever they are. You need a Tailscale account to use it.
+[Tailscale](https://tailscale.com/) is a service from another company that links your devices privately, wherever they are. You need a Tailscale account to use it, or your own [Headscale](https://headscale.net/) server: enter its address on the Tailscale page in Settings. Changing the server signs this computer out.
 
 ## Turn it on
 

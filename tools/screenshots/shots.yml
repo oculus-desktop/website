@@ -9,10 +9,27 @@ shots:
   home-welcome:        {page: /, themes: [light, dark]}
   home-software:       {page: /, themes: [light, dark]}
   home-verify:         {page: /, themes: [light, dark]}
+  home-screen:         {page: /, themes: [light, dark]}
+  gaming-menu:         {page: /gaming/, themes: [light, dark]}
+  gaming-menu-card:    {page: /, themes: [light, dark], note: crop of gaming-menu}
+  gaming-software-steam:  {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
+  gaming-software-lutris: {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
+  gaming-software-nexus:  {page: /gaming/, themes: [light, dark], note: cropped above the store's own game pictures}
+  gaming-controller:   {page: /gaming/, themes: [light, dark], note: virtual controller}
+  gaming-lighting:     {page: /gaming/, themes: [light, dark], note: virtual devices}
+  family-limits:       {page: /family/, themes: [light, dark], note: fictional child account}
+  family-limits-week:  {page: /family/, themes: [light, dark], note: fictional child account}
+  family-web:          {page: /family/, themes: [light, dark], note: fictional child account}
+  family-remote:       {page: /family/, themes: [light, dark]}
+  family-marquee:      {page: /family/, themes: [light, dark], note: Blender open movies}
+  privacy-permissions: {page: /privacy/, themes: [light, dark]}
+  privacy-history:     {page: /privacy/, themes: [light, dark]}
+  privacy-location:    {page: /privacy/, themes: [light, dark]}
+  firewall:            {page: /security/, themes: [light, dark]}
   home-developers:     {page: /, themes: [light, dark]}
   home-connected:      {page: /, themes: [light, dark], note: fake accounts}
   home-keyring:        {page: /, themes: [light, dark], note: fictional entries}
-  updates-status:      {page: /features/, themes: [light, dark]}
+  updates-status:      {page: /security/, themes: [light, dark]}
   firstrun-account:    {page: /basics/first-steps/, themes: [light]}
   onboarding:          {page: /basics/first-steps/, themes: [light, dark]}
   installer-encrypt:   {page: /basics/install/, themes: [light]}

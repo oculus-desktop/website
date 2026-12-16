@@ -3,18 +3,15 @@ title: 'Developers | Oculus Desktop'
 description: 'Build apps for Oculus Desktop with its SDK, or build anything else on it: Git, containers, language tools and virtual machines.'
 section: developers
 h1: 'Oculus for developers'
-lead: 'Build apps for Oculus, or build anything else on it.'
+lead: 'Build anything on Oculus, or build apps for it.'
 ---
 
-## Build apps for Oculus
+<picture>
+<source srcset="/assets/shots/home-developers-dark-1x.webp 1x, /assets/shots/home-developers-dark-2x.webp 2x" media="(prefers-color-scheme: dark)">
+<img src="/assets/shots/home-developers-light-2x.webp" width="464" height="290" loading="lazy" alt="Code with a project open and its built-in terminal.">
+</picture>
 
-Native apps are written with GTK and Granite, packaged as Flatpaks, and listed in Oculus Software.
-
-- [Building apps for Oculus Desktop](/developers/apps/)
-- [Human Interface Guidelines](/developers/hig/)
-- [Get your app listed](/developers/apps/publish/)
-
-## Develop on Oculus
+## Build on Oculus
 
 Your tools, ready on day one, without touching the system.
 
@@ -70,3 +67,15 @@ The system image is published at <code>ghcr.io/oculus-desktop/os-image</code>, a
 - [Tools and languages](/developers/tools/)
 - [Containers and local services](/developers/containers/)
 - [Virtual machines](/developers/virtual-machines/)
+
+## Build for Oculus
+
+Native apps are written with GTK and Granite, packaged as Flatpaks, and listed in Oculus Software.
+
+- [Building apps for Oculus Desktop](/developers/apps/)
+- [Human Interface Guidelines](/developers/hig/)
+- [Get your app listed](/developers/apps/publish/)
+
+Optional apps include Claude and the Antigravity IDE. They are not sandboxed: they run commands on your computer as you.
+
+[See what these tools don't cover](/help/limitations/#developing)

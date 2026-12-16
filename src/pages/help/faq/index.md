@@ -46,6 +46,14 @@ Install [Quill](/apps/quill/) from Software. It is early software, and complex d
 
 Yes. See [Game controllers](/basics/game-controllers/).
 
+## Can I play my Steam games?
+
+Install Steam from Software. Not every game runs on Linux; see [Gaming](/gaming/) and [Known limits](/help/limitations/#gaming).
+
+## Can I set limits for my child?
+
+Yes, in System Settings, then Screen Time & Limits. See [Family safety](/family/).
+
 ## Which languages are supported?
 
 English only for now. Other languages are not officially supported yet.

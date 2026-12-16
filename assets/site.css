@@ -69,6 +69,7 @@ header nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;mar
 header nav a{color:var(--fg);text-decoration:none}
 header nav a[aria-current]{color:var(--accent)}
 header nav a.btn{color:var(--bg)}
+@media (max-width:640px){header{flex-wrap:wrap;padding-block:18px}header nav{margin-left:0;width:100%;gap:.35rem 1rem;font-size:.9375rem}}
 
 /* Home */
 .home-hero{padding-block:32px 8px;text-align:center}
@@ -89,7 +90,7 @@ header nav a.btn{color:var(--bg)}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.9375rem;color:var(--muted)}
 .facts strong{color:var(--fg)}
-#highlights,section[aria-labelledby=join]{margin-top:72px}
+section[aria-labelledby=join]{margin-top:72px}
 .grid.hl{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.grid.hl{grid-template-columns:minmax(0,1fr)}}
 .inset{margin-top:auto;padding-top:8px;display:block}
@@ -223,3 +224,26 @@ main table code, main li code, main p code { overflow-wrap: anywhere; }
 .docs .toc ul{margin:0;padding-left:1.1rem;columns:2 14rem}
 .docs .filename{margin:20px 0 -8px;font-size:.8125rem;color:var(--muted)}
 .docs .callout p{margin:0}
+
+/* Pillar pages */
+.pillar-hero{text-align:center;padding-block:32px 8px}
+.pillar-hero .lead{margin-inline:auto}
+.pillar-hero .cta{justify-content:center}
+.pillar-shot{margin:40px 0 0}
+.pillar-shot .inset{padding:0}
+.pillar-shot img{width:100%;box-shadow:0 24px 60px -24px rgba(15,23,42,.45)}
+.pillar .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:72px}
+.pillar .row:nth-of-type(odd) .row-shot{order:-1}
+.pillar .row.textonly{grid-template-columns:minmax(0,40rem)}
+.pillar .row h2,.pillar .prose h2,.home-pillars h2{font-size:1.625rem;line-height:1.2;letter-spacing:-.015em;text-transform:none;color:var(--fg);margin:0 0 12px}
+.row-text p,.row-text li{color:var(--muted)}
+.row-text ul,.home-pillars ul{padding-left:1.1rem;display:grid;gap:6px}
+.row-shot{margin:0}
+.row-shot .inset{padding:0}
+.pillar .prose{margin-top:72px;max-width:44rem}
+.limits-link{font-size:.875rem;margin-top:32px}
+.limits-link a{color:var(--muted)}
+.next{margin-top:72px}
+@media (max-width:760px){.pillar .row{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:48px}.pillar .row:nth-of-type(odd) .row-shot{order:0}}
+.home-pillars{margin-top:24px}
+section[aria-labelledby=also]{margin-top:72px}

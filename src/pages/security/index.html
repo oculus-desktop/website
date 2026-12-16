@@ -1,0 +1,42 @@
+---
+title: 'A Linux base that is hard to break | Oculus Desktop'
+description: 'A read-only signed system, updates that roll back, sandboxed apps, SELinux and encrypted home folders, built on Fedora.'
+layout: pillar
+pill: 'Solid and secure'
+h1: 'A Linux base that is hard to break'
+lead: 'The system arrives as one signed piece, stays read-only, and can go back to what worked before.'
+shot: {id: updates-status, alt: 'System Settings saying a system update is ready to apply with a restart.', w: 831, h: 591}
+---
+{% from "macros.html" import feature, limits %}
+{% call feature("Read-only and signed", "home-verify", "Terminal checking a release: the checksum matches and the signature is verified.") %}
+<p>The root of the system is mounted read-only, so programs can't quietly change it. It only changes when a new system image is installed.</p>
+<p>System images and installer checksums are signed with Sigstore, and you can <a href="/download/">check them yourself</a>.</p>
+{% endcall %}
+{% call feature("Updates you can undo", "home-updates", "System Settings showing the system version and update status.") %}
+<p>Updates download in the background and take effect when you restart, so the system is never half-updated. Your computer doesn't restart by itself.</p>
+<p>The previous version is kept. If an update causes trouble, roll back in System Settings. Your files and apps stay where they are.</p>
+{% endcall %}
+{% call feature("Apps stay in their sandbox", "home-software", "An app’s page in Software, warning what it can access before you install it.") %}
+<p>Apps come as Flatpaks from a signed app source and reach only what they were granted. Software tells you about broad access before you install.</p>
+<p><a href="/apps/">See what each app can access</a></p>
+{% endcall %}
+{% call feature("Protected by default") %}
+<ul>
+<li>SELinux is enforcing.</li>
+<li>Each home folder is its own encrypted volume.</li>
+<li>The installer offers to encrypt the whole disk.</li>
+<li>There is no default account or password.</li>
+</ul>
+{% endcall %}
+{% call feature("Passwords tied to your computer", "keyring", "The Keyring app listing saved passwords.") %}
+<p>On computers with a security chip (TPM), saved passwords are encrypted with a key only that machine holds. You can also sign in with a PIN.</p>
+<p><a href="/basics/passwords/">How passwords work</a></p>
+{% endcall %}
+{% call feature("A firewall in plain language", "firewall", "The firewall settings in Security and Privacy.") %}
+<p>Choose how much to trust each network, write rules in ordinary words, set rules that expire, or block everything incoming.</p>
+{% endcall %}
+{% call feature("Fedora underneath") %}
+<p>Oculus Desktop is built from Fedora's packages, with Mesa graphics drivers and firmware included. The whole system is developed in public on <a href="https://github.com/oculus-desktop">GitHub</a>.</p>
+<p>To report a vulnerability, open a private security advisory there.</p>
+{% endcall %}
+{{ limits("security") }}

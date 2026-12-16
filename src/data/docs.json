@@ -72,7 +72,8 @@
    {
     "title": "Report a bug",
     "href": "/help/report-a-bug/"
-   }
+   },
+   {"title": "Known limits", "href": "/help/limitations/"}
   ]
  },
  "involved": {

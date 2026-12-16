@@ -1,0 +1,50 @@
+---
+title: 'Privacy | Oculus Desktop'
+description: 'No account to sign in to, no ads, control over what apps and history keep, and a plain list of what talks to the network.'
+layout: pillar
+pill: 'Private'
+h1: 'Your computer, your business'
+lead: 'No account to sign in to, no ads, and a plain list of everything that talks to the network.'
+---
+{% from "macros.html" import feature, limits %}
+{% call feature("No account, no ads") %}
+<p>You create a local user on your own computer. Oculus adds no advertising and no tracking of its own, and your files stay on the computer unless you send them or add an online account.</p>
+{% endcall %}
+{% call feature("You decide what apps reach", "privacy-permissions", "App permissions in System Settings.") %}
+<p>Software warns you before you install an app with broad access, and Settings lets you change what each app may use.</p>
+{% endcall %}
+{% call feature("Your history stays yours", "privacy-history", "History settings in Security and Privacy.") %}
+<p>Recent activity is kept on your computer. You choose what is recorded and can clear it.</p>
+{% endcall %}
+{% call feature("Location when you allow it", "privacy-location", "Location settings listing which apps may ask where you are.") %}
+<p>Turn location services off entirely, or app by app.</p>
+{% endcall %}
+{% call feature("Your own network, if you want one") %}
+<p>Tailscale is off until you turn it on. If you would rather not use its service, point Settings at your own <a href="https://headscale.net/">Headscale</a> server.</p>
+{% endcall %}
+<div class="prose page">
+<h2>What talks to the network</h2>
+<ul>
+<li><strong>System updates:</strong> your computer checks the public image registry, <code>ghcr.io</code>, for new system images. By default it downloads them in the background, except on metered connections.</li>
+<li><strong>Apps and codecs:</strong> Software uses the Oculus Apps source, <code>flatpakrepo.oculusdesktop.com</code>.</li>
+<li><strong>Time:</strong> the clock is set from <code>2.fedora.pool.ntp.org</code>.</li>
+<li><strong>Feedback:</strong> the Feedback app opens a pre-filled GitHub issue in your browser. You read it before you send it.</li>
+<li><strong>Cloud drives:</strong> if you add a Google or Microsoft account, your computer talks to that company.</li>
+<li><strong>Tailscale:</strong> nothing unless you turn it on.</li>
+<li><strong>Developer tools:</strong> running a tool that isn't installed yet downloads it, and local services download container images.</li>
+<li><strong>Optional apps:</strong> some download from their makers when you install them. Software loads app screenshots from their authors.</li>
+<li><strong>Location:</strong> Web and Calendar can ask the location service where you are, unless you turn that off.</li>
+</ul>
+<h2>What each app can access</h2>
+<table>
+<thead><tr><th scope="col">App</th><th scope="col">Network</th><th scope="col">Files</th></tr></thead>
+<tbody>
+{%- for app in data.apps %}
+<tr><th scope="row"><a href="/apps/{{ app.id }}/">{{ app.name }}</a></th><td>{% if app.perms.network is none %}Servers you connect to{% elif app.perms.network %}Yes{% else %}No{% endif %}</td><td>{{ app.perms.files }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+<h2>This website</h2>
+<p>This website uses no analytics and sets no cookies.</p>
+</div>
+{{ limits("privacy") }}

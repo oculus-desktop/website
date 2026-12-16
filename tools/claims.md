@@ -32,7 +32,14 @@ Image under test: release `2026.12.07-3967`, the QCOW2 booted in QEMU with a sof
 | Maps shows places | Searched "lisbon" | Map loads; result names show as "Unknown" (see Known problems) | 2026-12-07 |
 | Keyboard shortcuts | Default settings queried in the VM; Super+S, Print pressed | Match the page. Super alone, Alt+F2 and Super+T do **not** work and are no longer listed. Most others were checked in settings only. | 2026-12-07 |
 | Compare table, all Oculus source is public | `gh repo list oculus-desktop` | 74 repositories, all public | 2026-12-07 |
-| Telemetry units | `systemctl list-unit-files` | `rpm-ostree-countme.timer` enabled. Can't say "nothing is counted". | 2026-12-07 |
+| Marketing refresh: screenshots and pages (family, gaming, privacy, security) | Release `2026.12.15` QCOW2 in QEMU with a software TPM; installed Steam, Lutris, Nexus Launcher and Marquee from Software's source | The pages shown exist as pictured: Screen Time (tabs, weekend hours, web categories), Other Computers, firewall, History, Location, app permissions, Game Controllers (virtual pad, live presses), Lighting (virtual devices), Marquee approved-only mode, Home Screen. Games category lists the three launchers. | 2026-12-15 |
+| `oculus-dev up` starts a service | `oculus-dev up redis` in the VM | Container runs as `oculus-redis.service`. Postgres, mail, storage, proxy and routes **not** tried. | 2026-12-15 |
+| PIN sign-in | Checked on the published image when released (emulated TPM) | Login, lock screen, cold boot. No real TPM. Not repeated. | 2026-12-13 |
+| Remote Desktop unlocks your own session | VM with FreeRDP before release | Connect, unlock, disconnect. Real clients and a tailnet **not** tried. Not repeated. | 2026-12-13 |
+| Managing a child's computer: changes, requests, viewing the screen, weekend hours | Two and three VMs on a local Headscale, mostly on builds before release | Passed. **Not** repeated on the released image; no real hardware or Tailscale. | 2026-12-14 |
+| Blocked page in Web offers to ask | Family release tests; filtering fix checked on real hardware | Not repeated on 2026.12.15. | 2026-12-14 |
+| Marquee has no comments or web links | Source (`oculus-marquee`) | As designed | 2026-12-15 |
+| Steam and Lutris use the faster graphics chip; performance profile and Do Not Disturb while gaming | `PrefersNonDefaultGPU` in the installed Steam and Lutris desktop files; source of `oculus-panel-power` (GameModeManager) and `oculus-settings-daemon` (GameQuiet) | In the release. Behaviour with a real game on real hardware **not** seen. | 2026-12-15 |
 | Secure Boot state | VM firmware has no Secure Boot | **Not confirmed** | 2026-12-05 |
 | Graphics stack; no hardware video decode claim | `rpm -q` | Mesa and firmware present, `mesa-va-drivers` not installed | 2026-12-05 |
 | Camera live feed | VM GPU has no GL | **Not confirmed**, no screenshot | 2026-12-05 |
@@ -47,7 +54,7 @@ that signing in, browsing a drive or sharing works with the real services.
 ## Not checked
 
 Real Google, Microsoft and Tailscale sign-in; game controllers; Secure Boot; hardware security keys;
-rollback from Settings and from the boot menu; `oculus-vm`; local services with `oculus-dev up`; Screen Time.
+rollback from Settings and from the boot menu; `oculus-vm`; local services other than Redis; game launchers starting a game.
 
 ## Problems found while checking, and where they stand
 

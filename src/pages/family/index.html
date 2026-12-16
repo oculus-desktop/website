@@ -1,0 +1,35 @@
+---
+title: 'Family safety | Oculus Desktop'
+description: 'Screen time, website and app limits and approvals, managed from the parent’s own computer with no hosted family account.'
+layout: pillar
+pill: 'Family safety'
+h1: 'Screen time and safety, built in'
+lead: 'Set limits on your child’s computer, or from your own. No extra subscription and no family account with us.'
+shot: {id: family-limits, alt: 'Screen Time and Limits showing daily time and allowed hours for a child’s account.', w: 831, h: 519}
+---
+{% from "macros.html" import feature, limits %}
+{% call feature("Time that fits your week", "family-limits-week", "Weekday and weekend hours in Screen Time and Limits.") %}
+<p>Choose the hours and the time per day a child can use the computer, with different settings at weekends.</p>
+{% endcall %}
+{% call feature("Websites and apps", "family-web", "Website and app limits for a child’s account.") %}
+<p>Block websites by list, block apps, and set an age rating for new ones. In Web, a blocked page says why and offers to ask.</p>
+{% endcall %}
+{% call feature("Manage from your own computer", "family-remote", "The Other Computers page in Screen Time and Limits, ready to link a child’s computer.") %}
+<p>Link your computer with your child's over Tailscale or your own Headscale server. Change limits, see which apps were used, and view their screen, which tells them you are looking.</p>
+{% endcall %}
+{% call feature("Children can ask") %}
+<p>More time, a website or a new app: your child asks, and you answer from your computer. Requests wait until both computers have been on.</p>
+{% endcall %}
+{% call feature("Marquee, for video", "family-marquee", "Marquee showing only approved channels.") %}
+<p>A YouTube client you can hand to a child: no comments and no way out to the web. In approved-only mode it plays just the channels and playlists you chose. It isn't made or endorsed by YouTube.</p>
+<p><a href="/apps/catalog/com.oculusdesktop.Marquee/">Marquee in the App Catalog</a></p>
+{% endcall %}
+<div class="prose page">
+<h2>Set it up</h2>
+<ol>
+<li>Give your child a standard account.</li>
+<li>Open System Settings, then Screen Time &amp; Limits, and choose the limits.</li>
+<li>To manage from your own computer, turn on Tailscale or Headscale on both and link them.</li>
+</ol>
+</div>
+{{ limits("family") }}

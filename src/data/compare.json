@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-07",
+ "reviewed": "2026-12-15",
  "peers": [
   {
    "key": "elementary OS",
@@ -463,6 +463,326 @@
      "note": "Apple publishes source releases and Git repositories for parts of its operating systems (opensource.apple.com); the page does not state this covers all of macOS or that a complete macOS can be built from it.",
      "sources": [
       "https://opensource.apple.com/"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Screen time and parental controls, managed from the parent's own computer",
+   "oculus": {
+    "v": "Yes",
+    "note": "Screen Time & Limits, managed on the computer or from a parent's computer over Tailscale or Headscale. No family account with us; Tailscale's own service needs a Tailscale account."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "System Settings has Screen Time & Limits for time limits and blocked apps and websites. It is set up on the child's computer; no management from another computer was found.",
+     "sources": [
+      "https://github.com/elementary/settings-screentime-limits",
+      "https://raw.githubusercontent.com/elementary/settings-screentime-limits/main/src/plug/Widgets/ControlPage.vala",
+      "https://raw.githubusercontent.com/elementary/settings-screentime-limits/main/src/daemon/Server.vala"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "No",
+     "cls": "no",
+     "note": "No parental controls or screen time page was found in COSMIC Settings' file list or English strings, or in a search of the cosmic-epoch issue tracker.",
+     "sources": [
+      "https://api.github.com/repos/pop-os/cosmic-settings/git/trees/master?recursive=1",
+      "https://raw.githubusercontent.com/pop-os/cosmic-settings/master/i18n/en/cosmic_settings.ftl",
+      "https://api.github.com/search/issues?q=repo:pop-os/cosmic-epoch+%22parental%22"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "GNOME 50 added screen time limits and bedtimes for child accounts, managed in Settings and Parental Controls. The release notes do not document managing them from another computer.",
+     "sources": [
+      "https://release.gnome.org/50/"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "No",
+     "cls": "no",
+     "note": "Plasma has no built-in parental controls, as a reply on KDE's own forum says, and the Plasma 6.8 announcement mentions none. Third-party tools exist.",
+     "sources": [
+      "https://discuss.kde.org/t/parental-control-application/957",
+      "https://kde.org/announcements/plasma/6/6.8.0/"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Microsoft Family Safety sets screen time limits from a web browser or the phone app. Parent and child each need a Microsoft account in a family group.",
+     "sources": [
+      "https://support.microsoft.com/en-us/family-safety/set-screen-time-limits-across-devices",
+      "https://support.microsoft.com/en-us/family-safety/add-people-to-your-family-group"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Screen Time can be managed from the parent's own Mac, iPhone or iPad. It needs Family Sharing, with an Apple Account for the parent and for the child.",
+     "sources": [
+      "https://support.apple.com/en-us/108806"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "NVIDIA graphics driver ready without extra steps",
+   "oculus": {
+    "v": "Yes",
+    "note": "NVIDIA's driver is built into the system image."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "The installer offers a box to include third-party drivers, including NVIDIA's. You have to tick it and be online.",
+     "sources": [
+      "https://raw.githubusercontent.com/elementary/installer/8.1.3/src/Views/DriversView.vala",
+      "https://raw.githubusercontent.com/elementary/installer/main/src/Views/DriversView.vala"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "System76 offers a separate NVIDIA image for GeForce 16 series and newer. You choose that download; older cards use the standard image.",
+     "sources": [
+      "https://system76.com/download-pop/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Which graphics driver is installed is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Which graphics driver is installed is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "Windows",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Windows Update downloads and installs drivers published as automatic when the PC has no suitable one. This needs a network connection.",
+     "sources": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/understanding-windows-update-automatic-and-optional-rules-for-driver-distribution"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Current Macs do not use NVIDIA graphics. They use Apple chips, and some older supported Intel models use AMD.",
+     "sources": [
+      "https://support.apple.com/en-us/122867",
+      "https://support.apple.com/en-us/111932"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Developer tools ready out of the box (containers, language version tools)",
+   "oculus": {
+    "v": "Yes",
+    "note": "Podman, Toolbox and mise are included, and many language tools install on first use."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "No",
+     "cls": "no",
+     "note": "The desktop package lists show no container tool or language version manager. Git and build tools appear in the separate elementary SDK list.",
+     "sources": [
+      "https://raw.githubusercontent.com/elementary/os/livebuild/etc/config/package-lists/desktop.list.chroot_install",
+      "https://raw.githubusercontent.com/elementary/seeds/noble/desktop",
+      "https://raw.githubusercontent.com/elementary/seeds/noble/elementary-sdk"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "The Pop!_OS metapackages recommend Git and build-essential and include Flatpak. They list no Podman, Docker, Toolbox or language version manager.",
+     "sources": [
+      "https://raw.githubusercontent.com/pop-os/desktop/master_resolute/debian/control"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Which developer tools are preinstalled is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Which developer tools are preinstalled is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "Windows",
+     "v": "No",
+     "cls": "no",
+     "note": "Linux tools and containers start with installing WSL: one command as administrator, then a restart.",
+     "sources": [
+      "https://learn.microsoft.com/en-us/windows/wsl/install"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "No",
+     "cls": "no",
+     "note": "Apple's 'container' tool is a separate download and installer. No Apple page fetched says developer tools are preinstalled.",
+     "sources": [
+      "https://github.com/apple/container"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Remote desktop into your own computer, including unlocking it",
+   "oculus": {
+    "v": "Yes",
+    "note": "Turn on Remote Desktop, then unlock your own session over RDP."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "No",
+     "cls": "no",
+     "note": "Sharing settings have no remote desktop option in the source, and a change adding the remote desktop portal was still unmerged.",
+     "sources": [
+      "https://api.github.com/repos/elementary/settings-sharing/git/trees/main?recursive=1",
+      "https://api.github.com/repos/elementary/portals/pulls/204",
+      "https://github.com/elementary/settings-sharing/issues/56"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "No",
+     "cls": "no",
+     "note": "No built-in remote desktop server or setting was found. COSMIC's portal lists a RemoteDesktop interface that other apps can use, and a request for headless remote desktop is open.",
+     "sources": [
+      "https://raw.githubusercontent.com/pop-os/cosmic-settings/master/i18n/en/cosmic_settings.ftl",
+      "https://raw.githubusercontent.com/pop-os/xdg-desktop-portal-cosmic/master/data/cosmic.portal",
+      "https://github.com/pop-os/cosmic-epoch/issues/1516"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Built in over RDP. Remote Login gives a login screen for a remote session. Desktop Sharing disconnects when the screen locks, and unlocking a session already open at the computer is not documented.",
+     "sources": [
+      "https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/raw/main/docs/configuration.md"
+     ]
+    },
+    {
+     "peer": "KDE",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Plasma has a built-in RDP server, and in 6.8 its exclusive mode unlocks your session when you connect. You must already be logged in, or use automatic login.",
+     "sources": [
+      "https://kde.org/announcements/plasma/6/6.8.0/",
+      "https://invent.kde.org/plasma/krdp/-/raw/v6.8.4/server/SessionController.cpp",
+      "https://invent.kde.org/plasma/krdp/-/raw/master/README.md"
+     ]
+    },
+    {
+     "peer": "Windows",
+     "v": "Partly",
+     "cls": "partly",
+     "note": "Remote Desktop can host on Pro, Enterprise and Education editions, and you sign in from the other device. Windows 11 Home cannot act as the host.",
+     "sources": [
+      "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "Screen Sharing is built in. On Apple silicon with macOS 26 or later, FileVault can also be unlocked over SSH after a restart if Remote Login is on. The pages checked do not spell out unlocking a locked screen through Screen Sharing.",
+     "sources": [
+      "https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac",
+      "https://support.apple.com/guide/security/managing-filevault-sec8447f5049/web"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Installs without a TPM or approved-processor list",
+   "oculus": {
+    "v": "Yes",
+    "note": "No TPM requirement or approved-processor list. The computer needs UEFI and a 42 GB disk."
+   },
+   "cells": [
+    {
+     "peer": "elementary",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "The install guide recommends hardware but says there is no strict set of minimum requirements. It lists no TPM or processor list.",
+     "sources": [
+      "https://elementary.io/docs/installation"
+     ]
+    },
+    {
+     "peer": "COSMIC",
+     "v": "Yes",
+     "cls": "yes",
+     "note": "The download page recommends a 64-bit processor, memory and storage, and mentions no TPM or processor list. Secure Boot must be turned off.",
+     "sources": [
+      "https://system76.com/download-pop/"
+     ]
+    },
+    {
+     "peer": "GNOME",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Hardware requirements for installing is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "KDE",
+     "v": "n/a",
+     "cls": "n-a",
+     "note": "Hardware requirements for installing is decided by the distribution that ships the desktop, not by the desktop itself.",
+     "sources": []
+    },
+    {
+     "peer": "Windows",
+     "v": "No",
+     "cls": "no",
+     "note": "Windows 11 requires TPM 2.0 and a compatible 64-bit processor.",
+     "sources": [
+      "https://www.microsoft.com/en-us/windows/windows-11-specifications"
+     ]
+    },
+    {
+     "peer": "macOS",
+     "v": "No",
+     "cls": "no",
+     "note": "macOS Tahoe is supported only on the Mac models Apple lists.",
+     "sources": [
+      "https://support.apple.com/en-us/122867"
      ]
     }
    ]

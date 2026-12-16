@@ -13,3 +13,9 @@ Everything used in screenshots is free to reuse. Credits are repeated on `/credi
 - **Passwords, cloud accounts and Tailscale devices:** fictional, from `fixtures/`.
 - **Map:** OpenStreetMap contributors (ODbL), imagery CC BY-SA 2.0, as credited on the map itself.
 - **Software app page:** Minder's own listing in the Oculus Apps source.
+- **Marquee:** the "Official Blender Open Movies" playlist: films by the Blender Foundation and Blender Studio
+  (studio.blender.org), licensed CC BY. Thumbnails are as published with the playlist.
+- **Child account:** "Sam Rivera", a fictional local account made for the Screen Time shots.
+- **Controller and lighting:** a virtual controller (uinput) and OpenRGB debug devices named Keyboard and Mouse.
+- **Store pages:** our own Oculus Software listings for Steam, Lutris and Nexus Launcher, cropped above their
+  pictures, so no game art is shown.

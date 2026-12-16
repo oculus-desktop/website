@@ -1,19 +1,78 @@
 {
   "main": [
-    {"title": "Features", "href": "/features/"},
-    {"title": "Apps", "href": "/apps/"},
-    {"title": "Security", "href": "/security/"},
-    {"title": "Developers", "href": "/developers/"},
-    {"title": "Basics", "href": "/basics/"},
-    {"title": "Get Help", "href": "/help/"},
-    {"title": "Get Involved", "href": "/get-involved/"}
+    {
+      "title": "Why Oculus",
+      "href": "/why/"
+    },
+    {
+      "title": "Security",
+      "href": "/security/"
+    },
+    {
+      "title": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "title": "Gaming",
+      "href": "/gaming/"
+    },
+    {
+      "title": "Family",
+      "href": "/family/"
+    },
+    {
+      "title": "Developers",
+      "href": "/developers/"
+    },
+    {
+      "title": "Apps",
+      "href": "/apps/"
+    },
+    {
+      "title": "Learn",
+      "href": "/basics/"
+    }
   ],
-  "cta": {"title": "Download", "href": "/download/"},
+  "cta": {
+    "title": "Download",
+    "href": "/download/"
+  },
   "footer": [
-    {"title": "github.com/oculus-desktop", "href": "https://github.com/oculus-desktop"},
-    {"title": "Privacy", "href": "/privacy/"},
-    {"title": "Open source", "href": "/open-source/"},
-    {"title": "Releases", "href": "/releases/"},
-    {"title": "Credits", "href": "/credits/"}
+    {
+      "title": "github.com/oculus-desktop",
+      "href": "https://github.com/oculus-desktop"
+    },
+    {
+      "title": "Features",
+      "href": "/features/"
+    },
+    {
+      "title": "Get Help",
+      "href": "/help/"
+    },
+    {
+      "title": "Get Involved",
+      "href": "/get-involved/"
+    },
+    {
+      "title": "Known limits",
+      "href": "/help/limitations/"
+    },
+    {
+      "title": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "title": "Open source",
+      "href": "/open-source/"
+    },
+    {
+      "title": "Releases",
+      "href": "/releases/"
+    },
+    {
+      "title": "Credits",
+      "href": "/credits/"
+    }
   ]
 }
