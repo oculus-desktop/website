@@ -322,5 +322,33 @@
       "alt": "Cellmere with a small budget workbook open: a header row, rent and food costs, and a total with a formula in the formula bar."
     },
     "credit": ""
+  },
+  {
+    "id": "lectern",
+    "name": "Lectern",
+    "category": "Productivity",
+    "optional": true,
+    "component": "com.oculusdesktop.lectern",
+    "pitch": "A presentation app that opens and saves PowerPoint files. Early software.",
+    "features": [
+      "Opens and saves PPTX and PPT presentations, and exports to PDF or prints.",
+      "Edit text, shapes, pictures, tables, charts and diagrams, with themes, layouts and backgrounds.",
+      "Slide shows with transitions, animations, video and audio, a presenter view with notes and a timer, and a pen, highlighter and laser pointer.",
+      "Comments, hyperlinks, spelling and a thesaurus.",
+      "Complex presentations may not look or behave exactly as they do in other presentation apps."
+    ],
+    "privacy": "No network access. You choose the files it opens.",
+    "perms": {
+      "network": false,
+      "files": "Files you open with it",
+      "devices": "Graphics"
+    },
+    "shot": {
+      "id": "apps-lectern-main",
+      "w": 2000,
+      "h": 1440,
+      "alt": "Lectern with a chart slide open: a title, a column chart of plant sales by quarter, and the slide list on the left."
+    },
+    "credit": ""
   }
 ]
