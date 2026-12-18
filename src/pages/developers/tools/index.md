@@ -8,7 +8,7 @@ lead: 'What is already there, and how the rest arrives.'
 
 ## Git
 
-Git, Git LFS and the GitHub CLI (<code>gh</code>) are part of the system, with <code>delta</code> and <code>difftastic</code> for readable differences. Passwords and tokens are saved in your keyring.
+Git, Git LFS and the GitHub CLI (<code>gh</code>) are part of the system, with <code>delta</code> and <code>difftastic</code> for readable differences. Passwords and tokens are saved in your keyring. Azure Repos (<code>dev.azure.com</code>) signs you in through the browser the first time; for more than one organization or account, run <code>oculus-dev azure &lt;organization&gt; [account]</code>.
 
 ## Command-line tools
 
