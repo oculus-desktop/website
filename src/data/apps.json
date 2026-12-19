@@ -343,12 +343,6 @@
       "files": "Files you open with it",
       "devices": "Graphics"
     },
-    "shot": {
-      "id": "apps-lectern-main",
-      "w": 2000,
-      "h": 1440,
-      "alt": "Lectern with a chart slide open: a title, a column chart of plant sales by quarter, and the slide list on the left."
-    },
     "credit": ""
   }
 ]
