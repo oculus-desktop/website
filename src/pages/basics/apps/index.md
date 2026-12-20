@@ -20,6 +20,12 @@ By default Software shows apps from the **Oculus Apps** source, which you can al
 
 If someone gives you a <code>.flatpakref</code> file, opening it starts the installer so you can add that app.
 
+## Apps that work outside the sandbox
+
+A few apps need to do things in the background, such as taking snapshots of your home folder. Software shows exactly what they can do, warns you if they run as administrator, and asks before installing. If an update wants more, it asks again, and keeps the old version until you allow it.
+
+These apps can only be installed from Software. Opening a downloaded file or link for one sends you there.
+
 ## Remove an app
 
 Open Software, go to the installed apps, and remove it. Removing an app doesn't touch your own files.
