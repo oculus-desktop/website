@@ -11,8 +11,9 @@ A Flatpak app can't normally install anything outside its sandbox. On Oculus Des
 
 **Try the sandbox and [portals](../../platform/#portals) first.** A service is for what they can't do.
 
-!!! note
-    Services work only on Oculus Desktop, and only when the app is installed from Oculus Software. An app with services is always installed for everyone on the computer, though each person still allows what runs as them.
+<div class="callout" markdown="1">
+Services work only on Oculus Desktop, and only when the app is installed from Oculus Software. An app with services is always installed for everyone on the computer, though each person still allows what runs as them.
+</div>
 
 [TOC]
 
