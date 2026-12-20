@@ -20,6 +20,7 @@ Based on the topics in [elementary's developer documentation](https://docs.eleme
 | [Dock and launcher](dock/) | Badges, progress and launcher actions |
 | [Translations](translate/) | Make every string translatable |
 | [Icons and metadata](metadata/) | What people see before they install |
+| [Services](services/) | Run part of your app outside the sandbox, with approval. |
 
 Start with your first app. For each later guide, put its code in the same project and use your own app ID in place of the example's.
 

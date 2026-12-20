@@ -16,7 +16,7 @@ You don't need to do anything to be in both stores. **By default, open-source an
 - We may adjust the build for Oculus. An app that doesn't build isn't listed.
 - **Don't want to be listed?** [Open an issue](https://github.com/oculus-desktop/flatpak-remote/issues/new) with your app ID and we'll remove it.
 
-## Submit directly
+## Submit directly {: #submit-directly }
 
 For apps that aren't in AppCenter, or that target Oculus specifically. Your app can be open source or proprietary. It must be free to install, because Oculus Software has no payments.
 
@@ -35,6 +35,20 @@ The recipe needs:
 ```
 
 We review it by hand. After it's merged, new version tags are picked up daily. A direct entry replaces the AppCenter copy of the same app.
+
+## Apps with services {: #services }
+
+An app can ship [services](../guides/services/) that run outside its sandbox. Because they can act as administrator, there are extra rules:
+
+- [Submit the app directly](#submit-directly) and add `host_service: true` to its entry. Apps listed from AppCenter can't ship services.
+- We review `policy.ini` and the programs it names before accepting the app. Say in your pull request why each action is needed, and link the source of the programs.
+- We build the app and sign the policy and programs.
+- **Changing `policy.ini` or a program needs another review.** Open a pull request when you release such a version; until it's approved, the previous version stays published. Other updates go out as usual.
+- Programs must not run or load code that isn't signed, such as other files in your app.
+- Scripts are best. A compiled program that doesn't build identically each time needs review on every build.
+- The policy and programs must come out of the build, not from an `extra-data` download.
+- The app may talk only to its own services.
+- People approve what it can do, and again when an update asks for more.
 
 ## Proprietary apps
 
