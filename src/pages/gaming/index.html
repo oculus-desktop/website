@@ -1,6 +1,6 @@
 ---
 title: 'Gaming | Oculus Desktop'
-description: 'Steam, Lutris and Nexus Launcher in Oculus Software, NVIDIA drivers built in, controllers and RGB lighting.'
+description: 'Steam, Lutris, Epic Games Launcher and Nexus Launcher in Oculus Software, NVIDIA drivers built in, controllers and RGB lighting.'
 layout: pillar
 pill: 'Gaming'
 h1: 'Play, on a system that stays working'
@@ -14,8 +14,12 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 {% endcall %}
 {% call feature("Lutris", "gaming-software-lutris", "Lutris’s page in Software.", h=107) %}
 <p>Lutris brings in games from other stores and installers, with its own tools for setting each one up.</p>
-<p>To install to a second drive, choose “Allow writing to a folder…” on the installer’s location page and pick a folder on that drive. Lutris restarts once and picks up the installation where it left off. Until you do, Lutris can only see the drive, not write to it.</p>
+<p>To install to a second drive, turn on “Use For Games” for it in Disks settings. Every game launcher can then use that drive, wherever it is mounted; open launchers need a restart.</p>
 <p><a href="/apps/catalog/net.lutris.Lutris/">Lutris in the App Catalog</a></p>
+{% endcall %}
+{% call feature("Epic Games Launcher") %}
+<p>The Epic Games Launcher for your Epic Games Store library, with Windows games running through Proton. Your computer downloads the launcher from Epic when you install it; it is not an Epic product. It needs a 64-bit Intel or AMD processor.</p>
+<p><a href="/apps/catalog/com.epicgames.launcher/">Epic Games Launcher in the App Catalog</a></p>
 {% endcall %}
 {% call feature("Nexus Launcher", "gaming-software-nexus", "Nexus Launcher’s page in Software.", h=140) %}
 <p>An unofficial launcher for the Microsoft Store and PC Game Pass games your account can access. It is not a Microsoft or Xbox product. Compatibility differs from game to game, and games with kernel anti-cheat are not supported.</p>
@@ -45,4 +49,4 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 <p>Set colours and effects from System Settings, including effects that follow your music. Which devices work depends on your hardware.</p>
 {% endcall %}
 {{ limits("gaming") }}
-<p class="fine">Steam is a trademark of Valve Corporation. Microsoft, Xbox and Game Pass are trademarks of Microsoft. Oculus Desktop is not affiliated with these companies or with the Lutris project.</p>
+<p class="fine">Steam is a trademark of Valve Corporation. Epic Games and the Epic Games Launcher are trademarks of Epic Games, Inc. Microsoft, Xbox and Game Pass are trademarks of Microsoft. Oculus Desktop is not affiliated with these companies or with the Lutris project.</p>
