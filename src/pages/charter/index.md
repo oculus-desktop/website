@@ -73,6 +73,10 @@ A computer the family shares should delight as well as work.
 
 We aren’t just packaging Pantheon on Fedora. We are building a fully integrated, standalone operating system that does it all, so no problem is someone else’s to solve.
 
+### Easy to change
+
+Software should be easy to modify. We write our own software in Vala because it is readable and easy to work with, for people and AI alike, and it fits well into the ecosystem. Vala compiles to C, which GCC then compiles, so our software gains as those compilers improve.
+
 ### Meet people where they are
 
 How people think things should work often differs from how things do work. When popular software relies on standards the ecosystem has implemented, such as StatusNotifierItem (SNI) tray icons, we make them work well and feel part of the platform.
