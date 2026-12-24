@@ -32,6 +32,14 @@
     "href": "/basics/passwords/"
    },
    {
+    "title": "AI",
+    "href": "/basics/ai/"
+   },
+   {
+    "title": "Paired computers",
+    "href": "/basics/paired-computers/"
+   },
+   {
     "title": "Tailscale",
     "href": "/basics/tailscale/"
    },
