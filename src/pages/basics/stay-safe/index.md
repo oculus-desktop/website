@@ -12,7 +12,7 @@ Your password unlocks your account and your encrypted home folder. Make it long,
 
 ## Encrypt your disk
 
-The installer offers to encrypt the whole drive. Turning it on protects everything if your computer is lost or stolen. Your home folder is encrypted separately when your account is created.
+The installer encrypts the whole drive unless you choose not to. With an encryption password, your files stay protected if the computer is lost or stolen while it is shut down. If your computer's security chip unlocks the drive instead, encryption protects a drive that is taken out or thrown away, but not one stolen along with the whole computer. Your home folder is encrypted separately when your account is created.
 
 ## Apps and permissions
 

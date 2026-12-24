@@ -18,7 +18,7 @@ The whole system is one signed image on a read-only root. Updates are downloaded
 
 ### Your files, protected
 
-Each person's home folder is created as an encrypted systemd-homed volume (LUKS). The installer can also encrypt the whole disk. Saved passwords are locked to your computer's security chip where it has one, and Settings includes a firewall with plain-language rules.
+Each person's home folder is created as an encrypted systemd-homed volume (LUKS). The installer also encrypts the whole disk unless you choose not to. Saved passwords are locked to your computer's security chip where it has one, and Settings includes a firewall with plain-language rules.
 
 ### Sign in with a PIN
 

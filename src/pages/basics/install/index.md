@@ -30,10 +30,10 @@ Restart the computer and open its boot menu (the key depends on the maker, often
 
 ## 4. Follow the installer
 
-The installer asks you to choose a language and a disk. It also offers to **encrypt the drive**, and asks for a password if you say yes.
+The installer asks you to choose a language and a disk. It then offers to **encrypt the drive**, and suggests that you do. On a computer with a security chip (TPM) and Secure Boot, the chip unlocks the drive at startup, so there is no extra password: write down the recovery key the installer shows you. Otherwise you choose an encryption password.
 
 <figure class="inset-row">
-<img src="/assets/shots/installer-encrypt-light-2x.webp" width="849" height="600" loading="lazy" alt="The installer's drive encryption step, with an optional encryption password and a Don't Encrypt button.">
+<img src="/assets/shots/installer-encrypt-light-2x.webp" width="849" height="600" loading="lazy" alt="The installer's drive encryption step on a computer without a security chip, with an encryption password and a Don't Encrypt button.">
 </figure>
 
 When it finishes, restart and remove the USB drive.
