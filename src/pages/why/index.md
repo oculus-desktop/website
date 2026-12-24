@@ -5,6 +5,8 @@ h1: 'Why Oculus'
 lead: 'A computer that stays working, keeps to itself, and is ready for the whole household.'
 ---
 
+Read [our charter](/charter/) for why Oculus Desktop exists and what we hold ourselves to.
+
 ## Coming from Windows
 
 - **No online account, ads or upsells.** You make a local user and start using your computer.
