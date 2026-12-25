@@ -26,6 +26,9 @@ shot: {id: gaming-menu, alt: 'The Applications menu open on its Games category, 
 <p>An unofficial launcher for the Microsoft Store and PC Game Pass games your account can access. It is not a Microsoft or Xbox product. Compatibility differs from game to game, and games with kernel anti-cheat are not supported.</p>
 <p><a href="/apps/catalog/org.xodusgaming.nexus/">Nexus Launcher in the App Catalog</a></p>
 {% endcall %}
+{% call feature("Virtual reality") %}
+<p>System Settings has a VR Headset page for playing PC VR games on a standalone headset. It installs WiVRn, an open-source streaming server, and pairs the headset over Wi-Fi or a USB cable. The headset needs the WiVRn app.</p>
+{% endcall %}
 {% call feature("Graphics, ready") %}
 <p>NVIDIA's driver is built in for NVIDIA hardware, and Mesa with OpenGL and Vulkan covers AMD and Intel. On laptops with two graphics chips, Steam and Lutris use the faster one by default.</p>
 <p>A driver arrives as part of a system update, so if one causes trouble you can <a href="/security/">roll it back</a>.</p>

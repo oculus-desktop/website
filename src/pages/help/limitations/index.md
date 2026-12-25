@@ -36,6 +36,7 @@ lead: 'What we have not done, have not tested, or cannot promise.'
 - We have not yet verified every part of Steam on real hardware, including 32-bit games, controllers and in-game overlays.
 - Nexus Launcher is unofficial and is not a Microsoft or Xbox product. We have not tested signing in or playing games with it.
 - We have verified RGB lighting on very few devices.
+- We have not tried VR with a headset yet, including SteamVR controllers and trackers.
 
 ## Developing {: #developing }
 
