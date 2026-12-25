@@ -46,3 +46,11 @@ The **Tools** page lists each app's tools and lets you set each to **Allow**, **
 ## Coding agents
 
 The panel shows a coding agent that is running, and **Stop** ends it. An agent starts in a folder with a snapshot taken first, so you can go back.
+
+### What agents know about your computer
+
+Coding agents are given short instructions about Oculus Desktop, so that asking one to change a setting, install an app, find out why something crashed, make an app or a game, or report a problem works the way this system does. They are called skills, and Claude Code, Codex and other agents that use skills find them by themselves.
+
+They are copied into your home folder and linked from each agent's skills folder. A skill of your own with the same name is used instead. To turn them off, open **System Settings**, then **AI**, and switch off **Teach agents about this computer**. They are also removed while AI is off.
+
+A report an agent writes is opened in Feedback for you to read. Nothing is posted until you press **Post Report**.
