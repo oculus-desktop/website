@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{#- One link that works everywhere, GitHub READMEs included: it opens the app in Software on Oculus Desktop. -#}
+{% block body %}
+  <main id="main" class="page app get">
+    <img class="appicon" src="{{ app.icon }}" width="64" height="64" alt="">
+    <h1>Get {{ app.name }}</h1>
+    <p class="lead">{{ app.summary }}</p>
+    <p><a class="btn" id="open" href="appstream://{{ app.component_id }}">Open in Software</a></p>
+    <p class="fine">Requires Oculus Desktop. <a href="/download/">Get Oculus Desktop</a></p>
+    <p><a href="/apps/catalog/{{ app.id }}/">About {{ app.name }} in the App Catalog</a></p>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/assets/get.js?v={{ data.v }}" defer></script>{% endblock %}

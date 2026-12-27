@@ -61,7 +61,7 @@ def plain_markdown(body, origin):
 def load_data():
     d = {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
     h = hashlib.md5()
-    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js"):
+    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js", "get.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://oculusdesktop.com"
@@ -81,6 +81,21 @@ def url_for(rel: Path) -> str:
     if parts[-1] == "index":
         parts.pop()
     return "/" + "/".join(parts) + ("/" if parts else "")
+
+
+def get_pages(env, data, listed, out):
+    """/get/<app id>/ for every app in the catalog. Returns their URLs."""
+    urls = []
+    for app in listed:
+        url = f"/get/{app['id']}/"
+        page = {"url": url, "title": f"Get {app['name']} ({app['id']}) | Oculus Desktop",
+                "description": html_lib.escape(f"Install {html_lib.unescape(app['name'])} from Software on Oculus Desktop."[:150]),
+                "h1": "", "lead": "", "pill": "", "back": False, "section": ""}
+        dest = out / url.lstrip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template("get.html").render(page=page, nav=data["nav"], data=data, app=app))
+        urls.append(url)
+    return urls
 
 
 def main():
@@ -167,7 +182,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(env.get_template("catalog_app.html").render(page=page, nav=data["nav"], data=data, app=app))
         extra_urls.append(url)
-    count += 1 + len(listed)
+    count += 1 + len(listed) + len(get_pages(env, data, listed, OUT))
 
     # sitemap, robots, search index
     origin = data["origin"]
