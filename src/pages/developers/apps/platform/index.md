@@ -6,6 +6,8 @@ h1: 'Differences from elementary'
 lead: 'What changes when your app runs on Oculus.'
 ---
 
+[What's in Oculus Desktop](/open-source/packages/#runtime) lists every package in the Platform and SDK.
+
 Most GTK and Granite apps need no changes: build against `com.oculusdesktop.Platform` 27.0 instead of `io.elementary.Platform`. This page lists what is different, compared with **elementary Platform 9.1**.
 
 Check these first:

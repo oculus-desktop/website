@@ -30,6 +30,7 @@ import markdown
 import yaml
 
 import catalog
+import packages
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -61,7 +62,7 @@ def plain_markdown(body, origin):
 def load_data():
     d = {p.stem: json.loads(p.read_text()) for p in sorted((SRC / "data").glob("*.json"))}
     h = hashlib.md5()
-    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js", "get.js"):
+    for f in ("site.css", "carousel.js", "catalog.js", "open-in-software.js", "get.js", "packages.js"):
         h.update((ROOT / "assets" / f).read_bytes())
     d["v"] = h.hexdigest()[:8]
     d["origin"] = "https://oculusdesktop.com"
@@ -118,6 +119,8 @@ def main():
             shutil.copytree(s, OUT / name)
         elif s.exists():
             shutil.copy2(s, OUT / name)
+
+    data["packages"] = packages.load()
 
     count = 0
     entries = []

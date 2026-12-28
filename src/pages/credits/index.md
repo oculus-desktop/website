@@ -8,13 +8,13 @@ back: true
 
 ## elementary, Inc.
 
-The desktop shell and the core apps (Files, Terminal, AppCenter, Settings, the window manager, the panel and dock, the greeter and onboarding, the icon set and stylesheet, and the Granite toolkit) are forks of open-source projects created and maintained by elementary, Inc. and its contributors. Their source and licenses are at [github.com/elementary](https://github.com/elementary). Each package we ship keeps its upstream copyright notices and license text.
+The desktop shell and the core apps (Files, Terminal, AppCenter, Settings, the window manager, the panel and dock, the greeter and onboarding, the icon set and stylesheet, and the Granite toolkit) originated in open-source projects created by elementary, Inc. and its contributors. Oculus has heavily modified them and now maintains its versions. The original source and licenses are at [github.com/elementary](https://github.com/elementary). Each package we ship keeps its upstream copyright notices and license text.
 
 Oculus Desktop is a separate project. It is not affiliated with, endorsed by or supported by elementary, Inc., and problems with it should be reported to us, not to them.
 
 ## Also built on
 
-Code is our fork of elementary Code, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Cellmere calculates with the GridCraft engine and runs macros with tiny-vba. Lectern lays out and plays presentations with the DeckCraft engine and looks up synonyms with MyThes. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
+Code originated as elementary Code and is now heavily modified and maintained by Oculus, and Maps is elementary's. Terminal uses the engine from [Ghostty](https://ghostty.org/). Quill lays out documents with the WordCraft engine. Cellmere calculates with the GridCraft engine and runs macros with tiny-vba. Lectern lays out and plays presentations with the DeckCraft engine and looks up synonyms with MyThes. Networking between devices comes from [Tailscale](https://tailscale.com/), which is a separate company that does not endorse Oculus Desktop.
 
 ## Fedora
 

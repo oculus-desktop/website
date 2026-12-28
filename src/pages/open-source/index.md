@@ -9,6 +9,10 @@ lead: 'Everything that makes up Oculus Desktop is developed in public, so you ca
 
 All repositories are under [github.com/oculus-desktop](https://github.com/oculus-desktop), including the system image (<code>os-image</code>), the installer, the package sources, the app remote, the documentation and this website. Releases are built in public CI and signed.
 
+## What it's made of
+
+[What's in Oculus Desktop](/open-source/packages/) lists every package: what comes from Fedora, what we change and why, and what we ship ourselves.
+
 ## Decisions in writing
 
 Design decisions are recorded in the [documentation repository](https://github.com/oculus-desktop/docs), so you can see why things are the way they are.

@@ -192,6 +192,15 @@ kbd{font:inherit;font-size:.8125em;padding:1px 6px;border:1px solid var(--line);
 .software p{margin:0}
 .desc{overflow-wrap:anywhere}
 
+.pkgsum{overflow-x:auto}
+@media (max-width:600px){.pkgsum th,.pkgsum td{padding:8px 6px;font-size:.8125rem}.page .pkgsum thead th{white-space:normal}}
+.pkgs{margin:16px 0}
+.pkgs summary{cursor:pointer;font-weight:600}
+.pkgfilter{display:block;margin:12px 0}
+.pkglist{columns:17rem;padding:0;list-style:none;font-size:.875rem;overflow-wrap:anywhere}
+.pkglist li{break-inside:avoid}
+.pkglist span{color:var(--muted)}
+
 .toollist{margin:16px 0}
 .toollist summary{cursor:pointer;font-weight:600}
 

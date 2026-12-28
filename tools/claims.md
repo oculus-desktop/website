@@ -62,7 +62,7 @@ that signing in, browsing a drive or sharing works with the real services.
 | Library, tool and version differences | `io.elementary.Platform`/`Sdk` 9.1 installed beside Oculus 27.0; files and `pkg-config` compared (`tools/platform-diff.py`) | Matches | 2026-12-16 |
 | Portal list and versions | `busctl --user introspect` of `org.freedesktop.portal.Desktop`; `pantheon-portals.conf`; elementary/portals base commit | Matches. The portals themselves were not exercised. | 2026-12-16 |
 | Wayland protocols, and what a Flatpak sees | Registry listed on the host and inside `com.oculusdesktop.Sdk` | The five listed globals are hidden. The layer-shell question was not seen with a real app. | 2026-12-16 |
-| D-Bus names | Live introspection; fork sources diffed against `packages/upstream-bases.tsv` | Matches. Methods were not called. | 2026-12-16 |
+| D-Bus names | Live introspection; our sources diffed against `packages/upstream-bases.tsv` | Matches. Methods were not called. | 2026-12-16 |
 | Fedora SDK extensions work | `golang//f45`: ran `go` in the SDK and through `flatpak build-init --sdk-extension` | Works. Other extensions and `flatpak-builder` not tried. | 2026-12-16 |
 | Java, Mono, Wine declarations | Read from `flatpak-remote` extension READMEs | Not run | 2026-12-16 |
 

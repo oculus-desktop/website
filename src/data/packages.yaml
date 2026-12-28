@@ -1,0 +1,121 @@
+# The hand-written half of /open-source/packages/: why each change exists and which group each package belongs to.
+# scripts/packages.py reads the package lists from the published image and runtimes. A package it can't place is
+# shown as "not yet described" and named in the build log: add it here.
+
+# Fedora packages Oculus rebuilds. `spec` is the folder in oculus-desktop/packages.
+changed:
+  - spec: oculus-accountsservice
+    packages: [accountsservice, accountsservice-libs]
+    why: Saves a child account's screen time limits in one write, and keeps encrypted-home accounts listed on a normal install.
+  - spec: oculus-desktop-file-utils
+    packages: [desktop-file-utils]
+    why: A newer version from Fedora Rawhide, so Settings can list every installed terminal.
+  - spec: oculus-flatpak
+    packages: [flatpak, flatpak-libs, flatpak-selinux, flatpak-session-helper]
+    why: Applies parental web filtering in every sandbox and to browsers, tells Screen Time about blocked apps, lets apps add file actions and approved system services, gives game launchers your game drives, and allows VR controllers without opening every device.
+  - spec: oculus-glib2
+    packages: [glib2]
+    why: A newer version from Fedora Rawhide for XDG Intents, which picks the default terminal.
+  - spec: oculus-gnome-remote-desktop
+    packages: [gnome-remote-desktop]
+    why: Remote sessions lock the computer and blank its screens, keep the clipboard back until unlocked, and accept only the local network or Tailscale. Adds remote assistance. VNC is off.
+  - spec: oculus-gnome-settings-daemon
+    packages: [gnome-settings-daemon]
+    why: The lid-close setting works with an external monitor. Different power defaults.
+  - spec: oculus-gstreamer1-plugins-base
+    packages: [gstreamer1-plugins-base]
+    why: Stops video playback crashing NVIDIA's driver.
+  - spec: oculus-gvfs
+    packages: [gvfs, gvfs-client, gvfs-fuse, gvfs-goa]
+    why: Google Drive in Files and the file chooser.
+  - spec: oculus-libportal
+    packages: [libportal, libportal-gtk3, libportal-gtk4]
+    why: Fixes a crash when a window closes before a portal request finishes. The fix is upstream's, not yet released.
+  - spec: oculus-llama-cpp
+    packages: [llama-cpp, llama-cpp-cuda]
+    why: A newer version, with hardware backends loaded at run time so one build works with and without NVIDIA.
+  - spec: oculus-malcontent
+    packages: [malcontent, malcontent-libs, malcontent-pam]
+    why: Blocking a website also blocks its subdomains.
+  - spec: oculus-mutter
+    packages: [mutter, mutter-common]
+    why: Window title bars drawn by the desktop, layer-shell with permission prompts, window icons, content and tearing hints, a sandbox protocol, clipboard protection from panel plugins, and dark title bars for X11 apps.
+  - spec: oculus-openrgb
+    packages: [openrgb, openrgb-udev-rules]
+    why: A newer release that fixes a flaw letting a network client or local user gain root. Served only on a local socket, uses far less idle CPU, and adds keyboard support.
+  - spec: oculus-plymouth
+    packages: [plymouth, plymouth-core-libs, plymouth-graphics-libs, plymouth-plugin-label, plymouth-plugin-two-step, plymouth-scripts]
+    why: The boot logo stays the same size and place on large monitors, plus two upstream fixes.
+  - spec: oculus-waydroid
+    packages: [waydroid, waydroid-selinux]
+    why: Parental controls apply to Android apps, tighter checks on its root service, and computers with only NVIDIA graphics work.
+  - spec: oculus-xdg-dbus-proxy
+    packages: [xdg-dbus-proxy]
+    why: Lets an app's system service accept calls only from that app.
+  - spec: oculus-xdg-desktop-portal
+    packages: [xdg-desktop-portal]
+    why: Adds the passkey portal, which is not yet in a release.
+
+# Our own packages in the OS image, named without their oculus- prefix
+shipped:
+  - title: Originated at elementary OS, heavily modified and now maintained by Oculus
+    groups:
+      Desktop: [gala, wingpanel, wingpanel-gala, dock, greeter, session-settings, settings-daemon, settings, switchboard, applications-menu, quick-settings, notifications, shortcut-overlay, pantheon-agent-polkit, portals, pantheon-wayland, default-settings]
+      Apps and setup: [files, terminal, appcenter, monitor, feedback, sideload, contractor, onboarding, initial-setup]
+      Panel indicators: [panel-bluetooth, panel-datetime, panel-keyboard, panel-network, panel-nightlight, panel-notifications, panel-power, panel-sound]
+      Settings pages: [settings-applications, settings-bluetooth, settings-datetime, settings-desktop, settings-display, settings-keyboard, settings-locale, settings-mouse-touchpad, settings-network, settings-notifications, settings-onlineaccounts, settings-power, settings-printers, settings-screentime-limits, settings-security-privacy, settings-sharing, settings-sound, settings-system, settings-useraccounts, settings-wacom]
+      Look and libraries: [granite, granite9, stylesheet, icons, sound-theme, wallpapers]
+      Other: [bluetooth-daemon]
+  - title: Originated at GNOME, heavily modified and now maintained by Oculus
+    note: These take the place of Fedora's gnome-online-accounts.
+    groups:
+      Accounts: [online-accounts, online-accounts-libs]
+  - title: Written by Oculus
+    groups:
+      Family and accounts: [family, keyring, home-migrate, pairing, link]
+      Devices: [devices, devices-libs, lighting, settings-lighting, audio-network, tailscale, android]
+      AI: [models, agent, settings-ai, panel-models, panel-agents, panel-dictation]
+      Desktop pieces: [activity, afterimage, app-services, fontsd, debuginfod, panel-omarchy, panel-sni]
+      Settings pages: [settings-disks, settings-gamepad, settings-pairing, settings-vr]
+      Branding and libraries: [release, backgrounds, plymouth-theme, marble-core, marble7, marble9]
+
+# Software Fedora doesn't ship, or ships differently enough that we build our own, in the OS image
+built:
+  - packages: [myna, myna-server, myna-server-whisper, myna-server-openvino]
+    why: Offline dictation, patched for the NPU and for power-aware engine choice.
+  - packages: [ctranslate2, python3-ctranslate2, python3-faster-whisper, python3-av, openvino-genai, openvino-tokenizers, python3-openvino-genai]
+    why: Speech recognition engines.
+  - packages: [stable-diffusion-cpp, stable-diffusion-cpp-cuda, acestep-cpp, acestep-cpp-cuda]
+    why: Local image, video and music generation.
+  - packages: [libghostty-vt, libghostty-gtk]
+    why: Terminal engine and widget.
+  - packages: [git-credential-manager]
+    why: Git sign-in for Azure Repos (the upstream release, repackaged).
+  - packages: [cuda-cudart, libcublas, nvidia-driver-selinux]
+    why: NVIDIA pieces the packages above need, built from negativo17's recipes.
+
+# Packages in the OS image built by neither Fedora nor Oculus
+others:
+  - source: NVIDIA driver (negativo17, through Universal Blue)
+    packages: [nvidia-driver, nvidia-driver-common, nvidia-driver-cuda, nvidia-driver-cuda-libs, nvidia-driver-libs, nvidia-kmod-common, nvidia-modprobe, nvidia-persistenced]
+  - source: Universal Blue kernel modules and their companions (some from Terra and RPM Fusion)
+    packages: [kmod-nvidia, kmod-openrazer, kmod-v4l2loopback, kmod-xone, kmod-xpadneo, openrazer, v4l2loopback, xone-kmod-common, xpadneo-kmod-common]
+  - source: mise (its Fedora COPR)
+    packages: [mise]
+  - source: AWS
+    packages: [session-manager-plugin]
+
+# What Oculus adds to the App Platform and SDK; a -devel package counts as its library
+runtime_shipped:
+  - packages: [oculus-granite, oculus-granite6, oculus-granite9]
+    what: Widget libraries. Granite originated at elementary OS and has been heavily modified.
+  - packages: [oculus-icons, oculus-stylesheet]
+    what: Icons and styling, originally from elementary OS and heavily modified.
+  - packages: [oculus-marble-core, oculus-marble6, oculus-marble7, oculus-marble9]
+    what: Our shared widgets and AI client.
+  - packages: [oculus-wingpanel]
+    what: Panel library for indicator apps, originally from elementary OS and heavily modified.
+  - packages: [libghostty-vt, libghostty-gtk]
+    what: Terminal engine and widget.
+  - packages: [zypak]
+    what: Runs Chromium and Electron sandboxes inside Flatpak. Fedora doesn't package it.
