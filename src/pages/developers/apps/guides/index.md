@@ -22,6 +22,7 @@ Based on the topics in [elementary's developer documentation](https://docs.eleme
 | [Translations](translate/) | Make every string translatable |
 | [Icons and metadata](metadata/) | What people see before they install |
 | [Oculus Desktop accounts](accounts/) | Get a token for the person's account through Online Accounts |
+| [Agent tasks](agent-tasks/) | Give the person's AI agent a job to do in the background |
 | [Services](services/) | Run part of your app outside the sandbox, with approval. |
 
 Start with your first app. For each later guide, put its code in the same project and use your own app ID in place of the example's.
