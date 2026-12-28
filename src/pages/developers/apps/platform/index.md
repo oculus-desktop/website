@@ -263,4 +263,4 @@ Google Drive and OneDrive appear through GNOME Online Accounts. Use the file cho
 
 - There are no paid apps or AppCenter payments.
 - WebKitGTK 4.0 isn't in the runtime. Use `webkitgtk-6.0` in GTK 4 apps, or `webkit2gtk-4.1` in GTK 3 apps.
-- Panel, Settings and Gala plug-ins are libraries the system loads, not Flatpak apps, so they can't be listed in Oculus Software.
+- Settings and Gala plug-ins are libraries the system loads, not Flatpak apps, so they can't be listed in Oculus Software. A [panel indicator](/developers/apps/guides/indicator/) can come with a Flatpak app.

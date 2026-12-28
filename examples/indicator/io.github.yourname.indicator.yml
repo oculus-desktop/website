@@ -1,0 +1,18 @@
+app-id: io.github.yourname.indicator
+runtime: com.oculusdesktop.Platform
+runtime-version: '27.0'
+sdk: com.oculusdesktop.Sdk
+command: io.github.yourname.indicator
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=com.oculusdesktop.PanelIndicators
+
+modules:
+  - name: indicator
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: .

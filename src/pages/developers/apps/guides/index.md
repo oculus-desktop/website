@@ -18,6 +18,7 @@ Based on the topics in [elementary's developer documentation](https://docs.eleme
 | [Files](files/) | Open and save files, including cloud drives, from the sandbox |
 | [Feedback](feedback/) | Toasts, notifications and dialogs |
 | [Dock and launcher](dock/) | Badges, progress and launcher actions |
+| [Panel indicators](indicator/) | An icon and menu in the panel |
 | [Translations](translate/) | Make every string translatable |
 | [Icons and metadata](metadata/) | What people see before they install |
 | [Oculus Desktop accounts](accounts/) | Get a token for the person's account through Online Accounts |
