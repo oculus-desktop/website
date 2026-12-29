@@ -36,6 +36,9 @@ It needs `gio-unix-2.0` and Vala's `posix` library.
 |---|---|---|
 | `agent` | string | Which agent. Without it, the person's default. |
 | `commands` | boolean | Whether it may run programs, for example to build and test. Default false. |
+| `model` | string | An ID from `ListModels`. Without it, the model the person chose for that agent. |
+
+`ListModels` takes an agent's ID and returns what it can run with, as ID, name and group (`a(sss)`), followed by the ID the person chose. The group is `cloud` or `older` for the vendor's models and `local` for a model on this computer. An empty ID stands for the agent's own choice. Claude Code and Codex can run a task with a local model: nothing goes to their vendor, and no sign-in is put in the sandbox. Older systems do not have this method, so offer no choice when it is missing.
 
 A task is `asking`, `queued`, `running`, then `done`, `failed`, `cancelled` or `denied`. `Changed` carries its ID, state and a message, and `Status` returns the last two.
 
