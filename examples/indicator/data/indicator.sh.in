@@ -1,2 +1,2 @@
 #!/bin/sh
-exec com.oculusdesktop.wingpanel --indicator=@module@
+exec org.orbylis.panel --indicator=@module@

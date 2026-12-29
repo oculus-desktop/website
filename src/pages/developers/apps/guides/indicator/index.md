@@ -29,7 +29,7 @@ project('io.github.yourname.indicator', 'vala', 'c')
 
 ## Running it
 
-`com.oculusdesktop.wingpanel --indicator=` loads that one module and shows it. The indicator is in the panel for as long as the process runs.
+`org.orbylis.panel --indicator=` loads that one module and shows it. The indicator is in the panel for as long as the process runs.
 
 <p class="filename">data/indicator.sh.in</p>
 
